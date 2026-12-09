@@ -41,10 +41,18 @@
   });
 
   // WhatsApp buttons: on a real site these open a chat with the business.
+  var toast = document.createElement('div');
+  toast.className = 'demo-toast';
+  toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  var toastTimer;
   document.querySelectorAll('[data-whatsapp]').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();
-      alert('On a live site, this opens a WhatsApp chat with the business, with a ready-made message.');
+      toast.textContent = 'On a live site, this opens a WhatsApp chat with the business, with a ready-made message.';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3500);
     });
   });
 
