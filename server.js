@@ -4,6 +4,7 @@
 //   /clinic/     -> sample clinic site
 //   /cafe/       -> sample café site
 //   /coaching/   -> sample coaching centre site
+//   /mindcare/   -> sample psychiatry clinic + day-care centre
 // With a custom domain, subdomains also work: clinic.example.in -> /clinic/
 const http = require('http');
 const fs = require('fs');
@@ -11,7 +12,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = path.join(__dirname, 'public');
-const SITES = ['clinic', 'cafe', 'coaching'];
+const SITES = ['clinic', 'cafe', 'coaching', 'mindcare'];
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',

@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sahana Centre for Mind &amp; Wellbeing | Psychiatry, therapy &amp; day care, Bengaluru</title>
+  <meta name="description" content="Psychiatrist-led care for anxiety, depression, sleep, addiction and memory concerns. Clinic visits, online sessions, a structured day-care programme and home visits in Bengaluru." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,500;1,8..60,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/demo.css" />
+  <style>
+    /* VOICE: calm, trustworthy, warm; an old library reading room.
+       IDEA: every section answers the next question a worried family asks.
+       PICTURE: a lamp-lit arched window ringed by dots (the dotted-ring motif).
+       COLOUR and TYPE: paper and ivory bands, navy anchor, gold as seasoning; Source Serif 4 + Source Sans 3.
+       LAYOUT: split section intros, hairline cards, arched frames, one navy band. */
+    :root {
+      --paper: #F6F2EA; --ivory: #FBF8F2; --sand: #EAE3D3; --sand-soft: #F1EBDF; --sun: #EADCC0;
+      --navy: #122C4F; --evening: #0E2240; --ink: #25303F; --muted: #46505C;
+      --gold: #B08D57; --gold-light: #D9C29A; --gold-text: #846433; --gold-deep: #6E5228;
+      --line: rgba(18,44,79,.13); --line-strong: rgba(18,44,79,.26); --line-dark: rgba(217,194,154,.26);
+      --alert: #8C2F25; --sage: #8FA58A;
+      --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --body: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      --max: 1220px; --gutter: clamp(20px, 4.5vw, 56px);
+      --ease: cubic-bezier(.22,.61,.36,1); --ease-out: cubic-bezier(.16,1,.3,1);
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 19px/1.58 var(--body); overflow-x: clip; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--display); color: var(--navy); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; }
+    p { margin: 0 0 14px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+    section { padding: clamp(56px, 8vw, 96px) 0; scroll-margin-top: 80px; }
+    .band { background: var(--ivory); }
+    .eyebrow { font: italic 500 19px/1.3 var(--display); color: var(--gold-text); margin-bottom: 10px; display: block; }
+    .gold-i { font-style: italic; color: var(--gold-text); font-weight: 500; }
+
+    /* Utility bar + header */
+    .utility { background: var(--navy); color: #E8EDF4; font-size: 15px; }
+    .utility .wrap { display: flex; justify-content: space-between; gap: 16px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
+    .utility a { color: var(--gold-light); text-decoration: none; font-weight: 600; }
+    header { position: sticky; top: 0; z-index: 40; background: var(--paper); transition: box-shadow .3s var(--ease); }
+    header.scrolled { box-shadow: 0 6px 24px rgba(18,44,79,.08); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 67px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 22px/1 var(--display); color: var(--navy); }
+    .logo small { display: block; font: 500 12px/1.2 var(--body); color: var(--muted); letter-spacing: .02em; margin-top: 3px; }
+    .menu { display: flex; align-items: center; gap: 26px; }
+    .menu a { text-decoration: none; font-size: 16px; font-weight: 600; color: var(--ink); }
+    .menu a:hover { color: var(--gold-deep); }
+    .menu a.btn, .menu a.btn:hover { color: #fff; }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 28px; color: var(--navy); cursor: pointer; min-width: 44px; min-height: 44px; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 14px 22px; font: 700 16px/1 var(--body); text-decoration: none; border: 1.5px solid var(--navy); background: var(--navy); color: #fff; cursor: pointer; min-height: 48px; transition: transform .25s var(--ease), background .25s var(--ease); }
+    .btn:hover { background: var(--evening); transform: translateY(-1px); }
+    .btn.ghost { background: transparent; color: var(--navy); }
+    .btn.ghost:hover { background: rgba(18,44,79,.06); }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .tlink { font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; text-decoration-thickness: 2px; font-size: 17px; }
+
+    /* Split intro */
+    .split { display: grid; grid-template-columns: 0.8fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: end; margin-bottom: 44px; }
+    .split h2 { font-size: clamp(28px, 3vw, 36px); }
+    .split p { color: var(--muted); margin: 0; }
+
+    /* Hero */
+    .hero { padding-top: clamp(36px, 5vw, 64px); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+    .rotator { position: relative; min-height: 2.5em; font-size: clamp(30px, 3.6vw, 44px); }
+    .rotator h1 { font-size: 1em; }
+    .slide { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateY(10px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+    .slide.on { opacity: 1; transform: none; position: relative; }
+    .slide span { display: block; }
+    .slide .gold-i { font-weight: 600; }
+    .rot-ctrl { display: flex; align-items: center; gap: 8px; margin: 10px 0 18px; }
+    .dash { width: 26px; height: 3px; border-radius: 3px; background: var(--line-strong); border: 0; padding: 0; cursor: pointer; }
+    .dash.on { background: var(--gold); }
+    .pause { background: none; border: 1px solid var(--line-strong); border-radius: 999px; font: 600 13px var(--body); color: var(--muted); padding: 4px 10px; cursor: pointer; margin-left: 6px; }
+    .hero .belief { color: var(--muted); max-width: 560px; }
+    .founder { display: inline-flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px 8px 8px; background: var(--ivory); margin: 6px 0 22px; }
+    .founder .ph { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(150deg, var(--sun), var(--gold)); display: grid; place-items: center; font: 600 17px var(--display); color: var(--navy); flex: none; }
+    .founder b { font: 600 17px/1.2 var(--display); color: var(--navy); display: block; }
+    .founder span { font-size: 14px; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .or-call { font-size: 16px; color: var(--muted); margin-top: 12px; }
+    .or-call a { font-weight: 700; color: var(--navy); }
+    .stars { margin-top: 18px; font-size: 15px; color: var(--muted); }
+    .stars b { color: var(--gold); letter-spacing: 2px; font-size: 17px; margin-right: 6px; }
+    .trust { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .trust div { display: flex; gap: 10px; align-items: center; font-size: 16px; }
+    .ring-ico { width: 22px; height: 22px; flex: none; }
+    .hero-art { position: relative; }
+    .hero-art svg { width: 100%; height: auto; display: block; }
+
+    /* Cards */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { border: 1px solid var(--line); border-radius: 16px; padding: 26px; background: var(--paper); display: flex; flex-direction: column; gap: 6px; }
+    .card h3 { font-size: 24px; }
+    .card .gold-i { font-size: 18px; }
+    .card p { color: var(--muted); font-size: 17px; margin: 6px 0 12px; }
+    .card .tlink { margin-top: auto; align-self: flex-start; }
+    .card.feature { background: var(--navy); border-color: var(--navy); }
+    .card.feature h3, .card.feature .tlink { color: #fff; }
+    .card.feature .gold-i { color: var(--gold-light); }
+    .card.feature p { color: #C9D3E0; }
+    .dots { width: 46px; height: 46px; margin-bottom: 8px; }
+
+    /* Arched tiles */
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .tile { text-decoration: none; }
+    .arch { aspect-ratio: 4 / 4.6; border-radius: 999px 999px 14px 14px; overflow: hidden; position: relative; border: 1px solid var(--line); }
+    .arch svg { width: 100%; height: 100%; display: block; }
+    .tile h3 { font-size: 23px; margin: 16px 0 4px; }
+    .tile p { color: var(--muted); font-size: 17px; margin: 0; }
+
+    /* Philosophy + cycle */
+    .philo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .philo h2 { font-size: clamp(30px, 3.4vw, 42px); margin-bottom: 20px; }
+    .philo h2 span { display: block; }
+    .philo p { color: var(--muted); }
+    .cycle { position: relative; aspect-ratio: 1; max-width: 480px; margin: 0 auto 44px; width: 100%; }
+    .cycle svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .cnode { position: absolute; width: 42%; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.35; }
+    .cnode b { display: block; font: 600 17px/1.2 var(--display); color: var(--navy); margin-bottom: 2px; }
+    .cnode i { font-style: normal; color: var(--gold); font-weight: 700; margin-right: 4px; }
+    .c1 { top: 0; left: 29%; } .c2 { top: 38%; right: 0; } .c3 { bottom: 0; left: 29%; } .c4 { top: 38%; left: 0; }
+    .ccap { position: absolute; top: calc(100% + 14px); left: 0; right: 0; text-align: center; font: italic 500 16px/1.25 var(--display); color: var(--gold-text); }
+
+    /* Services: toggle, radial, accordion */
+    .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 30px; flex-wrap: wrap; }
+    .seg button { border: 0; background: none; border-radius: 999px; padding: 10px 18px; font: 600 16px var(--body); color: var(--ink); cursor: pointer; min-height: 44px; }
+    .seg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+    .svc { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 4vw, 60px); align-items: start; }
+    .radial { position: sticky; top: 100px; }
+    .radial svg { width: 100%; max-width: 440px; display: block; margin: 0 auto; }
+    .radial .node circle { transition: fill .4s var(--ease), stroke .4s var(--ease); }
+    .radial .node text { font: 600 13px var(--body); fill: var(--navy); }
+    .radial .link { transition: opacity .4s var(--ease); }
+    .radial-cap { text-align: center; font: italic 500 18px/1.4 var(--display); color: var(--gold-text); margin-top: 8px; }
+    details.acc { border-top: 1px solid var(--line); }
+    details.acc:last-child { border-bottom: 1px solid var(--line); }
+    details.acc summary { list-style: none; display: flex; align-items: center; gap: 14px; padding: 18px 0; cursor: pointer; }
+    details.acc summary::-webkit-details-marker { display: none; }
+    .acc-ico { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; flex: none; color: var(--gold-deep); font: 600 15px var(--display); }
+    .acc-t { flex: 1; }
+    .acc-t b { display: block; font: 600 20px/1.25 var(--display); color: var(--navy); }
+    .acc-t span { font-size: 16px; color: var(--muted); }
+    .plus { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; color: var(--navy); font-size: 20px; flex: none; transition: transform .3s var(--ease); }
+    details[open] .plus { transform: rotate(45deg); }
+    details.acc .acc-body { padding: 0 0 20px 52px; color: var(--muted); font-size: 17px; }
+    details.acc.dim { opacity: .45; }
+
+    /* Stepper */
+    .model { display: inline-block; border: 1px solid var(--gold); color: var(--gold-deep); border-radius: 999px; padding: 6px 16px; font-size: 15px; font-weight: 600; margin-bottom: 34px; }
+    .stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; }
+    .stepper::before { content: ""; position: absolute; top: 22px; left: 8%; right: 8%; height: 1px; background: var(--line-strong); }
+    .step { position: relative; }
+    .step .node { width: 44px; height: 44px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--gold); display: grid; place-items: center; font: 600 18px var(--display); color: var(--navy); position: relative; margin-bottom: 18px; }
+    .step h3 { font-size: 24px; }
+    .step .gold-i { display: block; margin: 4px 0 8px; font-size: 18px; }
+    .step p { color: var(--muted); font-size: 17px; }
+
+    /* Team */
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .pills button { border: 1px solid var(--line-strong); background: none; border-radius: 999px; padding: 9px 18px; font: 600 16px var(--body); color: var(--ink); cursor: pointer; min-height: 44px; }
+    .pills button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .person { display: grid; grid-template-columns: 150px 1fr 0.8fr; gap: 28px; padding: 26px 0; border-top: 1px solid var(--line); align-items: start; }
+    .person:last-child { border-bottom: 1px solid var(--line); }
+    .person[hidden] { display: none; }
+    .person .arch { aspect-ratio: 3 / 3.8; }
+    .person h3 { font-size: 25px; }
+    .person .role { color: var(--gold-text); font: italic 500 18px var(--display); margin: 4px 0 2px; }
+    .person .cred { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+    .checks, .spec { list-style: none; padding: 0; margin: 0; font-size: 16px; }
+    .checks li { padding: 4px 0 4px 24px; position: relative; }
+    .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+    .spec { border-left: 1px solid var(--line); padding-left: 22px; }
+    .spec b { display: block; font: italic 500 17px var(--display); color: var(--gold-text); margin-bottom: 6px; }
+    .spec li { padding: 3px 0 3px 18px; position: relative; color: var(--muted); }
+    .spec li::before { content: ""; position: absolute; left: 0; top: 12px; width: 7px; height: 7px; background: var(--gold); }
+
+    /* Space */
+    .space { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .space figure { margin: 0; }
+    .space figcaption { margin-top: 12px; font: italic 500 18px var(--display); color: var(--gold-text); }
+
+    /* FAQ */
+    .faq { max-width: 820px; margin: 0 auto; }
+    .faq h2 { text-align: center; font-size: clamp(28px, 3vw, 36px); margin-bottom: 30px; }
+
+    /* Contact */
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+    .contact h2 { font-size: clamp(30px, 3.4vw, 42px); margin-bottom: 18px; }
+    .contact h2 span { display: block; }
+    .bigphone { font: 600 clamp(32px, 3.6vw, 40px)/1.1 var(--display); color: var(--navy); text-decoration: none; display: inline-block; margin: 6px 0 16px; }
+    .facts { list-style: none; padding: 0; margin: 0 0 10px; font-size: 17px; }
+    .facts li { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; }
+    .facts li b { min-width: 104px; color: var(--navy); font-weight: 600; }
+    form.fcard { background: var(--ivory); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 3vw, 32px); }
+    .fcard h3 { font-size: 26px; margin-bottom: 6px; }
+    .fcard .note { font-size: 15px; color: var(--muted); }
+    .fcard label { display: block; font-size: 15px; font-weight: 600; margin: 14px 0 6px; }
+    .fcard input, .fcard textarea, .fcard select { width: 100%; padding: 13px 14px; border: 1px solid var(--line-strong); border-radius: 10px; font: 400 16px var(--body); background: #fff; color: var(--ink); }
+    .fcard input:focus, .fcard textarea:focus, .fcard select:focus, .btn:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fcard .btn { margin-top: 18px; width: 100%; justify-content: center; }
+    .emerg { margin-top: 14px; font-size: 14px; color: var(--alert); }
+
+    footer { background: var(--evening); color: #B9C4D4; padding: 56px 0 28px; font-size: 16px; }
+    .fcols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
+    footer h4 { font: 600 18px var(--display); color: #fff; margin: 0 0 12px; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { padding: 4px 0; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--gold-light); }
+    .follow { font: italic 500 18px var(--display); color: var(--gold-light); margin: 18px 0 10px; }
+    .soc { display: flex; gap: 10px; }
+    .soc a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-dark); display: grid; place-items: center; font-size: 14px; font-weight: 700; color: var(--gold-light); }
+    .legal { border-top: 1px solid var(--line-dark); margin-top: 40px; padding-top: 20px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+
+    /* Motion */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+    .reveal.in { opacity: 1; transform: none; }
+    .breathe { transform-origin: center; animation: breathe 6s ease-in-out infinite; }
+    @keyframes breathe { 50% { transform: scale(1.04); opacity: .85; } }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .breathe { animation: none; }
+      .slide { transition: none; }
+    }
+
+    @media (max-width: 1120px) { .person { grid-template-columns: 130px 1fr; } .spec { grid-column: 2; border-left: 0; padding-left: 0; } }
+    @media (max-width: 940px) {
+      .menu { display: none; position: absolute; top: 67px; left: 0; right: 0; background: var(--paper); flex-direction: column; align-items: flex-start; padding: 16px var(--gutter) 24px; gap: 16px; border-bottom: 1px solid var(--line); }
+      .menu.open { display: flex; }
+      .menu-toggle { display: block; }
+      .hero-grid, .split, .philo, .svc, .contact { grid-template-columns: 1fr; }
+      .radial { position: static; }
+      .tiles, .space { grid-template-columns: 1fr 1fr; }
+      .fcols { grid-template-columns: 1fr 1fr; }
+      .hero-art { max-width: 460px; margin: 0 auto; }
+    }
+    @media (max-width: 700px) {
+      body { font-size: 18px; }
+      .grid2, .stepper, .trust, .r2 { grid-template-columns: 1fr; }
+      .stepper::before { display: none; }
+      .tiles, .space { grid-template-columns: 1fr; }
+      .person { grid-template-columns: 96px 1fr; gap: 18px; }
+      .spec { grid-column: 1 / -1; }
+      .cnode { font-size: 13px; padding: 9px 10px; width: 44%; }
+      .cnode b { font-size: 15px; }
+      .utility .wrap { justify-content: center; text-align: center; }
+      .utility .u-right { display: none; }
+    }
+    @media (hover: hover) and (min-width: 941px) {
+      .card, .tile .arch { transition: transform .3s var(--ease); }
+      .card:hover, .tile:hover .arch { transform: translateY(-3px); }
+    }
+    @media print { header, .utility, .wa-float, .demo-ribbon, form { display: none; } body { background: #fff; } }
+  </style>
+</head>
+<body data-studio-home="/">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="ring">
+        <circle cx="0" cy="0" r="3.2" fill="currentColor"/>
+        <g fill="currentColor" opacity=".75">
+          <circle cx="0" cy="-12" r="1.6"/><circle cx="8.5" cy="-8.5" r="1.6"/><circle cx="12" cy="0" r="1.6"/><circle cx="8.5" cy="8.5" r="1.6"/>
+          <circle cx="0" cy="12" r="1.6"/><circle cx="-8.5" cy="8.5" r="1.6"/><circle cx="-12" cy="0" r="1.6"/><circle cx="-8.5" cy="-8.5" r="1.6"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="utility">
+    <div class="wrap">
+      <span>Need help now? Call <a href="#contact">080 0000 0000</a> · 9 am to 9 pm, every day</span>
+      <span class="u-right"><a href="#daycare">Day-care programme</a> &nbsp;·&nbsp; <a href="#contact">For referring doctors</a></span>
+    </div>
+  </div>
+
+  <header id="hdr">
+    <div class="wrap nav">
+      <a class="logo" href="#top" aria-label="Sahana Centre for Mind and Wellbeing, home">
+        <svg width="34" height="34" viewBox="-17 -17 34 34" style="color:var(--gold)" aria-hidden="true"><use href="#ring"/></svg>
+        <span>Sahana<small>Centre for Mind &amp; Wellbeing</small></span>
+      </a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <nav class="menu" data-menu aria-label="Main">
+        <a href="#care">Ways to get care</a>
+        <a href="#help">What we help with</a>
+        <a href="#services">Services</a>
+        <a href="#team">Our team</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn" href="#contact">Book a first visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Psychiatry, therapy and day care in Jayanagar, Bengaluru</span>
+          <div class="rotator" aria-live="polite">
+            <h1 class="slide on"><span>Struggling is not a weakness.</span><span class="gold-i">Getting help is a strength.</span></h1>
+            <h1 class="slide" aria-hidden="true"><span>Sleepless nights add up.</span><span class="gold-i">So do small, steady changes.</span></h1>
+            <h1 class="slide" aria-hidden="true"><span>Worried about someone you love?</span><span class="gold-i">Start with one conversation.</span></h1>
+          </div>
+          <div class="rot-ctrl">
+            <button class="dash on" aria-label="Show message 1"></button>
+            <button class="dash" aria-label="Show message 2"></button>
+            <button class="dash" aria-label="Show message 3"></button>
+            <button class="pause" aria-pressed="false">Pause</button>
+          </div>
+          <p class="belief">We believe most people get better with the right mix of medical care, talking therapy and daily routine, planned together with you and the people who support you, at a pace that feels safe.</p>
+          <div class="founder">
+            <div class="ph" aria-hidden="true">SR</div>
+            <div><b>Dr. Sharada Rao</b><span>MD Psychiatry · Founder · 18 years of practice</span></div>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="#" data-whatsapp><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.6C28.7 8.6 23 3 16 3z"/></svg>WhatsApp us</a>
+            <a class="btn ghost" href="#contact">Request a call back</a>
+          </div>
+          <p class="or-call">or call <a href="#contact">080 0000 0000</a>. A real person answers.</p>
+          <div class="stars"><b aria-hidden="true">★★★★★</b>5.0 on Google, from 240 reviews <em>(sample figures)</em></div>
+          <div class="trust">
+            <div><svg class="ring-ico" viewBox="-17 -17 34 34" style="color:var(--gold)" aria-hidden="true"><use href="#ring"/></svg>No referral needed</div>
+            <div><svg class="ring-ico" viewBox="-17 -17 34 34" style="color:var(--gold)" aria-hidden="true"><use href="#ring"/></svg>Private and confidential</div>
+            <div><svg class="ring-ico" viewBox="-17 -17 34 34" style="color:var(--gold)" aria-hidden="true"><use href="#ring"/></svg>English, Kannada, Hindi, Tamil</div>
+            <div><svg class="ring-ico" viewBox="-17 -17 34 34" style="color:var(--gold)" aria-hidden="true"><use href="#ring"/></svg>In person and online</div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 520 560">
+            <defs>
+              <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#F3E2BE"/><stop offset=".6" stop-color="#EADCC0" stop-opacity=".55"/><stop offset="1" stop-color="#F6F2EA" stop-opacity="0"/></radialGradient>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3C66"/><stop offset="1" stop-color="#122C4F"/></linearGradient>
+              <clipPath id="archclip"><path d="M150 520V250a110 110 0 0 1 220 0v270z"/></clipPath>
+            </defs>
+            <circle class="breathe" cx="260" cy="270" r="250" fill="url(#glow)"/>
+            <g fill="#B08D57" opacity=".55">
+              <circle cx="260" cy="40" r="4"/><circle cx="375" cy="70" r="4"/><circle cx="455" cy="150" r="4"/><circle cx="485" cy="265" r="4"/><circle cx="455" cy="380" r="4"/><circle cx="375" cy="460" r="4"/>
+              <circle cx="145" cy="70" r="4"/><circle cx="65" cy="150" r="4"/><circle cx="35" cy="265" r="4"/><circle cx="65" cy="380" r="4"/><circle cx="145" cy="460" r="4"/>
+            </g>
+            <path d="M140 528V250a120 120 0 0 1 240 0v278z" fill="#FBF8F2" stroke="#B08D57" stroke-width="2"/>
+            <g clip-path="url(#archclip)">
+              <rect x="150" y="130" width="220" height="400" fill="url(#sky)"/>
+              <circle cx="300" cy="230" r="26" fill="#EADCC0"/>
+              <circle cx="312" cy="222" r="24" fill="#1B3C66"/>
+              <g fill="#D9C29A"><circle cx="200" cy="200" r="1.8"/><circle cx="235" cy="170" r="1.4"/><circle cx="340" cy="290" r="1.4"/><circle cx="190" cy="280" r="1.2"/><circle cx="260" cy="190" r="1.2"/></g>
+              <path d="M150 430c40-30 80-34 120-18s70 10 100-12v130H150z" fill="#2B4A6F"/>
+              <path d="M150 460c50-20 90-18 130-2s60 8 90-6v80H150z" fill="#8FA58A"/>
+            </g>
+            <rect x="120" y="520" width="280" height="14" rx="7" fill="#EAE3D3"/>
+            <g transform="translate(330 452)">
+              <rect x="-4" y="0" width="8" height="66" fill="#6E5228"/>
+              <path d="M-30 0h60l-14-46h-32z" fill="#D9C29A"/>
+              <ellipse class="breathe" cx="0" cy="10" rx="40" ry="18" fill="#F3E2BE" opacity=".5"/>
+              <rect x="-20" y="64" width="40" height="6" rx="3" fill="#6E5228"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ways to get care -->
+    <section class="band" id="care">
+      <div class="wrap">
+        <div class="split reveal">
+          <h2>Four ways to get care.</h2>
+          <p>Some people need one conversation. Others need a few months of structured support. Start wherever feels right, and we will help you change course if your needs change.</p>
+        </div>
+        <div class="grid2">
+          <article class="card reveal">
+            <svg class="dots" viewBox="-17 -17 34 34" style="color:var(--gold)" aria-hidden="true"><use href="#ring"/></svg>
+            <h3>Clinic consultations</h3><span class="gold-i">Unhurried, face to face.</span>
+            <p>A 60-minute first meeting with a psychiatrist or psychologist, followed by a clear written plan you take home.</p>
+            <a class="tlink" href="#contact">Book a visit</a>
+          </article>
+          <article class="card reveal">
+            <svg class="dots" viewBox="-17 -17 34 34" style="color:var(--gold)" aria-hidden="true"><use href="#ring"/></svg>
+            <h3>Online sessions</h3><span class="gold-i">Care from your own room.</span>
+            <p>Secure video sessions for follow-ups and therapy, with prescriptions sent to you digitally where appropriate.</p>
+            <a class="tlink" href="#contact">How online works</a>
+          </article>
+          <article class="card feature reveal" id="daycare">
+            <svg class="dots" viewBox="-17 -17 34 34" style="color:var(--gold-light)" aria-hidden="true"><use href="#ring"/></svg>
+            <h3>Day-care programme</h3><span class="gold-i">Structure, without staying overnight.</span>
+            <p>Weekdays from 10 am to 4 pm: therapy groups, skills practice, yoga and a shared lunch, then home every evening.</p>
+            <a class="tlink" href="#services">See a typical day</a>
+          </article>
+          <article class="card reveal">
+            <svg class="dots" viewBox="-17 -17 34 34" style="color:var(--gold)" aria-hidden="true"><use href="#ring"/></svg>
+            <h3>Home visits</h3><span class="gold-i">When leaving home is hard.</span>
+            <p>A doctor and nurse visit older adults and people who cannot yet travel, anywhere in South Bengaluru.</p>
+            <a class="tlink" href="#contact">Ask about home visits</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. What we help with -->
+    <section id="help">
+      <div class="wrap">
+        <div class="split reveal">
+          <h2>What we help with.</h2>
+          <p>You don't need a diagnosis to come in. Many people simply say "something isn't right". These are the concerns we see most often.</p>
+        </div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+    </section>
+
+    <!-- 5. Philosophy -->
+    <section class="band">
+      <div class="wrap philo">
+        <div class="reveal">
+          <span class="eyebrow">Our approach</span>
+          <h2><span>Mind and body move together.</span><span class="gold-i">So does recovery.</span></h2>
+          <p>Stress rarely stays in one place. It disturbs sleep, which drains energy, which makes it harder to see friends or keep routines, which adds more stress.</p>
+          <p>We look at the whole loop, not just one symptom. Sometimes medicine is part of the answer, sometimes it isn't. Most often it's therapy, sleep, movement and routine working together.</p>
+          <p>Breaking the cycle at any point makes the next step a little easier.</p>
+        </div>
+        <div class="cycle reveal" aria-label="A cycle: stress leads to poor sleep, low energy, withdrawal, and back to stress">
+          <svg viewBox="0 0 400 400" aria-hidden="true">
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#B08D57"/></marker></defs>
+            <circle cx="200" cy="200" r="128" fill="none" stroke="#B08D57" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <path d="M292 108a130 130 0 0 1 20 40" fill="none" stroke="#B08D57" stroke-width="2" marker-end="url(#ar)"/>
+            <path d="M292 292a130 130 0 0 1-40 22" fill="none" stroke="#B08D57" stroke-width="2" marker-end="url(#ar)"/>
+            <path d="M108 292a130 130 0 0 1-20-40" fill="none" stroke="#B08D57" stroke-width="2" marker-end="url(#ar)"/>
+            <path d="M108 108a130 130 0 0 1 40-22" fill="none" stroke="#B08D57" stroke-width="2" marker-end="url(#ar)"/>
+          </svg>
+          <div class="cnode c1"><b><i>1</i>Stress</b>Work, exams, money, loss</div>
+          <div class="cnode c2"><b><i>2</i>Poor sleep</b>Racing thoughts at night</div>
+          <div class="cnode c3"><b><i>3</i>Low energy</b>Mornings feel heavy</div>
+          <div class="cnode c4"><b><i>4</i>Pulling away</b>Fewer calls, skipped plans</div>
+          <div class="ccap">Break it at any point.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Services -->
+    <section id="services">
+      <div class="wrap">
+        <div class="split reveal">
+          <h2>Services, on their own or together.</h2>
+          <p>Not everyone needs every service. Choose one, or let us coordinate several around you, with one person keeping track of the whole plan.</p>
+        </div>
+        <div class="seg" role="group" aria-label="View services">
+          <button aria-pressed="true" data-mode="single">One service</button>
+          <button aria-pressed="false" data-mode="integrated">Integrated care</button>
+        </div>
+        <div class="svc">
+          <div class="radial">
+            <svg viewBox="0 0 440 440" id="radial" aria-hidden="true"></svg>
+            <p class="radial-cap" id="radialCap">Pick the one service you need. Nothing more.</p>
+          </div>
+          <div id="acc"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Process -->
+    <section class="band">
+      <div class="wrap">
+        <div class="split reveal">
+          <h2>Recovery, in three stages.</h2>
+          <p>Every plan is different, but most follow the same shape. You always know which stage you're in and what comes next.</p>
+        </div>
+        <span class="model">The Steady Steps model</span>
+        <div class="stepper">
+          <div class="step reveal"><div class="node">1</div><h3>Understand</h3><span class="gold-i">Listen before we label.</span><p>One or two long conversations with you and, if you wish, your family. We look at sleep, health, history and what matters to you.</p></div>
+          <div class="step reveal"><div class="node">2</div><h3>Stabilise</h3><span class="gold-i">First, feel safer.</span><p>Short-term goals: steadier sleep, fewer crises, a routine. Medicine only if it truly helps, and always explained.</p></div>
+          <div class="step reveal"><div class="node">3</div><h3>Rebuild</h3><span class="gold-i">Back to your life.</span><p>Therapy, skills and gradual return to work, study or family roles, with fewer visits as you grow more confident.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Team -->
+    <section id="team">
+      <div class="wrap">
+        <div class="split reveal">
+          <h2>The people you'll meet.</h2>
+          <p>A small team that works together on every plan, so you never have to repeat your story from the beginning.</p>
+        </div>
+        <div class="pills" role="group" aria-label="Filter team by who they help">
+          <button aria-pressed="true" data-aud="all">Everyone</button>
+          <button aria-pressed="false" data-aud="adults">Adults</button>
+          <button aria-pressed="false" data-aud="young">Children and teens</button>
+          <button aria-pressed="false" data-aud="elders">Older adults</button>
+        </div>
+        <div id="people"></div>
+      </div>
+    </section>
+
+    <!-- 14. Space -->
+    <section class="band">
+      <div class="wrap">
+        <div class="split reveal">
+          <h2>A space that feels like a home.</h2>
+          <p>Quiet rooms with natural light, a garden courtyard, and nothing that looks like a hospital ward. Photographs of the real centre go here.</p>
+        </div>
+        <div class="space" id="space"></div>
+      </div>
+    </section>
+
+    <!-- 16. FAQ -->
+    <section id="faq">
+      <div class="wrap faq">
+        <h2 class="reveal">Questions families ask first.</h2>
+        <div id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- 17. Contact -->
+    <section class="band" id="contact">
+      <div class="wrap contact">
+        <div class="reveal">
+          <h2><span>The first step is a phone call.</span><span class="gold-i">We'll take it from there.</span></h2>
+          <a class="bigphone" href="#contact">080 0000 0000</a>
+          <ul class="facts">
+            <li><b>Hours</b>Clinic 9 am to 9 pm, every day. Day care weekdays, 10 am to 4 pm.</li>
+            <li><b>Languages</b>English, Kannada, Hindi, Tamil</li>
+            <li><b>Address</b>No. 7, 11th Main, 4th Block, Jayanagar, Bengaluru 560011</li>
+            <li><b>Online</b>Video sessions across India</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <p style="color:var(--muted)">Leave your number and a good time to call. A member of our care team, not a call centre, will ring you back within one working day.</p>
+          <form class="fcard" data-demo-form>
+            <h3>Request a call back</h3>
+            <p class="note">What you share here is seen only by our care team.</p>
+            <div class="r2">
+              <div><label for="fn">Your name</label><input id="fn" required autocomplete="name" /></div>
+              <div><label for="fp">Phone</label><input id="fp" type="tel" required autocomplete="tel" /></div>
+            </div>
+            <label for="ff">Who is this for?</label>
+            <select id="ff"><option>Myself</option><option>My child or teenager</option><option>My partner or spouse</option><option>My parent or an older relative</option><option>Someone else</option></select>
+            <label for="fm">Anything you'd like us to know (optional)</label>
+            <textarea id="fm" rows="3"></textarea>
+            <button class="btn" type="submit">Request a call back</button>
+            <p class="form-msg" hidden></p>
+            <p class="emerg">In an emergency or if you are thinking of harming yourself, please call 112, or Tele-MANAS on 14416 (free, 24 hours, many Indian languages).</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fcols">
+        <div>
+          <h4>Sahana Centre for Mind &amp; Wellbeing</h4>
+          <p style="font-size:15px">A fictional psychiatry and day-care centre, built as a sample website.</p>
+          <div class="follow">Follow Sahana</div>
+          <div class="soc"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="YouTube">YT</a><a href="#" aria-label="LinkedIn">in</a></div>
+        </div>
+        <div><h4>Care</h4><ul><li><a href="#care">Clinic visits</a></li><li><a href="#care">Online sessions</a></li><li><a href="#daycare">Day care</a></li><li><a href="#care">Home visits</a></li></ul></div>
+        <div><h4>Learn</h4><ul><li><a href="#help">What we help with</a></li><li><a href="#services">Services</a></li><li><a href="#team">Our team</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+        <div><h4>Visit</h4><ul><li>Jayanagar, Bengaluru</li><li>080 0000 0000</li><li>Every day, 9 am to 9 pm</li></ul></div>
+      </div>
+      <div class="legal">
+        <span>© <span data-year></span> Sahana Centre (fictional, for demonstration) · Website by <a href="/" style="color:var(--gold-light)">our studio</a></span>
+        <span>Privacy · Terms · Accessibility · Everything you share is confidential.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="#" data-whatsapp aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.6C28.7 8.6 23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2z"/></svg></a>
+
+  <script src="/assets/demo.js"></script>
+  <script>
+  {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Header shadow
+    const hdr = document.getElementById('hdr');
+    addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+    // Headline rotator with pause
+    const slides = [...document.querySelectorAll('.slide')];
+    const dashes = [...document.querySelectorAll('.dash')];
+    const pauseBtn = document.querySelector('.pause');
+    let cur = 0, paused = reduce, timer;
+    const show = i => {
+      cur = i;
+      slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+      dashes.forEach((d, k) => d.classList.toggle('on', k === i));
+    };
+    const tick = () => { clearInterval(timer); if (!paused) timer = setInterval(() => show((cur + 1) % slides.length), 6000); };
+    dashes.forEach((d, k) => d.addEventListener('click', () => { show(k); tick(); }));
+    pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.textContent = paused ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-pressed', paused); tick(); });
+    if (reduce) { pauseBtn.textContent = 'Play'; pauseBtn.setAttribute('aria-pressed', 'true'); }
+    tick();
+
+    // Condition tiles with arched illustrations
+    const palettes = [['#EADCC0','#B08D57'],['#DCE5D8','#8FA58A'],['#E1E6EE','#122C4F'],['#F1EBDF','#846433'],['#E6E9DF','#6E8A68'],['#E9E2D6','#46505C']];
+    const scene = (i, [bg, fg]) => `<svg viewBox="0 0 200 230" preserveAspectRatio="xMidYMid slice"><rect width="200" height="230" fill="${bg}"/>
+      <circle cx="${60 + i * 16}" cy="70" r="26" fill="${fg}" opacity=".22"/>
+      <path d="M0 170c40-26 80-30 120-14s60 8 80-6v80H0z" fill="${fg}" opacity=".35"/>
+      <g transform="translate(100 120)" fill="${fg}"><circle r="6"/>${[0,45,90,135,180,225,270,315].map(a => `<circle cx="${Math.round(Math.cos(a*Math.PI/180)*26)}" cy="${Math.round(Math.sin(a*Math.PI/180)*26)}" r="3" opacity=".7"/>`).join('')}</g></svg>`;
+    const conditions = [
+      ['Anxiety and panic', 'When worry runs the day, and sometimes the night.'],
+      ['Depression and low mood', 'When even small things feel heavy.'],
+      ['Sleep problems', 'Lying awake, waking early, never feeling rested.'],
+      ['Alcohol and addiction', 'Wanting to cut down, and finding it hard alone.'],
+      ['Children and teenagers', 'Exam stress, screens, moods, school refusal.'],
+      ['Memory and ageing', 'Forgetfulness, confusion, and caring for a parent.'],
+    ];
+    document.getElementById('tiles').innerHTML = conditions.map(([t, s], i) =>
+      `<a class="tile reveal" href="#contact"><div class="arch">${scene(i, palettes[i])}</div><h3>${t}</h3><p>${s}</p></a>`).join('');
+
+    // Services: radial diagram + accordion
+    const services = [
+      ['Psychiatric consultation', 'Assessment, diagnosis and medicine reviews.', 'A detailed first meeting, then follow-ups every few weeks. We explain every medicine, its purpose and side effects, and how long you may need it.'],
+      ['Psychotherapy (CBT and more)', 'Weekly talking therapy, 50 minutes.', 'Cognitive behavioural therapy, acceptance-based therapy and supportive counselling, matched to your concern and comfort.'],
+      ['Family and couples sessions', 'Bring the people who matter.', 'Families learn how to help without pressure. Couples work on communication, conflict and recovering trust.'],
+      ['Day-care programme', 'Weekdays, 10 am to 4 pm.', 'A structured day with groups, skills practice, yoga, creative work and lunch, for 4 to 12 weeks depending on need.'],
+      ['De-addiction support', 'Safe, medically guided cutting down.', 'Outpatient detox where safe, relapse prevention groups, and family support. Referral to residential care if needed.'],
+      ['Child and adolescent clinic', 'For ages 6 to 18, with parents.', 'Assessment for attention, learning, mood and behaviour concerns, with school liaison when you want it.'],
+      ['Memory clinic', 'For older adults and their carers.', 'Memory testing, medical review and practical help for families caring for someone with dementia.'],
+      ['Sleep clinic', 'Better nights without dependence.', 'Sleep diaries, CBT for insomnia, and careful, short-term use of medicine only when it helps.'],
+    ];
+    const integratedSet = [0, 1, 2, 3];
+    document.getElementById('acc').innerHTML = services.map(([t, s, b], i) =>
+      `<details class="acc" data-i="${i}"><summary><span class="acc-ico">${i + 1}</span><span class="acc-t"><b>${t}</b><span>${s}</span></span><span class="plus" aria-hidden="true">+</span></summary><div class="acc-body">${b}</div></details>`).join('');
+    const radial = document.getElementById('radial');
+    const short = ['Psychiatry', 'Therapy', 'Family', 'Day care', 'De-addiction', 'Young people', 'Memory', 'Sleep'];
+    const pts = short.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / short.length; return [220 + Math.cos(a) * 160, 220 + Math.sin(a) * 160]; });
+    const drawRadial = mode => {
+      const on = i => mode === 'single' ? i === sel : integratedSet.includes(i);
+      radial.innerHTML = `<circle cx="220" cy="220" r="160" fill="none" stroke="#B08D57" stroke-width="1" stroke-dasharray="2 6" stroke-linecap="round"/>` +
+        pts.map(([x, y], i) => `<line class="link" x1="220" y1="220" x2="${x}" y2="${y}" stroke="#122C4F" stroke-width="1.5" opacity="${on(i) ? .5 : 0}"/>`).join('') +
+        `<circle cx="220" cy="220" r="48" fill="#122C4F"/><text x="220" y="227" text-anchor="middle" font-family="Source Serif 4, serif" font-size="22" font-style="italic" fill="#D9C29A">You</text>` +
+        pts.map(([x, y], i) => `<g class="node"><circle cx="${x}" cy="${y}" r="30" fill="${on(i) ? '#EADCC0' : '#FBF8F2'}" stroke="${on(i) ? '#B08D57' : 'rgba(18,44,79,.26)'}" stroke-width="1.5"/><text x="${x}" y="${y + (y > 220 ? 50 : -40)}" text-anchor="middle">${short[i]}</text><text x="${x}" y="${y + 5}" text-anchor="middle" font-family="Source Serif 4, serif" font-size="15">${i + 1}</text></g>`).join('');
+    };
+    let mode = 'single', sel = 0;
+    const accs = [...document.querySelectorAll('details.acc')];
+    const cap = document.getElementById('radialCap');
+    const applyMode = () => {
+      accs.forEach((d, i) => d.classList.toggle('dim', mode === 'integrated' && !integratedSet.includes(i)));
+      cap.textContent = mode === 'single' ? 'Pick the one service you need. Nothing more.' : 'A typical integrated plan: four services, one coordinator.';
+      drawRadial(mode);
+    };
+    accs.forEach((d, i) => d.addEventListener('toggle', () => { if (d.open) { sel = i; accs.forEach(o => { if (o !== d) o.open = false; }); if (mode === 'single') drawRadial(mode); } }));
+    document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      mode = b.dataset.mode; applyMode();
+    }));
+    applyMode();
+
+    // Team
+    const people = [
+      { n: 'Dr. Sharada Rao', r: 'Consultant psychiatrist · Founder', c: 'MBBS, MD (Psychiatry) · 18 years', aud: ['adults', 'elders'], ini: 'SR', pts: ['Leads every treatment plan', 'Special interest in mood and sleep', 'Sees patients in person and online'], sp: ['Depression', 'Bipolar disorder', 'Insomnia', 'Memory concerns'] },
+      { n: 'Dr. Imran Qureshi', r: 'Child and adolescent psychiatrist', c: 'MBBS, MD, DM (Child Psychiatry) · 9 years', aud: ['young'], ini: 'IQ', pts: ['Works closely with parents and schools', 'Calm, play-based first visits', 'Saturday clinic for students'], sp: ['ADHD', 'Exam anxiety', 'School refusal', 'Screen overuse'] },
+      { n: 'Ms. Kavya Hegde', r: 'Clinical psychologist', c: 'M.Phil Clinical Psychology, RCI registered · 11 years', aud: ['adults', 'young'], ini: 'KH', pts: ['CBT and acceptance-based therapy', 'Leads day-care therapy groups', 'Sessions in English and Kannada'], sp: ['Anxiety and panic', 'OCD', 'Grief', 'Relationship stress'] },
+      { n: 'Mr. Joseph Mathew', r: 'Psychiatric social worker', c: 'M.Phil Psychiatric Social Work · 14 years', aud: ['adults', 'elders'], ini: 'JM', pts: ['Coordinates integrated care plans', 'Family and carer support', 'Home-visit programme lead'], sp: ['De-addiction', 'Family therapy', 'Dementia care', 'Return to work'] },
+    ];
+    const peopleEl = document.getElementById('people');
+    peopleEl.innerHTML = people.map((p, i) => `<article class="person reveal" data-aud="${p.aud.join(' ')}">
+      <div class="arch" aria-hidden="true">${scene(i + 1, palettes[(i * 2) % 6]).replace('</svg>', `<text x="100" y="210" text-anchor="middle" font-family="Source Serif 4, serif" font-size="34" fill="#122C4F" opacity=".8">${p.ini}</text></svg>`)}</div>
+      <div><h3>${p.n}</h3><div class="role">${p.r}</div><div class="cred">${p.c}</div><ul class="checks">${p.pts.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <ul class="spec"><b>Helps with</b>${p.sp.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('');
+    document.querySelectorAll('.pills button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.pills button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      peopleEl.querySelectorAll('.person').forEach(p => { p.hidden = b.dataset.aud !== 'all' && !p.dataset.aud.split(' ').includes(b.dataset.aud); });
+    }));
+
+    // The space
+    const rooms = [['The garden courtyard', '#DCE5D8', '#8FA58A'], ['Quiet consultation rooms', '#F1EBDF', '#B08D57'], ['The day-care studio', '#E1E6EE', '#122C4F']];
+    document.getElementById('space').innerHTML = rooms.map(([t, bg, fg], i) => `<figure class="reveal"><div class="arch">${`<svg viewBox="0 0 200 230" preserveAspectRatio="xMidYMid slice"><rect width="200" height="230" fill="${bg}"/>
+      <rect x="40" y="60" width="120" height="90" rx="60" ry="60" fill="#FBF8F2" opacity=".8"/><rect x="0" y="170" width="200" height="60" fill="${fg}" opacity=".3"/>
+      ${i === 0 ? '<circle cx="70" cy="150" r="22" fill="#8FA58A"/><circle cx="130" cy="145" r="28" fill="#6E8A68"/>' : i === 1 ? '<rect x="60" y="140" width="80" height="34" rx="10" fill="#B08D57" opacity=".7"/><rect x="138" y="120" width="6" height="54" fill="#6E5228"/>' : '<circle cx="70" cy="160" r="10" fill="#122C4F"/><circle cx="100" cy="160" r="10" fill="#122C4F" opacity=".8"/><circle cx="130" cy="160" r="10" fill="#122C4F" opacity=".6"/>'}
+      <text x="100" y="218" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" fill="#46505C">Photo of the real space goes here</text></svg>`}</div><figcaption>${t}</figcaption></figure>`).join('');
+
+    // FAQ
+    const faqs = [
+      ['Do I need a referral from another doctor?', 'No. You can book directly. If another doctor is already treating you, we will work with them with your permission.'],
+      ['Will I have to take medicine?', 'Not necessarily. Many people improve with therapy and routine changes alone. If we suggest medicine, we explain why, and the decision is yours.'],
+      ['Is everything I say kept private?', 'Yes. Your records are confidential and shared only with your written consent, except in rare situations where someone\'s safety is at serious risk.'],
+      ['Can my family come to the first visit?', 'Yes, if you would like them to. We usually spend part of the time with you alone and part with family together.'],
+      ['How much does a consultation cost?', 'A first psychiatric consultation is ₹2,000 and follow-ups are ₹1,200. Therapy sessions are ₹1,500. Day-care fees depend on the number of days per week. (Sample prices.)'],
+      ['Is the day-care programme the same as being admitted?', 'No. Day care is voluntary and you go home every evening. It is never forced treatment.'],
+      ['What if someone is in crisis right now?', 'Call 112 or the free Tele-MANAS helpline on 14416 straight away. You can also call us during opening hours for an urgent appointment.'],
+    ];
+    document.getElementById('faqList').innerHTML = faqs.map(([q, a]) =>
+      `<details class="acc"><summary><span class="acc-t"><b>${q}</b></span><span class="plus" aria-hidden="true">+</span></summary><div class="acc-body" style="padding-left:0">${a}</div></details>`).join('');
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) revealEls.forEach(e => e.classList.add('in'));
+    else {
+      const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      revealEls.forEach((e, i) => { e.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(e); });
+    }
+  }
+  </script>
+</body>
+</html>

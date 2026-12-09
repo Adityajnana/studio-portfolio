@@ -63,7 +63,7 @@
     .service.dark p { color: #b8c4bc; }
     .service.dark .tag { background: rgba(255,255,255,0.1); color: #f3c3a4; }
 
-    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .work-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
     .work { text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: transform .18s, box-shadow .18s; display: block; }
     .work:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(22,20,15,0.1); }
     .thumb { height: 200px; position: relative; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -77,6 +77,9 @@
     .thumb.coaching { background: linear-gradient(150deg, #2a46a8, #13235b); }
     .thumb.coaching .t { font-weight: 800; }
     .thumb.coaching .t mark { background: none; color: #ffb627; }
+    .thumb.mind { background: linear-gradient(150deg, #1B3C66, #122C4F); }
+    .thumb.mind .t { font-family: 'Instrument Serif', serif; font-size: 30px; color: #F6F2EA; }
+    .thumb.mind .t i { color: #D9C29A; }
     .work-body { padding: 20px 22px 24px; }
     .work-body h3 { margin: 0 0 4px; font-size: 18px; }
     .work-body p { margin: 0; color: var(--muted); font-size: 15px; }
@@ -191,7 +194,7 @@
       <div class="wrap">
         <div class="head">
           <div class="label">Sample work</div>
-          <h2>Websites for three kinds of business</h2>
+          <h2>Websites for four kinds of business</h2>
           <p>These are fictional businesses, built to show what your site could look like. Click through: they work on phones too.</p>
         </div>
         <div class="work-grid">
@@ -206,6 +209,10 @@
           <a class="work" href="/coaching/">
             <div class="thumb coaching"><div class="bar"><i></i><i></i><i></i></div><div class="t">Small batches. <mark>Real results.</mark></div></div>
             <div class="work-body"><h3>Prayatna Learning Centre</h3><p>Coaching centre: courses and fees, batch timetable, results, demo-class sign-up.</p><span class="go">View site →</span></div>
+          </a>
+          <a class="work" href="/mindcare/">
+            <div class="thumb mind"><div class="bar"><i></i><i></i><i></i></div><div class="t">Struggling is not a weakness. <i>Getting help is a strength.</i></div></div>
+            <div class="work-body"><h3>Sahana Centre for Mind &amp; Wellbeing</h3><p>Psychiatry and day care: care options, services explorer, team filter, call-back form.</p><span class="go">View site →</span></div>
           </a>
         </div>
       </div>
