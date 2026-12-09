@@ -12,7 +12,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = path.join(__dirname, 'public');
-const SITES = ['clinic', 'cafe', 'coaching', 'mindcare'];
+const SITES = ['clinic', 'cafe', 'coaching', 'mindcare', 'campus'];
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -46,8 +46,10 @@ http
     }
 
     // Subdomain routing: clinic.yourdomain.in -> /clinic
-    const sub = (req.headers.host || '').split('.')[0];
-    if (SITES.includes(sub) && !urlPath.startsWith('/' + sub + '/') && !urlPath.startsWith('/assets/')) {
+    // campus.example.com or campus-portal.up.railway.app both serve /campus/.
+    const first = (req.headers.host || '').split('.')[0].toLowerCase();
+    const sub = SITES.find(s => first === s || first.startsWith(s + '-'));
+    if (sub && !urlPath.startsWith('/' + sub + '/') && !urlPath.startsWith('/assets/')) {
       urlPath = '/' + sub + urlPath;
     }
 

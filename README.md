@@ -8,6 +8,8 @@ The studio's home page plus three sample client websites, all served by one tiny
 | `/clinic/` | Sample site: Hasiru Dental Care (fictional dental clinic) |
 | `/cafe/` | Sample site: Kaapi Katte (fictional café) |
 | `/coaching/` | Sample site: Prayatna Learning Centre (fictional coaching centre) |
+| `/mindcare/` | Sample site: Sahana Mind Care (fictional clinic, "calm premium" style) |
+| `/campus/` | Demo portal: Kaveri Valley College campus portal for students, teachers and leaders (see `public/campus/README.md`) |
 
 Every sample site shows a "fictional business" ribbon at the top.
 
@@ -30,7 +32,8 @@ Then open http://localhost:3000.
 Once you own a domain, add these in Railway under **Settings → Networking → Custom Domain**, and add the DNS records Railway shows you at your domain registrar:
 
 - `yourstudio.in` → the studio home page
-- `clinic.yourstudio.in`, `cafe.yourstudio.in`, `coaching.yourstudio.in` → each sample site
+- `clinic.yourstudio.in`, `cafe.yourstudio.in`, `coaching.yourstudio.in`, `mindcare.yourstudio.in` → each sample site
+- `campus.yourstudio.in`, or a second Railway domain such as `campus-portal.up.railway.app` → the campus portal (any host whose first label is `campus` or starts with `campus-`)
 
 The server routes each subdomain to the right sample automatically.
 
