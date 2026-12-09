@@ -25,6 +25,7 @@ const TYPES = {
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.json': 'application/json',
+  '.mp4': 'video/mp4',
 };
 
 function send(res, status, body, type) {
@@ -34,6 +35,25 @@ function send(res, status, body, type) {
     'Cache-Control': status === 200 ? 'public, max-age=300' : 'no-store',
   });
   res.end(body);
+}
+
+// Videos are streamed with Range support so phones and Safari can play and seek them.
+function sendVideo(req, res, file) {
+  fs.stat(file, (err, st) => {
+    if (err) return send(res, 404, 'Not found');
+    const head = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' };
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (!m || (m[1] === '' && m[2] === '')) {
+      res.writeHead(200, { ...head, 'Content-Length': st.size });
+      return req.method === 'HEAD' ? res.end() : fs.createReadStream(file).pipe(res);
+    }
+    let start = m[1] === '' ? st.size - Number(m[2]) : Number(m[1]);
+    let end = m[1] === '' || m[2] === '' ? st.size - 1 : Math.min(Number(m[2]), st.size - 1);
+    if (start < 0) start = 0;
+    if (start > end || start >= st.size) { res.writeHead(416, { 'Content-Range': `bytes */${st.size}` }); return res.end(); }
+    res.writeHead(206, { ...head, 'Content-Range': `bytes ${start}-${end}/${st.size}`, 'Content-Length': end - start + 1 });
+    return req.method === 'HEAD' ? res.end() : fs.createReadStream(file, { start, end }).pipe(res);
+  });
 }
 
 http
@@ -62,6 +82,8 @@ http
     if (urlPath.endsWith('/')) urlPath += 'index.html';
     const file = path.normalize(path.join(ROOT, urlPath));
     if (!file.startsWith(ROOT)) return send(res, 403, 'Forbidden');
+
+    if (path.extname(file).toLowerCase() === '.mp4') return sendVideo(req, res, file);
 
     fs.readFile(file, (err, data) => {
       if (err) {

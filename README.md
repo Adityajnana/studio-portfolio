@@ -14,6 +14,8 @@ The studio's home page plus three sample client websites, all served by one tiny
 
 Every sample site shows a "fictional business" ribbon at the top.
 
+Advert videos (30 seconds, with music) are in `public/videos/`: wide versions play on the home page, vertical versions are for Reels, WhatsApp Status and LinkedIn. Strategy, captions, sources and how to re-make them: `marketing/README.md`.
+
 ## Run it on your computer
 
 ```

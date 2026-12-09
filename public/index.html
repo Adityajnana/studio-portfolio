@@ -86,6 +86,12 @@
     .work-body p { margin: 0; color: var(--muted); font-size: 15px; }
     .work-body .go { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--accent); font-size: 14px; }
 
+    .ad { margin: 0 0 36px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; align-items: center; }
+    .ad video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 22px; background: #191512; box-shadow: 0 24px 60px rgba(0,0,0,.18); }
+    .ad h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1.1; margin: 8px 0 12px; }
+    .ad p { color: var(--muted, #6b635b); margin: 0; }
+    #work .ad { margin: 48px 0 0; }
+    @media (max-width: 860px) { .ad { grid-template-columns: 1fr; gap: 18px; } }
     .case { background: var(--deep); color: #eef1ec; border-radius: 28px; padding: 52px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
     .case h2 { color: #fff; }
     .case p { color: #b8c4bc; }
@@ -216,11 +222,31 @@
             <div class="work-body"><h3>Sahana Centre for Mind &amp; Wellbeing</h3><p>Psychiatry and day care: care options, services explorer, team filter, call-back form.</p><span class="go">View site →</span></div>
           </a>
         </div>
+        <figure class="ad">
+          <video controls playsinline preload="none" poster="videos/ad-websites-poster.jpg" aria-label="30-second video: what a website does for a small business">
+            <source src="videos/ad-websites-wide.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <div class="label">30 seconds · sound on</div>
+            <h3>When someone searches, be the one they find.</h3>
+            <p>Your prices, timings and booking on one clear page. Live in about two weeks, from ₹15,000, and you never have to learn a tool.</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <section id="portals">
       <div class="wrap">
+        <figure class="ad">
+          <video controls playsinline preload="none" poster="videos/ad-portal-poster.jpg" aria-label="30-second video: how a team portal replaces spreadsheets and WhatsApp groups">
+            <source src="videos/ad-portal-wide.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <div class="label">30 seconds · sound on</div>
+            <h3>Less time on paperwork. More time with people.</h3>
+            <p>Daily updates in one tap, bills that read themselves, data errors caught early, and every site on one screen. Built for NGOs and research teams.</p>
+          </figcaption>
+        </figure>
         <div class="case">
           <div>
             <div class="label">Case study · Public-health research project, Karnataka</div>

@@ -1,0 +1,13 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 540px; height: 960px; overflow: hidden; }
+body { font-family: 'Inter Display', 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 540px; height: 960px; overflow: hidden; }
+.el { position: absolute; will-change: transform, opacity; transform-origin: 50% 50%; }
+.phone { background: #111; border-radius: 42px; padding: 10px; box-shadow: 0 30px 70px rgba(0,0,0,.35), 0 0 0 2px #2a2a2a inset; position: relative; }
+.phone .notch { position: absolute; top: 18px; left: 50%; width: 80px; height: 20px; margin-left: -40px; background: #111; border-radius: 12px; z-index: 2; }
+.phone .screen { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: #fff; }
+.phone .scroll { display: block; will-change: transform; }
+.tap { width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.55); border: 3px solid rgba(255,255,255,.95); box-shadow: 0 0 0 6px rgba(0,0,0,.12); z-index: 30; }
+.cap { left: 30px; right: 30px; text-align: center; font-weight: 800; letter-spacing: -.02em; line-height: 1.04; }
+.chip { padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 20px; white-space: nowrap; box-shadow: 0 10px 24px rgba(0,0,0,.15); }
+.small { font-size: 13px; font-weight: 500; opacity: .75; }

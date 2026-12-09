@@ -1,0 +1,58 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  #stage { background: #F6F1E9; color: #191512; }
+  .acc { color: #C4511F; }
+  .search { left: 50px; width: 440px; height: 64px; border-radius: 32px; background: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.12); display: flex; align-items: center; padding: 0 24px; font-size: 22px; font-weight: 600; gap: 12px; }
+  .cursor { display: inline-block; width: 2px; height: 26px; background: #191512; margin-left: 2px; vertical-align: middle; }
+  .res { left: 50px; width: 440px; height: 76px; border-radius: 18px; background: #fff; padding: 14px 18px; box-shadow: 0 8px 20px rgba(0,0,0,.07); }
+  .res b { font-size: 18px; display: block; } .res span { font-size: 14px; color: #6b635b; }
+  .bad { background: #fff; color: #191512; border: 2px solid #E9DCCB; }
+  .bad i { color: #C4511F; font-style: normal; margin-right: 8px; }
+  .good { background: #191512; color: #fff; }
+  .good i { color: #F2A541; font-style: normal; margin-right: 8px; }
+  .label { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #C4511F; }
+  .price { left: 60px; right: 60px; background: #191512; color: #fff; border-radius: 28px; padding: 26px 28px; text-align: center; }
+  .bg-dark { left: 0; top: 0; width: 540px; height: 960px; background: #191512; }
+  .url { background: #F2A541; color: #191512; font-weight: 800; font-size: 22px; padding: 18px 26px; border-radius: 999px; }
+</style></head><body><div id="stage"></div>
+<script src="engine.js"></script>
+<script>
+const A = 'assets/';
+// ---------- S1 hook 0 – 2.6 ----------
+const sb = el(`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6b635b" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="typed"></span><span class="cursor"></span>`, 'top:250px'); sb.classList.add('search'); sb.dataset.full = 'dentist near me';
+enter(sb, 0, 'pop', .4); key(sb, 'type', .25, 0, 'lin'); key(sb, 'type', 1.05, 15, 'lin'); key(sb, 'y', 2.5, 0); key(sb, 'y', 3.0, -200, 'in'); key(sb, 'o', 2.6, 1, 'lin'); key(sb, 'o', 3.0, 0, 'lin');
+const res = [['Smile Dental Studio', 'Website · Book online · Open now'], ['City Dental Clinic', 'Website · Prices · Directions'], ['Your clinic', 'No website · 1 old photo']];
+res.forEach(([n, s], i) => { const r = el(`<b>${n}</b><span>${s}</span>`, `top:${340 + i * 90}px;${i === 2 ? 'opacity:.55;background:#EFE6DA' : ''}`); r.classList.add('res'); enter(r, .9 + i * .12, 'up', .35); exit(r, 2.55, 'down', .3); });
+const h1 = el(`They searched.<br><span class="acc">Did they find you?</span>`, 'top:640px;font-size:46px'); h1.classList.add('cap'); enter(h1, 1.25, 'up', .4); exit(h1, 2.55, 'up', .3);
+// ---------- S2 problem 2.6 – 7.5 ----------
+const p1 = el(`Or just a phone number<br>and an old photo?`, 'top:200px;font-size:40px'); p1.classList.add('cap'); enter(p1, 2.75, 'up'); exit(p1, 7.2, 'up');
+[['No prices', 120, 360], ['No timings', 230, 450], ['No way to book', 90, 540], ['No reviews to read', 200, 630]].forEach(([t, x, y], i) => { const c = el(`<i>✕</i>${t}`, `left:${x}px;top:${y}px`); c.classList.add('chip', 'bad'); enter(c, 3.4 + i * .45, 'pop', .45); key(c, 'r', 3.4 + i * .45, i % 2 ? 3 : -3, 'lin'); exit(c, 7.2, 'shrink'); });
+const p2 = el(`So they call the <span class="acc">next one</span>.`, 'top:770px;font-size:32px'); p2.classList.add('cap'); enter(p2, 5.6, 'up'); exit(p2, 7.2, 'fade');
+// ---------- S3 demo 7.5 – 20 ----------
+const c1 = el(`A clear website,<br><span class="acc">in your words.</span>`, 'top:56px;font-size:38px'); c1.classList.add('cap'); enter(c1, 7.6, 'down'); exit(c1, 11.9, 'up', .3);
+const ph = phone(A + 'clinic-full.png', 'left:125px;top:205px'); enter(ph, 7.5, 'up', .7);
+key(ph, 'sy', 8.4, 0, 'lin'); key(ph, 'sy', 9.6, 640, 'io'); key(ph, 'sy', 10.4, 640, 'lin'); key(ph, 'sy', 11.6, 1630, 'io');
+[['Prices upfront', 20, 430, 8.6], ['Book on WhatsApp', 330, 330, 9.2], ['Your real team', 300, 620, 10.4], ['Timings & directions', 10, 700, 11.0]].forEach(([t, x, y, at]) => { const c = el(`<i>✓</i>${t}`, `left:${x}px;top:${y}px;font-size:17px`); c.classList.add('chip', 'good'); enter(c, at, 'pop', .4); exit(c, 11.9, 'fade', .25); });
+// cafe
+const c2 = el(`Menus, orders,<br><span class="acc">table bookings.</span>`, 'top:56px;font-size:38px'); c2.classList.add('cap'); enter(c2, 12.1, 'down'); exit(c2, 15.9, 'up', .3);
+const ph2 = phone(A + 'cafe-full.png', 'left:125px;top:205px'); key(ph2, 'o', 12.0, 0, 'lin'); key(ph2, 'o', 12.15, 1, 'lin'); key(ph2, 'x', 12.0, 540); key(ph2, 'x', 12.45, 0, 'out'); key(ph, 'x', 12.0, 0); key(ph, 'x', 12.45, -540, 'out');
+key(ph2, 'sy', 12.6, 0, 'lin'); key(ph2, 'sy', 13.8, 780, 'io'); key(ph2, 'sy', 14.6, 780, 'lin'); key(ph2, 'sy', 15.6, 1260, 'io');
+// coaching
+const c3 = el(`Batches, fees,<br><span class="acc">results.</span>`, 'top:56px;font-size:38px'); c3.classList.add('cap'); enter(c3, 16.1, 'down'); exit(c3, 19.7, 'up', .3);
+const ph3 = phone(A + 'coaching-full.png', 'left:125px;top:205px'); key(ph3, 'o', 16.0, 0, 'lin'); key(ph3, 'o', 16.15, 1, 'lin'); key(ph3, 'x', 16.0, 540); key(ph3, 'x', 16.45, 0, 'out'); key(ph2, 'x', 16.0, 0); key(ph2, 'x', 16.45, -540, 'out');
+key(ph3, 'sy', 16.7, 0, 'lin'); key(ph3, 'sy', 18.0, 900, 'io'); key(ph3, 'sy', 18.6, 900, 'lin'); key(ph3, 'sy', 19.5, 1500, 'io');
+exit(ph3, 19.75, 'down', .3);
+const who = el(`<span class="label">Clinics · cafés · coaching centres · shops</span>`, 'left:0;right:0;text-align:center;top:850px'); enter(who, 8.2, 'up'); exit(who, 19.7, 'fade');
+// ---------- S4 ease + cost 20 – 25 (music builds) ----------
+const lines = [['Live in about <span class="acc">2 weeks</span>.', 20.05], ['You don’t learn any tools.', 21.0], ['Domain, Google profile,<br>updates: <span class="acc">we handle it</span>.', 21.9]];
+lines.forEach(([t, at], i) => { const d = el(t, `top:${130 + i * 120}px;font-size:38px`); d.classList.add('cap'); enter(d, at, 'up', .45); exit(d, 24.7, 'fade', .2); });
+const price = el(`<div class="label" style="color:#F2A541">Websites</div><div style="font-size:52px;font-weight:800;letter-spacing:-.03em;margin:6px 0">from ₹15,000</div><div style="font-size:18px;opacity:.8">Care plan from ₹1,500 a month · fixed quote first</div>`, 'top:560px'); price.classList.add('price'); enter(price, 22.9, 'pop', .5); exit(price, 24.7, 'fade', .2);
+// ---------- S5 resolve + CTA 25 – 30 ----------
+const dark = el('', ''); dark.classList.add('bg-dark'); key(dark, 'o', 24.85, 0, 'lin'); key(dark, 'o', 25.0, 1, 'lin');
+const r1 = el(`<span style="color:#fff">Be the one</span><br><span style="color:#F2A541">they find.</span>`, 'top:250px;font-size:60px'); r1.classList.add('cap'); enter(r1, 25.05, 'pop', .6);
+const mark = el(`<svg width="64" height="64" viewBox="0 0 30 30"><rect x="1" y="4" width="22" height="18" rx="4" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M1 10 H23" stroke="#fff" stroke-width="2.2"/><circle cx="23" cy="22" r="6.5" fill="#F2A541"/></svg>`, 'left:238px;top:140px'); enter(mark, 25.3, 'pop', .5);
+const cta1 = el(`<div style="color:#fff;font-size:22px;font-weight:700;margin-bottom:14px">See sample websites</div>`, 'left:0;right:0;text-align:center;top:500px'); enter(cta1, 26.0, 'up');
+const url = el(`studio-portfolio.up.railway.app`, 'left:70px;right:70px;text-align:center;top:550px'); url.classList.add('url'); enter(url, 26.3, 'pop', .5);
+const fine = el(`Sample businesses shown are fictional.`, 'left:0;right:0;text-align:center;top:860px;color:#bbb;font-size:14px'); enter(fine, 26.6, 'up');
+seek(0);
+</script></body></html>

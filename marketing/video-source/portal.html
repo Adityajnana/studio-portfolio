@@ -1,0 +1,65 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  #stage { background: #E8F3F1; color: #13302E; }
+  .bg { left: 0; top: 0; width: 540px; height: 960px; }
+  .acc { color: #1F7A70; } .amb { color: #F2A541; }
+  .bub { max-width: 300px; padding: 12px 16px 10px; border-radius: 16px; font-size: 18px; font-weight: 500; line-height: 1.3; box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+  .bub small { display: block; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+  .in { background: #fff; color: #1d1d1d; border-top-left-radius: 4px; } .in small { color: #1F7A70; }
+  .out { background: #D7F5D3; color: #1d1d1d; border-top-right-radius: 4px; } .out small { color: #6b7a77; }
+  .sheet { width: 150px; height: 110px; border-radius: 10px; background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.3); padding: 10px; font-size: 11px; font-weight: 700; color: #1E6B3A; }
+  .sheet i { display: block; height: 7px; margin: 6px 0; background: repeating-linear-gradient(90deg, #DDE7E2 0 30px, #fff 30px 32px); }
+  .good { background: #13302E; color: #fff; } .good i { color: #F2A541; font-style: normal; margin-right: 8px; }
+  .label { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #1F7A70; }
+  .laptop { width: 500px; } .laptop .lid { background: #1a1a1a; border-radius: 16px 16px 4px 4px; padding: 10px; } .laptop img { width: 100%; display: block; border-radius: 4px; }
+  .laptop .base { height: 14px; background: linear-gradient(#cfd4d3, #9aa2a0); border-radius: 0 0 14px 14px; margin: 0 -18px; }
+  .price { left: 50px; right: 50px; background: #13302E; color: #fff; border-radius: 28px; padding: 26px 28px; text-align: center; }
+  .url { background: #F2A541; color: #13302E; font-weight: 800; font-size: 21px; padding: 18px 22px; border-radius: 999px; }
+</style></head><body><div id="stage"></div>
+<script src="engine.js"></script>
+<script>
+const A = 'assets/';
+// dark evening backdrop for hook + problem
+const night = el('', 'background:#13302E'); night.classList.add('bg'); key(night, 'o', 7.3, 1, 'lin'); key(night, 'o', 7.6, 0, 'lin');
+// ---------- S1 hook 0 – 2.6 ----------
+const clock = el(`9:40 <span style="font-size:40px">pm</span>`, 'top:190px;font-size:110px;color:#F2A541;font-weight:800;letter-spacing:-.04em'); clock.classList.add('cap'); enter(clock, 0, 'pop', .45); exit(clock, 2.55, 'up', .3);
+const h1 = el(`Your counsellors are<br>still filling <span class="amb">spreadsheets</span>.`, 'top:400px;font-size:40px;color:#fff'); h1.classList.add('cap'); enter(h1, .55, 'up', .45); exit(h1, 2.55, 'up', .3);
+[[60, 620, -8], [190, 650, 4], [320, 610, 10]].forEach(([x, y, r], i) => { const s = el(`Followups_v${i + 3}_FINAL.xlsx<i></i><i></i><i></i><i></i>`, `left:${x}px;top:${y}px`); s.classList.add('sheet'); key(s, 'r', 0, r, 'lin'); enter(s, .9 + i * .15, 'up', .4); exit(s, 2.55, 'down', .3); });
+// ---------- S2 problem 2.6 – 7.5 ----------
+const p1 = el(`Tasks, leave, bills, follow-ups…<br><span class="amb">all in WhatsApp groups.</span>`, 'top:90px;font-size:32px;color:#fff'); p1.classList.add('cap'); enter(p1, 2.7, 'down'); exit(p1, 7.2, 'up');
+const msgs = [['in', 'Programme lead', 'Who is on leave tomorrow?? 🙏'], ['out', 'You', 'Sending bills by tonight'], ['in', 'Accounts', 'Same tea-stall bill came twice?'], ['in', 'Data officer', 'Pls resend the Excel. Wrong version'], ['out', 'You', 'Which follow-ups are due this week?'], ['in', 'Programme lead', 'Need monthly numbers for the funder by Monday']];
+msgs.forEach(([k, who, t], i) => { const d = el(`<small>${who}</small>${t}`, `${k === 'in' ? 'left:30px' : 'right:30px'};top:${220 + i * 92}px`); d.classList.add('bub', k); enter(d, 3.2 + i * .55, k === 'in' ? 'right' : 'left', .35); exit(d, 7.2, 'fade', .25); });
+// ---------- S3 demo 7.5 – 20 ----------
+const c1 = el(`Daily update?<br><span class="acc">One tap.</span>`, 'top:46px;font-size:40px'); c1.classList.add('cap'); enter(c1, 7.6, 'down'); exit(c1, 10.4, 'up', .3);
+const ph1 = phone(A + 'team-today.png', 'left:125px;top:200px'); enter(ph1, 7.5, 'up', .7);
+const ph1b = phone(A + 'team-today-done.png', 'left:125px;top:200px'); key(ph1b, 'o', 9.0, 0, 'lin'); key(ph1b, 'o', 9.15, 1, 'lin');
+tap(297, 422, 8.85);
+const ch1 = el(`<i>✓</i>Posted: same as yesterday`, 'left:120px;top:830px;font-size:17px'); ch1.classList.add('chip', 'good'); enter(ch1, 9.2, 'pop', .4); exit(ch1, 10.4, 'fade', .25);
+key(ph1, 'o', 10.4, 1, 'lin'); key(ph1, 'o', 10.5, 0, 'lin'); key(ph1b, 'o', 10.4, 1, 'lin'); key(ph1b, 'o', 10.55, 0, 'lin');
+// bills
+const c2 = el(`Bills read themselves.<br><span class="acc">Duplicates caught.</span>`, 'top:46px;font-size:38px'); c2.classList.add('cap'); enter(c2, 10.5, 'down'); exit(c2, 13.4, 'up', .3);
+const ph2 = phone(A + 'team-bill-dup.png', 'left:125px;top:200px'); key(ph2, 'o', 10.4, 0, 'lin'); key(ph2, 'o', 10.55, 1, 'lin'); key(ph2, 's', 10.4, .94); key(ph2, 's', 10.7, 1);
+const ring = el('', 'left:134px;top:600px;width:272px;height:96px;border:4px solid #E0563B;border-radius:18px'); enter(ring, 11.3, 'pop', .4); exit(ring, 13.4, 'fade', .25);
+key(ph2, 'o', 13.4, 1, 'lin'); key(ph2, 'o', 13.5, 0, 'lin');
+// data checks
+const c3 = el(`Data errors flagged<br><span class="acc">before the funder sees them.</span>`, 'top:46px;font-size:36px'); c3.classList.add('cap'); enter(c3, 13.5, 'down'); exit(c3, 16.4, 'up', .3);
+const ph3 = phone(A + 'team-checks.png', 'left:125px;top:200px'); key(ph3, 'o', 13.4, 0, 'lin'); key(ph3, 'o', 13.55, 1, 'lin'); key(ph3, 's', 13.4, .94); key(ph3, 's', 13.7, 1);
+[['PHQ-9 out of range', 20, 470, 14.2], ['Visit outside window', 330, 620, 14.7]].forEach(([t, x, y, at]) => { const c = el(`<i>!</i>${t}`, `left:${x}px;top:${y}px;font-size:16px`); c.classList.add('chip', 'good'); enter(c, at, 'pop', .4); exit(c, 16.4, 'fade', .25); });
+key(ph3, 'o', 16.4, 1, 'lin'); key(ph3, 'o', 16.5, 0, 'lin');
+// lead overview on a laptop
+const c4 = el(`Every site,<br><span class="acc">at a glance.</span>`, 'top:110px;font-size:42px'); c4.classList.add('cap'); enter(c4, 16.5, 'down'); exit(c4, 19.7, 'up', .3);
+const lap = el(`<div class="lid"><img src="${A}team-lead-desktop.png"></div><div class="base"></div>`, 'left:20px;top:330px'); lap.classList.add('laptop'); enter(lap, 16.5, 'up', .6); exit(lap, 19.7, 'down', .3);
+const dig = el(`<small>Tonight's digest · 7:30 pm</small>✅ Updates 7/10 · 📋 Follow-ups 12 · 🧾 Bills ₹10,180 to approve`, 'left:60px;top:690px;max-width:420px'); dig.classList.add('bub', 'in'); enter(dig, 17.6, 'up', .45); exit(dig, 19.7, 'fade', .25);
+const who = el(`<span class="label">For NGOs · research projects · CSR field teams</span>`, 'left:0;right:0;text-align:center;top:880px'); enter(who, 8.2, 'up'); exit(who, 19.7, 'fade');
+// ---------- S4 ease + cost 20 – 25 ----------
+const lines = [['Built on a tested base:<br><span class="acc">live in weeks, not months</span>.', 20.05], ['Works on any phone.<br>Your data, hosted in India.', 21.1]];
+lines.forEach(([t, at], i) => { const d = el(t, `top:${120 + i * 160}px;font-size:36px`); d.classList.add('cap'); enter(d, at, 'up', .45); exit(d, 24.7, 'fade', .2); });
+const price = el(`<div class="label" style="color:#F2A541">Team portals</div><div style="font-size:50px;font-weight:800;letter-spacing:-.03em;margin:6px 0">from ₹2 lakh</div><div style="font-size:18px;opacity:.85">Fits the software line of most grant budgets.<br>Monthly support from ₹10,000.</div>`, 'top:500px'); price.classList.add('price'); enter(price, 22.3, 'pop', .5); exit(price, 24.7, 'fade', .2);
+// ---------- S5 resolve + CTA 25 – 30 ----------
+const dark = el('', 'background:#13302E'); dark.classList.add('bg'); key(dark, 'o', 24.85, 0, 'lin'); key(dark, 'o', 25.0, 1, 'lin');
+const r1 = el(`<span style="color:#fff">Less time on paperwork.</span><br><span class="amb">More time with people.</span>`, 'top:230px;font-size:44px'); r1.classList.add('cap'); enter(r1, 25.05, 'pop', .6);
+const cta1 = el(`<div style="color:#fff;font-size:22px;font-weight:700">Try the live demo portal</div>`, 'left:0;right:0;text-align:center;top:480px'); enter(cta1, 26.0, 'up');
+const url = el(`studio-portfolio.up.railway.app/team`, 'left:50px;right:50px;text-align:center;top:530px'); url.classList.add('url'); enter(url, 26.3, 'pop', .5);
+const fine = el(`Demo uses a fictional NGO and sample data.`, 'left:0;right:0;text-align:center;top:860px;color:#9fb5b1;font-size:14px'); enter(fine, 26.6, 'up');
+seek(0);
+</script></body></html>
