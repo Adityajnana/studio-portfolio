@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prayatna Learning Centre | PUC Science, CET &amp; NEET coaching</title>
+  <meta name="description" content="Small batches, weekly tests and personal mentoring for PUC Science, KCET, NEET and JEE Main. Book a free demo class." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/demo.css" />
+  <style>
+    :root {
+      --navy: #13235b;
+      --navy-2: #1d3380;
+      --sky: #eef2ff;
+      --amber: #ffb627;
+      --ink: #111833;
+      --muted: #5b6488;
+      --line: #dde3f5;
+      --green: #12a150;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Outfit', system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+    .topbar { background: var(--amber); color: var(--navy); text-align: center; font-weight: 600; font-size: 14px; padding: 8px 12px; }
+    header { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; color: var(--navy); }
+    .logo-mark { width: 38px; height: 38px; border-radius: 10px; background: var(--navy); color: var(--amber); display: grid; place-items: center; font-weight: 800; }
+    .menu { display: flex; gap: 26px; align-items: center; }
+    .menu a { text-decoration: none; font-weight: 500; color: var(--muted); }
+    .menu a:hover { color: var(--navy); }
+    .btn { display: inline-block; background: var(--navy); color: #fff !important; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+    .btn:hover { background: var(--navy-2); }
+    .btn.amber { background: var(--amber); color: var(--navy) !important; }
+    .btn.amber:hover { background: #ffc54d; }
+    .btn.line { background: transparent; color: #fff !important; border: 2px solid rgba(255,255,255,0.5); }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 26px; cursor: pointer; color: var(--navy); }
+
+    .hero { background: radial-gradient(ellipse at top right, #2a46a8 0%, var(--navy) 55%); color: #fff; padding: 76px 0 90px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 22px 22px; pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 50px; align-items: center; }
+    .badge { display: inline-flex; gap: 8px; align-items: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 999px; font-size: 14px; }
+    h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.05; margin: 18px 0; letter-spacing: -0.02em; }
+    h1 mark { background: none; color: var(--amber); }
+    .hero p { font-size: 18px; color: #c6cff0; max-width: 540px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+    .result-card { background: #fff; color: var(--ink); border-radius: 20px; padding: 26px; box-shadow: 0 30px 60px rgba(0,0,0,0.25); }
+    .result-card h3 { margin: 0 0 14px; font-size: 18px; }
+    .bar { margin: 14px 0; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+    .bar-track { height: 10px; background: var(--sky); border-radius: 999px; margin-top: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--navy), #4a67d6); border-radius: 999px; }
+    .result-card small { color: var(--muted); }
+
+    .stats { background: var(--sky); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; padding: 34px 0; gap: 20px; }
+    .stats-grid b { display: block; font-size: 36px; color: var(--navy); font-weight: 800; }
+    .stats-grid span { color: var(--muted); font-size: 15px; }
+
+    section { padding: 84px 0; }
+    .eyebrow { color: #3550c4; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px; }
+    h2 { font-size: clamp(30px, 3.8vw, 42px); margin: 8px 0 14px; line-height: 1.15; letter-spacing: -0.01em; color: var(--navy); }
+    .section-head { max-width: 640px; margin-bottom: 40px; }
+    .section-head p { color: var(--muted); }
+
+    .courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .course { border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; background: #fff; }
+    .course.featured { border: 2px solid var(--navy); position: relative; }
+    .course.featured::before { content: 'Most popular'; position: absolute; top: -13px; left: 22px; background: var(--amber); color: var(--navy); font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; }
+    .course h3 { margin: 0; font-size: 22px; color: var(--navy); }
+    .course .for { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    .course ul { padding: 0; margin: 0 0 20px; list-style: none; flex: 1; }
+    .course li { padding: 7px 0 7px 26px; position: relative; font-size: 15px; }
+    .course li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+    .fee { font-size: 26px; font-weight: 800; color: var(--navy); }
+    .fee small { font-size: 14px; color: var(--muted); font-weight: 500; }
+
+    .batches { background: #fafbff; }
+    table.batch { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+    .batch th { background: var(--navy); color: #fff; text-align: left; padding: 14px 18px; font-weight: 600; font-size: 14px; }
+    .batch td { padding: 14px 18px; border-top: 1px solid var(--line); font-size: 15px; }
+    .seats { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .seats.ok { background: #e3f6ea; color: var(--green); }
+    .seats.low { background: #fff3d6; color: #9a6400; }
+    .seats.full { background: #fde6e6; color: #b42318; }
+    .table-wrap { overflow-x: auto; }
+
+    .method-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: step; }
+    .step { position: relative; padding-top: 52px; }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; top: 0; left: 0; width: 40px; height: 40px; border-radius: 12px; background: var(--amber); color: var(--navy); font-weight: 800; display: grid; place-items: center; }
+    .step h3 { margin: 0 0 6px; color: var(--navy); }
+    .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .toppers { background: var(--navy); color: #fff; }
+    .toppers h2 { color: #fff; }
+    .toppers .eyebrow { color: var(--amber); }
+    .topper-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .topper { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 22px; text-align: center; }
+    .topper .av { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; font-weight: 800; font-size: 22px; background: var(--amber); color: var(--navy); }
+    .topper b { display: block; font-size: 24px; color: var(--amber); }
+    .topper span { font-size: 14px; color: #c6cff0; }
+    .quote { margin-top: 40px; max-width: 760px; font-size: 20px; color: #dfe5ff; border-left: 4px solid var(--amber); padding-left: 20px; }
+    .quote small { display: block; margin-top: 8px; font-size: 14px; color: #9fabda; }
+
+    .enquire-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    form { border: 1px solid var(--line); border-radius: 18px; padding: 28px; background: #fff; box-shadow: 0 16px 40px rgba(19,35,91,0.08); }
+    form h3 { margin: 0 0 4px; color: var(--navy); font-size: 22px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
+    input, select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fafbff; }
+    input:focus, select:focus { outline: 2px solid var(--navy); border-color: transparent; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    form .btn { width: 100%; margin-top: 18px; }
+    .contact p { margin: 8px 0; }
+
+    footer { background: #0c1640; color: #9fabda; padding: 32px 0; font-size: 14px; }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .enquire-grid { grid-template-columns: 1fr; }
+      .courses { grid-template-columns: 1fr; }
+      .method-grid, .topper-grid, .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .menu { display: none; position: absolute; top: 70px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 18px 22px 24px; gap: 16px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+      .menu.open { display: flex; }
+      .menu-toggle { display: block; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body data-studio-home="/">
+  <div class="topbar">Admissions open for 2027–28 · Free demo class every Saturday</div>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top"><span class="logo-mark">P</span>Prayatna</a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <nav class="menu" data-menu>
+        <a href="#courses">Courses</a>
+        <a href="#batches">Batches</a>
+        <a href="#method">How we teach</a>
+        <a href="#results">Results</a>
+        <a class="btn" href="#enquire">Book free demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge">🎯 PUC Science · KCET · NEET · JEE Main</span>
+          <h1>Small batches. Weekly tests. <mark>Real results.</mark></h1>
+          <p>No crowded halls of 200. At most 25 students per batch, so every student gets noticed, tested every week and mentored one to one.</p>
+          <div class="cta-row">
+            <a class="btn amber" href="#enquire">Book a free demo class</a>
+            <a class="btn line" href="#" data-whatsapp>WhatsApp us</a>
+          </div>
+        </div>
+        <div class="result-card">
+          <h3>2026 results at a glance</h3>
+          <div class="bar"><div class="bar-label"><span>KCET: under 5,000 rank</span><span>62%</span></div><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div></div>
+          <div class="bar"><div class="bar-label"><span>NEET: qualified</span><span>88%</span></div><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div></div>
+          <div class="bar"><div class="bar-label"><span>II PUC: above 90%</span><span>71%</span></div><div class="bar-track"><div class="bar-fill" style="width:71%"></div></div></div>
+          <small>Share of our students who achieved each result (sample figures).</small>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="wrap stats-grid">
+        <div><b>11 yrs</b><span>of teaching</span></div>
+        <div><b>25</b><span>students per batch, at most</span></div>
+        <div><b>40+</b><span>tests every year</span></div>
+        <div><b>3,200+</b><span>alumni</span></div>
+      </div>
+    </div>
+
+    <section id="courses">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Courses</span>
+          <h2>Pick the programme that fits your goal</h2>
+          <p>All courses follow the Karnataka PUC syllabus alongside entrance exam preparation.</p>
+        </div>
+        <div class="courses">
+          <div class="course">
+            <h3>PUC Board Excellence</h3>
+            <div class="for">For I and II PUC Science students</div>
+            <ul>
+              <li>Physics, Chemistry, Maths, Biology</li>
+              <li>Chapter tests every Sunday</li>
+              <li>Practical record guidance</li>
+              <li>Monthly parent report</li>
+            </ul>
+            <div class="fee">₹38,000 <small>/ year</small></div>
+          </div>
+          <div class="course featured">
+            <h3>KCET + Boards Integrated</h3>
+            <div class="for">Two-year programme from I PUC</div>
+            <ul>
+              <li>Everything in Board Excellence</li>
+              <li>KCET mock tests with rank prediction</li>
+              <li>Doubt-clearing sessions daily, 5 to 7 pm</li>
+              <li>Counselling help for college options</li>
+            </ul>
+            <div class="fee">₹65,000 <small>/ year</small></div>
+          </div>
+          <div class="course">
+            <h3>NEET / JEE Main Focus</h3>
+            <div class="for">For serious medical and engineering aspirants</div>
+            <ul>
+              <li>NCERT-depth plus advanced problem sets</li>
+              <li>Full-length mock test every fortnight</li>
+              <li>Personal mentor and study plan</li>
+              <li>Online test series access</li>
+            </ul>
+            <div class="fee">₹85,000 <small>/ year</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="batches" id="batches">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Upcoming batches</span>
+          <h2>Seats fill fast. Reserve yours early.</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="batch">
+            <thead><tr><th>Batch</th><th>Starts</th><th>Timing</th><th>Mode</th><th>Seats</th></tr></thead>
+            <tbody>
+              <tr><td>KCET + Boards (I PUC)</td><td>2 April 2027</td><td>Mon–Sat, 4:30–7:30 pm</td><td>Classroom</td><td><span class="seats low">6 left</span></td></tr>
+              <tr><td>NEET Focus (II PUC)</td><td>15 March 2027</td><td>Mon–Sat, 6:00–9:00 am</td><td>Classroom</td><td><span class="seats full">Waitlist</span></td></tr>
+              <tr><td>PUC Board Excellence</td><td>10 April 2027</td><td>Weekends, 9 am–1 pm</td><td>Classroom + online</td><td><span class="seats ok">14 left</span></td></tr>
+              <tr><td>Summer crash course (KCET)</td><td>1 May 2027</td><td>Daily, 9 am–2 pm</td><td>Classroom</td><td><span class="seats ok">20 left</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">How we teach</span>
+          <h2>A simple weekly rhythm that works</h2>
+        </div>
+        <div class="method-grid">
+          <div class="step"><h3>Learn</h3><p>Concept classes with real-life examples, not just formulas to memorise.</p></div>
+          <div class="step"><h3>Practise</h3><p>Graded worksheets every day, from easy to exam-level.</p></div>
+          <div class="step"><h3>Test</h3><p>Sunday tests, marked by Monday, with every mistake explained.</p></div>
+          <div class="step"><h3>Review</h3><p>A mentor meets each student every month, and parents get a report.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toppers" id="results">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Results</span>
+          <h2>Our 2026 achievers</h2>
+        </div>
+        <div class="topper-grid">
+          <div class="topper"><div class="av">SN</div><b>KCET 312</b><span>Sneha N.</span></div>
+          <div class="topper"><div class="av">VR</div><b>NEET 641</b><span>Varun R.</span></div>
+          <div class="topper"><div class="av">AM</div><b>PUC 98.2%</b><span>Ayesha M.</span></div>
+          <div class="topper"><div class="av">KP</div><b>KCET 1,045</b><span>Karthik P.</span></div>
+        </div>
+        <p class="quote">"The Sunday tests made the real exam feel like just another Sunday. My mentor knew exactly which chapters I was weak in."<small>Parent of a 2026 NEET student</small></p>
+      </div>
+    </section>
+
+    <section id="enquire">
+      <div class="wrap enquire-grid">
+        <div class="contact">
+          <span class="eyebrow">Get in touch</span>
+          <h2>Attend a free demo class this Saturday</h2>
+          <p>Sit in on a real class, meet the teachers and see our test reports before you decide.</p>
+          <p>📍 2nd Floor, 45, 100 Feet Road, BTM Layout, Bengaluru 560076</p>
+          <p>📞 080 0000 0000 · Office open 9 am to 8 pm, all days</p>
+          <iframe class="map-frame" style="margin-top:18px;height:240px" title="Map" loading="lazy" src="https://www.google.com/maps?q=BTM%20Layout%20Bengaluru&output=embed"></iframe>
+        </div>
+        <form data-demo-form>
+          <h3>Book a free demo class</h3>
+          <p style="margin:0;color:var(--muted);font-size:14px">Our counsellor will call you within a day.</p>
+          <label for="sname">Student's name</label>
+          <input id="sname" required />
+          <div class="row2">
+            <div><label for="pphone">Parent's phone</label><input id="pphone" type="tel" required /></div>
+            <div><label for="class">Current class</label><select id="class"><option>10th</option><option>I PUC</option><option>II PUC</option><option>Repeater</option></select></div>
+          </div>
+          <label for="goal">Interested in</label>
+          <select id="goal"><option>KCET + Boards</option><option>NEET</option><option>JEE Main</option><option>PUC Boards only</option><option>Not sure yet</option></select>
+          <button class="btn amber" type="submit">Book my free demo</button>
+          <p class="form-msg" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span data-year></span> Prayatna Learning Centre (fictional, for demonstration)</span>
+      <span>Website by <a href="/">our studio</a></span>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="#" data-whatsapp aria-label="WhatsApp us"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.6C28.7 8.6 23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+  <script src="/assets/demo.js"></script>
+</body>
+</html>

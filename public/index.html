@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- STUDIO NAME: search this file for "Studio Name" and replace it once the name is chosen. -->
+  <title>Studio Name | Websites and team portals, Bengaluru</title>
+  <meta name="description" content="Websites for small businesses and custom team portals for NGOs, research projects and field teams. Built fast, priced fairly, looked after properly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #16140f;
+      --paper: #f6f3ec;
+      --card: #fffdf8;
+      --line: #e3ddd0;
+      --muted: #6b6458;
+      --accent: #c2521c;
+      --accent-soft: #f6e3d6;
+      --deep: #1f2a24;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+
+    header { position: sticky; top: 0; z-index: 40; background: rgba(246,243,236,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+    .logo { font-family: 'Instrument Serif', serif; font-size: 28px; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .menu { display: flex; gap: 28px; align-items: center; }
+    .menu a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 15px; }
+    .menu a:hover { color: var(--ink); }
+    .btn { display: inline-block; background: var(--ink); color: var(--paper) !important; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; }
+    .btn:hover { background: var(--accent); }
+    .btn.light { background: transparent; color: var(--ink) !important; border: 1.5px solid var(--ink); }
+    .btn.light:hover { background: var(--ink); color: var(--paper) !important; }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 26px; cursor: pointer; }
+
+    .hero { padding: 90px 0 70px; }
+    .kicker { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; }
+    h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(46px, 7.2vw, 92px); line-height: 0.98; margin: 18px 0 26px; letter-spacing: -0.02em; max-width: 960px; }
+    h1 em { color: var(--accent); }
+    .hero p { font-size: 19px; color: var(--muted); max-width: 620px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+
+    section { padding: 80px 0; }
+    .label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+    h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; margin: 10px 0 18px; letter-spacing: -0.01em; }
+    .head { max-width: 680px; margin-bottom: 44px; }
+    .head p { color: var(--muted); font-size: 17px; }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .service { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 34px; }
+    .service .tag { display: inline-block; font-size: 12px; font-weight: 700; background: var(--accent-soft); color: var(--accent); padding: 4px 12px; border-radius: 999px; }
+    .service h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; margin: 14px 0 8px; line-height: 1.1; }
+    .service p { color: var(--muted); margin: 0 0 18px; }
+    .service ul { margin: 0; padding-left: 20px; }
+    .service li { margin: 6px 0; }
+    .service.dark { background: var(--deep); color: #eef1ec; border-color: var(--deep); }
+    .service.dark p { color: #b8c4bc; }
+    .service.dark .tag { background: rgba(255,255,255,0.1); color: #f3c3a4; }
+
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .work { text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: transform .18s, box-shadow .18s; display: block; }
+    .work:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(22,20,15,0.1); }
+    .thumb { height: 200px; position: relative; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .thumb .bar { display: flex; gap: 5px; }
+    .thumb .bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.5); }
+    .thumb .t { font-size: 26px; line-height: 1.1; color: #fff; }
+    .thumb.clinic { background: linear-gradient(150deg, #0f766e, #0b4f4a); }
+    .thumb.clinic .t { font-family: 'Inter', sans-serif; font-weight: 700; }
+    .thumb.cafe { background: linear-gradient(150deg, #6b3f26, #3b2418); }
+    .thumb.cafe .t { font-family: 'Instrument Serif', serif; font-size: 34px; color: #f2c98a; }
+    .thumb.coaching { background: linear-gradient(150deg, #2a46a8, #13235b); }
+    .thumb.coaching .t { font-weight: 800; }
+    .thumb.coaching .t mark { background: none; color: #ffb627; }
+    .work-body { padding: 20px 22px 24px; }
+    .work-body h3 { margin: 0 0 4px; font-size: 18px; }
+    .work-body p { margin: 0; color: var(--muted); font-size: 15px; }
+    .work-body .go { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--accent); font-size: 14px; }
+
+    .case { background: var(--deep); color: #eef1ec; border-radius: 28px; padding: 52px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
+    .case h2 { color: #fff; }
+    .case p { color: #b8c4bc; }
+    .case .label { color: #f3c3a4; }
+    .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-content: center; }
+    .numbers div { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; }
+    .numbers b { display: block; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 42px; color: #fff; line-height: 1; }
+    .numbers span { font-size: 14px; color: #b8c4bc; }
+    .modules { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .modules span { font-size: 13px; border: 1px solid rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 999px; color: #dfe6e1; }
+
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .steps div { border-top: 2px solid var(--ink); padding-top: 18px; }
+    .steps b { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; display: block; margin-bottom: 4px; }
+    .steps p { margin: 0; color: var(--muted); font-size: 15px; }
+    .steps small { display: block; margin-top: 8px; font-weight: 600; color: var(--accent); }
+
+    .price-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .price-table th, .price-table td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .price-table th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; background: #f1ece2; }
+    .price-table td:first-child { font-weight: 600; }
+    .price-table .grp td { background: #f1ece2; font-family: 'Instrument Serif', serif; font-size: 22px; font-weight: 400; }
+    .table-wrap { overflow-x: auto; }
+    .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+    .contact { text-align: center; }
+    .contact h2 { font-size: clamp(44px, 6vw, 76px); }
+    .contact p { color: var(--muted); font-size: 18px; max-width: 560px; margin: 0 auto 28px; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 900px) {
+      .two, .case { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .case { padding: 34px; }
+    }
+    @media (max-width: 680px) {
+      .menu { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--paper); flex-direction: column; padding: 18px 24px 24px; gap: 16px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+      .menu.open { display: flex; }
+      .menu-toggle { display: block; }
+      .work-grid, .steps, .numbers { grid-template-columns: 1fr; }
+      section { padding: 60px 0; }
+      .hero { padding: 56px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top">Studio Name<span>.</span></a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <nav class="menu" data-menu>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#portals">Portals</a>
+        <a href="#pricing">Pricing</a>
+        <a class="btn" href="#contact">Start a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker">Websites · Team portals · Bengaluru</div>
+        <h1>Digital tools that fit <em>how your team actually works.</em></h1>
+        <p>Clean, fast websites for small businesses, and custom portals for NGOs, research projects and field teams that have outgrown spreadsheets and WhatsApp groups.</p>
+        <div class="cta-row">
+          <a class="btn" href="#work">See sample websites</a>
+          <a class="btn light" href="#portals">How portals help teams</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="padding-top:20px">
+      <div class="wrap">
+        <div class="two">
+          <div class="service">
+            <span class="tag">For clinics, cafés, coaching centres, firms</span>
+            <h3>Websites that bring in enquiries</h3>
+            <p>Live in about 2 weeks. We handle everything, so you don't have to learn any tools.</p>
+            <ul>
+              <li>Mobile-friendly design, written in plain language</li>
+              <li>WhatsApp button, enquiry forms, Google Maps</li>
+              <li>Domain, business email and Google Business Profile set up</li>
+              <li>A care plan for updates, backups and small changes</li>
+            </ul>
+          </div>
+          <div class="service dark">
+            <span class="tag">For NGOs, research projects, CSR and field teams</span>
+            <h3>Team portals built around your work</h3>
+            <p>One place for tasks, daily updates, leave, bills, field visits and reports, shaped to how your team works, not the other way round.</p>
+            <ul>
+              <li>Built from a tested base, so ready in weeks, not months</li>
+              <li>Each client's data hosted separately and kept private</li>
+              <li>WhatsApp and email reminders and summaries</li>
+              <li>Monthly support with a small-changes allowance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="head">
+          <div class="label">Sample work</div>
+          <h2>Websites for three kinds of business</h2>
+          <p>These are fictional businesses, built to show what your site could look like. Click through: they work on phones too.</p>
+        </div>
+        <div class="work-grid">
+          <a class="work" href="/clinic/">
+            <div class="thumb clinic"><div class="bar"><i></i><i></i><i></i></div><div class="t">Gentle dental care for the whole family.</div></div>
+            <div class="work-body"><h3>Hasiru Dental Care</h3><p>Clinic: appointment booking, treatments with prices, doctor profiles, reviews.</p><span class="go">View site →</span></div>
+          </a>
+          <a class="work" href="/cafe/">
+            <div class="thumb cafe"><div class="bar"><i></i><i></i><i></i></div><div class="t">Strong kaapi, slow mornings.</div></div>
+            <div class="work-body"><h3>Kaapi Katte</h3><p>Café: tabbed menu, WhatsApp ordering, events, table reservations.</p><span class="go">View site →</span></div>
+          </a>
+          <a class="work" href="/coaching/">
+            <div class="thumb coaching"><div class="bar"><i></i><i></i><i></i></div><div class="t">Small batches. <mark>Real results.</mark></div></div>
+            <div class="work-body"><h3>Prayatna Learning Centre</h3><p>Coaching centre: courses and fees, batch timetable, results, demo-class sign-up.</p><span class="go">View site →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="portals">
+      <div class="wrap">
+        <div class="case">
+          <div>
+            <div class="label">Case study · Public-health research project, Karnataka</div>
+            <h2>From scattered spreadsheets to one portal the whole team uses every day</h2>
+            <p>A multi-site research team was tracking tasks on WhatsApp, leave on paper, bills in email and study visits in separate sheets. We built a single portal around how they already worked. Field staff post daily updates in a minute. The project lead sees every campus at a glance. Bills, leave and data checks run themselves.</p>
+            <div class="modules">
+              <span>Tasks and reminders</span><span>Daily updates + WhatsApp digest</span><span>Leave and comp-offs</span><span>Bills with automatic reading</span><span>Site due-date tracking</span><span>Data discrepancy checks</span><span>Interview forms</span><span>Monthly numbers</span>
+            </div>
+          </div>
+          <div class="numbers">
+            <div><b>~30</b><span>modules live</span></div>
+            <div><b>8 wks</b><span>from first build to daily use</span></div>
+            <div><b>Daily</b><span>used by the whole team</span></div>
+            <div><b>₹30L+</b><span>what a typical agency would quote</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="head">
+          <div class="label">How it works</div>
+          <h2>Simple, clear, no surprises</h2>
+        </div>
+        <div class="steps">
+          <div><b>1. Talk</b><p>A free 30-minute call to understand your business or team.</p><small>Day 1</small></div>
+          <div><b>2. Plan</b><p>A one-page proposal with scope, price and dates. You pay 50% to start.</p><small>Within 3 days</small></div>
+          <div><b>3. Build</b><p>You see a working draft early and give feedback in two rounds.</p><small>1 to 6 weeks</small></div>
+          <div><b>4. Launch and care</b><p>We go live, train your team, and keep things running every month.</p><small>Ongoing</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="head">
+          <div class="label">Pricing</div>
+          <h2>Starting prices</h2>
+          <p>Every project gets a fixed quote before work begins.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="price-table">
+            <thead><tr><th>Package</th><th>What's included</th><th>One-time</th><th>Ongoing</th></tr></thead>
+            <tbody>
+              <tr class="grp"><td colspan="4">Websites</td></tr>
+              <tr><td>Basic</td><td>1–5 pages, mobile-friendly, contact form, WhatsApp, Maps</td><td>from ₹15,000</td><td>₹5,000 / year</td></tr>
+              <tr><td>Business</td><td>6–12 pages, blog or gallery, Google Business Profile, business email, analytics</td><td>from ₹35,000</td><td>₹10,000 / year</td></tr>
+              <tr><td>Premium</td><td>Bookings, online payments, catalogue, WhatsApp integration</td><td>from ₹65,000</td><td>₹20,000 / year</td></tr>
+              <tr class="grp"><td colspan="4">Team portals</td></tr>
+              <tr><td>Starter</td><td>4–6 modules (tasks, daily updates, leave, bills or field visits), up to 15 users</td><td>from ₹2 lakh</td><td>from ₹10,000 / month</td></tr>
+              <tr><td>Research Ops</td><td>Starter plus site tracking, data checks, interview forms, reports</td><td>from ₹5 lakh</td><td>from ₹20,000 / month</td></tr>
+              <tr><td>Institution</td><td>Several teams, integrations, training</td><td>on request</td><td>on request</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Monthly care plans for websites from ₹1,500. GST extra where applicable.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="label">Start a project</div>
+        <h2>Let's talk about what you need.</h2>
+        <p>Tell us a little about your business or team. We'll reply within one working day with ideas and a rough price.</p>
+        <div class="cta-row" style="justify-content:center">
+          <!-- Replace with your real WhatsApp number and email -->
+          <a class="btn" href="https://wa.me/91XXXXXXXXXX">WhatsApp us</a>
+          <a class="btn light" href="mailto:hello@example.com">hello@example.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span data-year></span> Studio Name · Bengaluru, Karnataka</span>
+      <span>Websites · Team portals · Care plans</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var t = document.querySelector('[data-menu-toggle]'), m = document.querySelector('[data-menu]');
+      t.addEventListener('click', function () { var o = m.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+      m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { m.classList.remove('open'); }); });
+      document.querySelectorAll('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+    })();
+  </script>
+</body>
+</html>

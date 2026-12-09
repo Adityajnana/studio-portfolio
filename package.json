@@ -1,0 +1,13 @@
+{
+  "name": "studio-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Studio home page and sample client websites (clinic, café, coaching centre).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

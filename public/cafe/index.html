@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kaapi Katte | Filter coffee &amp; all-day café, Bengaluru</title>
+  <meta name="description" content="Slow-brewed filter coffee, fresh bakes and South Indian breakfasts. Dine in, take away or order on WhatsApp." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/demo.css" />
+  <style>
+    :root {
+      --bean: #3b2418;
+      --roast: #6b3f26;
+      --cream: #f7efe3;
+      --paper: #fffaf2;
+      --sand: #e9dcc7;
+      --saffron: #e0913a;
+      --leaf: #4d6b3c;
+      --muted: #7a6455;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'DM Sans', system-ui, sans-serif; color: var(--bean); background: var(--paper); line-height: 1.6; }
+    a { color: inherit; }
+    .serif { font-family: 'Fraunces', Georgia, serif; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    header { position: sticky; top: 0; z-index: 40; background: var(--bean); color: var(--cream); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { font-family: 'Fraunces', serif; font-weight: 800; font-size: 24px; text-decoration: none; letter-spacing: -0.01em; }
+    .logo small { display: block; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--saffron); margin-top: -4px; }
+    .menu { display: flex; gap: 26px; align-items: center; }
+    .menu a { text-decoration: none; font-weight: 500; opacity: 0.85; }
+    .menu a:hover { opacity: 1; color: var(--saffron); }
+    .btn { display: inline-block; background: var(--saffron); color: var(--bean) !important; padding: 12px 22px; border-radius: 6px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; opacity: 1 !important; }
+    .btn:hover { background: #f0a24c; }
+    .btn.dark { background: var(--bean); color: var(--cream) !important; }
+    .btn.outline { background: transparent; border: 2px solid currentColor; color: inherit !important; }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 26px; cursor: pointer; color: var(--cream); }
+
+    .hero { background: var(--bean); color: var(--cream); padding: 70px 0 0; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
+    .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(42px, 6vw, 76px); line-height: 1; margin: 0 0 20px; font-weight: 800; letter-spacing: -0.03em; }
+    .hero h1 span { color: var(--saffron); font-style: italic; font-weight: 500; padding-right: 0.1em; }
+    .hero p { font-size: 18px; color: #d9c7b2; max-width: 460px; }
+    .hero .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 60px; }
+    .open-now { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 18px; color: #d9c7b2; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #7bd88f; box-shadow: 0 0 0 4px rgba(123,216,143,0.2); }
+
+    /* Illustrated coffee tumbler and dabara */
+    .art { position: relative; height: 420px; }
+    .art .sun { position: absolute; width: 380px; height: 380px; border-radius: 50%; background: var(--roast); right: 0; bottom: -120px; }
+    .art svg { position: absolute; right: 60px; bottom: 0; width: 300px; }
+
+    .strip { background: var(--saffron); color: var(--bean); padding: 14px 0; font-weight: 700; overflow: hidden; white-space: nowrap; }
+    .strip span { margin: 0 22px; }
+
+    section { padding: 84px 0; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.18em; font-size: 12px; font-weight: 700; color: var(--saffron); }
+    h2 { font-family: 'Fraunces', serif; font-size: clamp(32px, 4vw, 46px); margin: 8px 0 16px; line-height: 1.1; letter-spacing: -0.02em; }
+    .section-head { max-width: 620px; margin-bottom: 40px; }
+    .section-head p { color: var(--muted); }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .tab { border: 1.5px solid var(--sand); background: transparent; padding: 9px 18px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; color: var(--bean); }
+    .tab[aria-selected="true"] { background: var(--bean); color: var(--cream); border-color: var(--bean); }
+    .menu-panel { display: none; grid-template-columns: 1fr 1fr; gap: 6px 56px; }
+    .menu-panel.active { display: grid; }
+    .item { display: flex; align-items: baseline; gap: 10px; padding: 14px 0; border-bottom: 1px dashed var(--sand); }
+    .item h3 { margin: 0; font-size: 18px; font-family: 'Fraunces', serif; font-weight: 700; }
+    .item p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+    .item .fill { flex: 1; }
+    .item .rs { font-weight: 700; white-space: nowrap; }
+    .veg { display: inline-block; width: 12px; height: 12px; border: 1.5px solid var(--leaf); position: relative; margin-right: 6px; vertical-align: 1px; }
+    .veg::after { content: ''; position: absolute; inset: 2px; background: var(--leaf); border-radius: 50%; }
+    .tag { font-size: 11px; font-weight: 700; background: var(--cream); color: var(--roast); padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+    .order-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+
+    .story { background: var(--cream); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 160px 160px; gap: 12px; }
+    .ph { border-radius: 14px; display: flex; align-items: flex-end; padding: 14px; color: #fff; font-weight: 700; font-size: 14px; }
+    .ph.a { background: linear-gradient(135deg, #8a5a3b, #3b2418); grid-row: span 2; }
+    .ph.b { background: linear-gradient(135deg, #e0913a, #b4602a); }
+    .ph.c { background: linear-gradient(135deg, #6f8f5a, #3c5530); }
+    .stats { display: flex; gap: 34px; margin-top: 26px; flex-wrap: wrap; }
+    .stats b { display: block; font-family: 'Fraunces', serif; font-size: 34px; color: var(--roast); }
+    .stats span { font-size: 14px; color: var(--muted); }
+
+    .events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .event { background: #fff; border: 1px solid var(--sand); border-radius: 16px; padding: 24px; }
+    .event .when { font-weight: 700; color: var(--saffron); font-size: 14px; }
+    .event h3 { font-family: 'Fraunces', serif; margin: 6px 0; font-size: 22px; }
+    .event p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .visit { background: var(--bean); color: var(--cream); }
+    .visit .section-head p { color: #d9c7b2; }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .visit-grid > *, .row2 > * { min-width: 0; }
+    .hours { width: 100%; border-collapse: collapse; margin: 6px 0 24px; }
+    .hours td { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .hours td:last-child { text-align: right; font-weight: 700; }
+    form { background: var(--paper); color: var(--bean); border-radius: 16px; padding: 26px; }
+    form h3 { font-family: 'Fraunces', serif; margin: 0 0 6px; font-size: 24px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 6px; }
+    input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--sand); border-radius: 8px; font: inherit; background: #fff; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    form .btn { margin-top: 18px; width: 100%; }
+
+    footer { background: #2a190f; color: #bfa995; padding: 32px 0; font-size: 14px; }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .story-grid, .visit-grid { grid-template-columns: 1fr; }
+      .art { height: 300px; }
+      .art svg { width: 220px; right: 50%; transform: translateX(50%); }
+      .art .sun { right: 50%; transform: translateX(50%); width: 300px; height: 300px; }
+      .events-grid { grid-template-columns: 1fr; }
+      .menu-panel { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .menu { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--bean); flex-direction: column; padding: 18px 22px 24px; gap: 16px; align-items: flex-start; }
+      .menu.open { display: flex; }
+      .menu-toggle { display: block; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body data-studio-home="/">
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top">Kaapi Katte<small>Coffee · Bakes · Tiffin</small></a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <nav class="menu" data-menu>
+        <a href="#menu">Menu</a>
+        <a href="#story">Our story</a>
+        <a href="#events">Events</a>
+        <a href="#visit">Find us</a>
+        <a class="btn" href="#" data-whatsapp>Order on WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" style="padding-bottom:0">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="open-now"><span class="dot"></span> Open now · until 10 pm</div>
+          <h1>Strong kaapi, <span>slow</span> mornings.</h1>
+          <p>Hand-roasted Chikmagalur beans, brewed in brass the old way. Fresh bakes from 7 am, tiffin all day, and a corner seat with your name on it.</p>
+          <div class="cta-row">
+            <a class="btn" href="#menu">See the menu</a>
+            <a class="btn outline" href="#visit">Reserve a table</a>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="sun"></div>
+          <svg viewBox="0 0 300 300">
+            <path d="M120 40c-8 14 8 22 0 36M150 30c-8 14 8 22 0 36M180 40c-8 14 8 22 0 36" stroke="#f7efe3" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+            <path d="M95 92h110l-12 128H107z" fill="#d9a35b"/>
+            <path d="M95 92h110l-3 30H98z" fill="#f2c98a"/>
+            <ellipse cx="150" cy="92" rx="55" ry="10" fill="#f7efe3"/>
+            <ellipse cx="150" cy="92" rx="48" ry="7" fill="#8a5a3b"/>
+            <path d="M40 228h220l-18 42H58z" fill="#c78a45"/>
+            <ellipse cx="150" cy="228" rx="110" ry="16" fill="#f2c98a"/>
+            <ellipse cx="150" cy="228" rx="62" ry="9" fill="#b07a3f"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip" aria-hidden="true">
+      <span>☕ Filter kaapi ₹40</span><span>·</span><span>Fresh benne dosa from 7 am</span><span>·</span><span>Free Wi-Fi</span><span>·</span><span>Pet friendly</span><span>·</span><span>Live music on Fridays</span><span>·</span><span>Order on Swiggy &amp; Zomato</span>
+    </div>
+
+    <section id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">The menu</span>
+          <h2>Made fresh, every single day</h2>
+          <p>All vegetarian. Prices include taxes.</p>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true" data-tab="coffee">Coffee &amp; drinks</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="tiffin">Tiffin</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="bakes">Bakes</button>
+        </div>
+
+        <div class="menu-panel active" id="coffee">
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Filter kaapi <span class="tag">Signature</span></h3><p>80:20 coffee-chicory, brass davara, frothy pour</p></div><span class="rs">₹40</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Jaggery cold brew</h3><p>18-hour steep, palm jaggery, a hint of cardamom</p></div><span class="rs">₹160</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Cappuccino</h3><p>Single-estate espresso, steamed milk</p></div><span class="rs">₹150</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Masala chai</h3><p>Ginger, cardamom, tulsi</p></div><span class="rs">₹50</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Badam milk</h3><p>Hot or cold, saffron and almonds</p></div><span class="rs">₹90</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Kokum soda</h3><p>Sweet, tangy and cooling</p></div><span class="rs">₹80</span></div>
+        </div>
+        <div class="menu-panel" id="tiffin">
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Benne masala dosa <span class="tag">Bestseller</span></h3><p>Crisp, buttery, with coconut chutney</p></div><span class="rs">₹110</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Idli vada</h3><p>Two idlis, one vada, sambar</p></div><span class="rs">₹80</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Khara bath</h3><p>Spiced semolina with vegetables</p></div><span class="rs">₹60</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Chow chow bath</h3><p>Khara bath and kesari bath together</p></div><span class="rs">₹90</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Akki rotti</h3><p>Rice flatbread, dill, chutney pudi</p></div><span class="rs">₹90</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Mini meals</h3><p>Lunch only: rice, rasam, palya, curd, sweet</p></div><span class="rs">₹170</span></div>
+        </div>
+        <div class="menu-panel" id="bakes">
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Honey cake</h3><p>The Iyengar-bakery classic, remade</p></div><span class="rs">₹70</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Dil pasand</h3><p>Flaky pastry, coconut and tutti frutti</p></div><span class="rs">₹60</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Filter-coffee brownie <span class="tag">New</span></h3><p>Eggless, fudgy, kaapi-glazed</p></div><span class="rs">₹120</span></div>
+          <div class="item"><div class="fill"><h3><span class="veg"></span>Banana walnut loaf</h3><p>Whole-wheat, jaggery sweetened</p></div><span class="rs">₹110</span></div>
+        </div>
+
+        <div class="order-row">
+          <a class="btn dark" href="#" data-whatsapp>Order on WhatsApp</a>
+          <a class="btn outline" href="#">Swiggy</a>
+          <a class="btn outline" href="#">Zomato</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="wrap story-grid">
+        <div class="gallery" aria-label="Photo gallery">
+          <div class="ph a">The brass brew bar</div>
+          <div class="ph b">Morning dosas</div>
+          <div class="ph c">The garden corner</div>
+        </div>
+        <div>
+          <span class="eyebrow">Our story</span>
+          <h2>A katte is where the neighbourhood meets.</h2>
+          <p>In Kannada, a <em>katte</em> is the raised platform under a tree where people sit, talk and watch the world go by. We wanted a café that felt like that: no rush, good coffee, and someone who remembers your order.</p>
+          <p>We buy our beans straight from two family estates in Chikmagalur and roast them in small batches every week.</p>
+          <div class="stats">
+            <div><b>2017</b><span>brewing since</span></div>
+            <div><b>800+</b><span>cups a day</span></div>
+            <div><b>4.7★</b><span>on Google</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">What's on</span>
+          <h2>Come for coffee, stay for the evening</h2>
+        </div>
+        <div class="events-grid">
+          <div class="event"><div class="when">Every Friday · 7 pm</div><h3>Unplugged evenings</h3><p>Local musicians, acoustic sets, no cover charge.</p></div>
+          <div class="event"><div class="when">1st Sunday · 8 am</div><h3>Brew-along workshop</h3><p>Learn to make perfect filter coffee at home. ₹499, includes beans.</p></div>
+          <div class="event"><div class="when">Book any day</div><h3>Private gatherings</h3><p>Birthdays and team breakfasts for up to 30 people in the garden.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit-grid">
+        <div>
+          <div class="section-head" style="margin-bottom:20px">
+            <span class="eyebrow">Find us</span>
+            <h2>Drop by any time</h2>
+            <p>17, 8th Cross, Malleshwaram, Bengaluru 560003 · 080 0000 0000</p>
+          </div>
+          <table class="hours">
+            <tr><td>Monday to Friday</td><td>7:00 am to 10:00 pm</td></tr>
+            <tr><td>Saturday and Sunday</td><td>6:30 am to 11:00 pm</td></tr>
+          </table>
+          <iframe class="map-frame" title="Map" loading="lazy" src="https://www.google.com/maps?q=Malleshwaram%20Bengaluru&output=embed"></iframe>
+        </div>
+        <form data-demo-form>
+          <h3>Reserve a table</h3>
+          <p style="margin:0;color:var(--muted);font-size:14px">We'll confirm on WhatsApp within 15 minutes.</p>
+          <label for="cname">Name</label>
+          <input id="cname" required />
+          <div class="row2">
+            <div><label for="cphone">Phone</label><input id="cphone" type="tel" required /></div>
+            <div><label for="cguests">Guests</label><select id="cguests"><option>2</option><option>3–4</option><option>5–8</option><option>9 or more</option></select></div>
+          </div>
+          <div class="row2">
+            <div><label for="cdate">Date</label><input id="cdate" type="date" /></div>
+            <div><label for="ctime">Time</label><input id="ctime" type="time" /></div>
+          </div>
+          <label for="cnote">Anything we should know?</label>
+          <textarea id="cnote" rows="3" placeholder="Birthday, high chair, garden seating..."></textarea>
+          <button class="btn" type="submit">Request booking</button>
+          <p class="form-msg" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span data-year></span> Kaapi Katte (fictional, for demonstration)</span>
+      <span>Website by <a href="/">our studio</a></span>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="#" data-whatsapp aria-label="Order on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.6C28.7 8.6 23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+  <script src="/assets/demo.js"></script>
+  <script>
+    // Menu tabs
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+        document.querySelectorAll('.menu-panel').forEach(function (p) { p.classList.remove('active'); });
+        t.setAttribute('aria-selected', 'true');
+        document.getElementById(t.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

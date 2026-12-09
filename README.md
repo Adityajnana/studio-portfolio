@@ -1,0 +1,45 @@
+# Studio portfolio
+
+The studio's home page plus three sample client websites, all served by one tiny Node server with no dependencies.
+
+| Path | What it is |
+|---|---|
+| `/` | Studio home page: services, sample work, portal case study, pricing, contact |
+| `/clinic/` | Sample site: Hasiru Dental Care (fictional dental clinic) |
+| `/cafe/` | Sample site: Kaapi Katte (fictional café) |
+| `/coaching/` | Sample site: Prayatna Learning Centre (fictional coaching centre) |
+
+Every sample site shows a "fictional business" ribbon at the top.
+
+## Run it on your computer
+
+```
+npm start
+```
+
+Then open http://localhost:3000.
+
+## Deploy on Railway
+
+1. In Railway, click **New Project → Deploy from GitHub repo** and pick this repository.
+2. Railway detects Node and runs `npm start`. No settings or variables are needed.
+3. Under **Settings → Networking**, click **Generate Domain** to get a public link.
+
+### Custom domain and subdomains (later)
+
+Once you own a domain, add these in Railway under **Settings → Networking → Custom Domain**, and add the DNS records Railway shows you at your domain registrar:
+
+- `yourstudio.in` → the studio home page
+- `clinic.yourstudio.in`, `cafe.yourstudio.in`, `coaching.yourstudio.in` → each sample site
+
+The server routes each subdomain to the right sample automatically.
+
+## Things to change before showing clients
+
+- `public/index.html`: replace every "Studio Name" with the chosen name.
+- `public/index.html`: replace the WhatsApp number (`91XXXXXXXXXX`) and `hello@example.com`.
+- Check the case study wording and figures are ones you are happy to share publicly.
+
+## Turning a sample into a real client site
+
+Copy the folder (e.g. `public/clinic/`) into a new repository for the client, replace the text, colours and photos, and connect the contact form to email or WhatsApp. Remove the demo ribbon by deleting the `/assets/demo.js` line and adding the form and menu code directly.

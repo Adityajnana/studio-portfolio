@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hasiru Dental Care | Family dentist in Bengaluru</title>
+  <meta name="description" content="Gentle, modern dental care for the whole family. Check-ups, cleaning, braces, implants and root canals. Book a visit in under a minute." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/demo.css" />
+  <style>
+    :root {
+      --teal: #0f766e;
+      --teal-dark: #0b4f4a;
+      --mint: #e6f4f1;
+      --ink: #12302d;
+      --muted: #55706c;
+      --line: #d6e7e3;
+      --coral: #f0745a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    header { position: sticky; top: 0; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 40; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; }
+    .logo-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--teal); display: grid; place-items: center; }
+    .logo-mark svg { width: 22px; height: 22px; fill: #fff; }
+    .menu { display: flex; gap: 28px; align-items: center; }
+    .menu a { text-decoration: none; font-weight: 500; color: var(--muted); }
+    .menu a:hover { color: var(--teal); }
+    .btn { display: inline-block; background: var(--teal); color: #fff !important; padding: 12px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+    .btn:hover { background: var(--teal-dark); }
+    .btn.ghost { background: transparent; color: var(--teal) !important; border: 2px solid var(--teal); }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 26px; cursor: pointer; color: var(--ink); }
+
+    .hero { background: linear-gradient(160deg, var(--mint) 0%, #fff 70%); padding: 72px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    .pill { display: inline-block; background: #fff; border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: 14px; color: var(--teal); font-weight: 600; }
+    h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; margin: 18px 0 16px; letter-spacing: -0.02em; }
+    h1 em { font-style: normal; color: var(--teal); }
+    .lead { font-size: 18px; color: var(--muted); max-width: 520px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .trust { display: flex; gap: 28px; margin-top: 36px; flex-wrap: wrap; }
+    .trust b { display: block; font-size: 26px; color: var(--teal); }
+    .trust span { font-size: 14px; color: var(--muted); }
+
+    .hero-card { background: #fff; border-radius: 22px; padding: 28px; box-shadow: 0 20px 60px rgba(15,118,110,0.14); border: 1px solid var(--line); }
+    .hero-card h3 { margin: 0 0 4px; font-size: 20px; }
+    .hero-card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
+    input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fbfdfc; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--teal); border-color: transparent; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hero-card .btn { width: 100%; margin-top: 18px; }
+
+    section { padding: 80px 0; }
+    .eyebrow { color: var(--teal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
+    h2 { font-size: clamp(28px, 3.6vw, 38px); margin: 8px 0 14px; letter-spacing: -0.01em; }
+    .section-head { max-width: 620px; margin-bottom: 42px; }
+    .section-head p { color: var(--muted); }
+
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { border: 1px solid var(--line); border-radius: 18px; padding: 26px; transition: transform .15s, box-shadow .15s; background: #fff; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(18,48,45,0.08); }
+    .icon { width: 48px; height: 48px; border-radius: 12px; background: var(--mint); display: grid; place-items: center; margin-bottom: 14px; }
+    .icon svg { width: 26px; height: 26px; stroke: var(--teal); fill: none; stroke-width: 1.8; }
+    .card h3 { margin: 0 0 6px; font-size: 19px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .price { margin-top: 12px; font-weight: 700; color: var(--teal); font-size: 14px; }
+
+    .why { background: var(--ink); color: #fff; }
+    .why .eyebrow { color: #7fd6c9; }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+    .why-grid h3 { margin: 10px 0 6px; font-size: 18px; }
+    .why-grid p { margin: 0; color: #b9cfcb; font-size: 15px; }
+    .num { font-size: 14px; font-weight: 800; color: var(--coral); }
+
+    .doctors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .doc { display: flex; gap: 20px; align-items: center; border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+    .avatar { flex: 0 0 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 28px; color: #fff; }
+    .doc h3 { margin: 0; }
+    .doc .role { color: var(--teal); font-weight: 600; font-size: 14px; }
+    .doc p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+
+    .reviews { background: var(--mint); }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review { background: #fff; border-radius: 18px; padding: 24px; }
+    .stars { color: #f5a524; letter-spacing: 2px; }
+    .review p { margin: 10px 0 14px; }
+    .review b { font-size: 14px; }
+    .google { display: inline-flex; gap: 8px; align-items: center; background: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; margin-top: 22px; }
+
+    .faq { max-width: 780px; }
+    details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+    summary::after { content: '+'; color: var(--teal); font-size: 22px; line-height: 1; }
+    details[open] summary::after { content: '−'; }
+    details p { color: var(--muted); margin: 10px 0 0; }
+
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .hours { width: 100%; border-collapse: collapse; margin: 12px 0 20px; }
+    .hours td { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .hours td:last-child { text-align: right; font-weight: 600; }
+    .contact-line { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
+
+    footer { background: #0b2422; color: #9fb8b3; padding: 36px 0; font-size: 14px; }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .visit-grid { grid-template-columns: 1fr; }
+      .services, .review-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .doctors { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .menu { display: none; position: absolute; top: 70px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 18px 22px 24px; gap: 16px; border-bottom: 1px solid var(--line); align-items: flex-start; }
+      .menu.open { display: flex; }
+      .menu-toggle { display: block; }
+      .services, .review-grid, .why-grid { grid-template-columns: 1fr; }
+      section { padding: 60px 0; }
+      .hero { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body data-studio-home="/">
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 3c-2.2 0-3.3 1-4.8 1C5 4 3.5 5.6 3.5 8.4c0 3 1.3 5 2 7.6.6 2.4 1 5 2.4 5 1.6 0 1.6-4.6 4.1-4.6s2.5 4.6 4.1 4.6c1.4 0 1.8-2.6 2.4-5 .7-2.6 2-4.6 2-7.6C20.5 5.6 19 4 16.8 4 15.3 4 14.2 3 12 3z"/></svg></span>
+        Hasiru Dental Care
+      </a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <nav class="menu" data-menu>
+        <a href="#services">Treatments</a>
+        <a href="#doctors">Our dentists</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit us</a>
+        <a class="btn" href="#book">Book a visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill">Open today · 9:30 am to 8:30 pm</span>
+          <h1>Gentle dental care for <em>the whole family</em>.</h1>
+          <p class="lead">From a child's first check-up to implants for grandparents, we explain every step, quote prices upfront, and never rush you.</p>
+          <div class="cta-row">
+            <a class="btn" href="#book">Book a visit</a>
+            <a class="btn ghost" href="#" data-whatsapp>Chat on WhatsApp</a>
+          </div>
+          <div class="trust">
+            <div><b>12+</b><span>years in Jayanagar</span></div>
+            <div><b>4.9★</b><span>from 680 Google reviews</span></div>
+            <div><b>9,000+</b><span>happy smiles</span></div>
+          </div>
+        </div>
+        <form class="hero-card" id="book" data-demo-form>
+          <h3>Book your appointment</h3>
+          <p>We'll call you back within 30 minutes to confirm a time.</p>
+          <label for="name">Your name</label>
+          <input id="name" required placeholder="e.g. Priya Rao" />
+          <div class="row2">
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" type="tel" required placeholder="98xxxxxxxx" />
+            </div>
+            <div>
+              <label for="date">Preferred day</label>
+              <input id="date" type="date" />
+            </div>
+          </div>
+          <label for="reason">What do you need?</label>
+          <select id="reason">
+            <option>Check-up and cleaning</option>
+            <option>Tooth pain</option>
+            <option>Braces / aligners</option>
+            <option>Implants</option>
+            <option>Child's dental visit</option>
+            <option>Something else</option>
+          </select>
+          <button class="btn" type="submit">Request appointment</button>
+          <p class="form-msg" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Treatments</span>
+          <h2>Everything your smile needs, under one roof</h2>
+          <p>Clear prices, modern equipment and same-day appointments for pain.</p>
+        </div>
+        <div class="services">
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+            <h3>Check-up and cleaning</h3>
+            <p>Full exam, digital X-ray if needed, and a gentle scale and polish.</p>
+            <div class="price">From ₹800</div>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6"/></svg></div>
+            <h3>Root canal treatment</h3>
+            <p>Single-sitting RCT with rotary tools, so it's quicker and more comfortable.</p>
+            <div class="price">From ₹4,500</div>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M8 8v8M12 8v8M16 8v8"/></svg></div>
+            <h3>Braces and aligners</h3>
+            <p>Metal, ceramic or clear aligners, with a free first consultation.</p>
+            <div class="price">From ₹35,000</div>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7h8M8 11h8M9 15h6"/></svg></div>
+            <h3>Dental implants</h3>
+            <p>Fixed, natural-looking replacements for missing teeth.</p>
+            <div class="price">From ₹28,000</div>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg></div>
+            <h3>Children's dentistry</h3>
+            <p>A calm, playful first visit, with fluoride and sealants to prevent decay.</p>
+            <div class="price">From ₹600</div>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg></div>
+            <h3>Teeth whitening</h3>
+            <p>Safe in-clinic whitening, up to 8 shades brighter in one hour.</p>
+            <div class="price">From ₹7,000</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Why patients choose us</span>
+          <h2>Care that feels different</h2>
+        </div>
+        <div class="why-grid">
+          <div><span class="num">01</span><h3>Prices upfront</h3><p>You get a written estimate before any treatment starts. No surprises.</p></div>
+          <div><span class="num">02</span><h3>On time</h3><p>Average wait under 10 minutes. We text you if we're running late.</p></div>
+          <div><span class="num">03</span><h3>Strict hygiene</h3><p>Single-use kits and Class B sterilisation for every patient.</p></div>
+          <div><span class="num">04</span><h3>Calm and gentle</h3><p>Numbing gel before injections, and breaks whenever you need them.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctors">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Our dentists</span>
+          <h2>Meet the team</h2>
+        </div>
+        <div class="doctors">
+          <div class="doc">
+            <div class="avatar" style="background:#0f766e">AK</div>
+            <div>
+              <h3>Dr. Anjali Kamath</h3>
+              <div class="role">BDS, MDS (Orthodontics) · Founder</div>
+              <p>14 years of experience with braces and aligners. Speaks English, Kannada, Hindi and Konkani.</p>
+            </div>
+          </div>
+          <div class="doc">
+            <div class="avatar" style="background:#f0745a">RM</div>
+            <div>
+              <h3>Dr. Rohan Murthy</h3>
+              <div class="role">BDS, MDS (Endodontics)</div>
+              <p>Root canal and implant specialist. Known for painless injections and patience.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Reviews</span>
+          <h2>What our patients say</h2>
+        </div>
+        <div class="review-grid">
+          <div class="review"><div class="stars">★★★★★</div><p>"I was terrified of root canals. Dr. Rohan explained everything and I didn't feel a thing."</p><b>Suresh N.</b></div>
+          <div class="review"><div class="stars">★★★★★</div><p>"My 6-year-old actually asks when she can go back. That says it all."</p><b>Meghana R.</b></div>
+          <div class="review"><div class="stars">★★★★★</div><p>"Clear price list, no upselling, and they called the next day to check on me."</p><b>Farhan A.</b></div>
+        </div>
+        <span class="google">G · 4.9 out of 5 from 680 reviews on Google</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap faq">
+        <div class="section-head">
+          <span class="eyebrow">Questions</span>
+          <h2>Before your first visit</h2>
+        </div>
+        <details><summary>Do you accept insurance?</summary><p>We work with most major insurers for reimbursement and give you all the documents you need to claim.</p></details>
+        <details><summary>Can I come in for tooth pain without an appointment?</summary><p>Yes. We keep slots free every day for emergencies. Call or WhatsApp us and come in.</p></details>
+        <details><summary>Do you offer EMI for braces and implants?</summary><p>Yes. No-cost EMI is available for 3 to 12 months on treatments above ₹20,000.</p></details>
+        <details><summary>Is parking available?</summary><p>Two-wheeler parking is in front of the clinic, and car parking is in the lane behind.</p></details>
+      </div>
+    </section>
+
+    <section id="visit" style="padding-top:0">
+      <div class="wrap visit-grid">
+        <div>
+          <span class="eyebrow">Visit us</span>
+          <h2>Find the clinic</h2>
+          <p class="contact-line">📍 No. 24, 9th Main, 4th Block, Jayanagar, Bengaluru 560011</p>
+          <p class="contact-line">📞 080 0000 0000 &nbsp;·&nbsp; ✉️ hello@example.com</p>
+          <table class="hours">
+            <tr><td>Monday to Saturday</td><td>9:30 am to 8:30 pm</td></tr>
+            <tr><td>Sunday</td><td>10:00 am to 1:30 pm</td></tr>
+            <tr><td>Emergencies</td><td>Call any time</td></tr>
+          </table>
+          <a class="btn" href="#book">Book a visit</a>
+        </div>
+        <iframe class="map-frame" title="Map" loading="lazy" src="https://www.google.com/maps?q=Jayanagar%20Bengaluru&output=embed"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span data-year></span> Hasiru Dental Care (fictional, for demonstration)</span>
+      <span>Website by <a href="/">our studio</a></span>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="#" data-whatsapp aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.6C28.7 8.6 23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+  <script src="/assets/demo.js"></script>
+</body>
+</html>
