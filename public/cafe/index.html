@@ -82,9 +82,9 @@
     .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
     .gallery { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 160px 160px; gap: 12px; }
     .ph { border-radius: 14px; display: flex; align-items: flex-end; padding: 14px; color: #fff; font-weight: 700; font-size: 14px; }
-    .ph.a { background: linear-gradient(135deg, #8a5a3b, #3b2418); grid-row: span 2; }
-    .ph.b { background: linear-gradient(135deg, #e0913a, #b4602a); }
-    .ph.c { background: linear-gradient(135deg, #6f8f5a, #3c5530); }
+    .ph.a { background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,.55)), url(img/brew-bar.svg) center/cover, #5a3826; grid-row: span 2; }
+    .ph.b { background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55)), url(img/dosa.svg) center/cover, #c96f2a; }
+    .ph.c { background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55)), url(img/garden.svg) center/cover, #7fa35f; }
     .stats { display: flex; gap: 34px; margin-top: 26px; flex-wrap: wrap; }
     .stats b { display: block; font-family: 'Fraunces', serif; font-size: 34px; color: var(--roast); }
     .stats span { font-size: 14px; color: var(--muted); }
@@ -131,7 +131,7 @@
 <body data-studio-home="/">
   <header>
     <div class="wrap nav">
-      <a class="logo" href="#top">Kaapi Katte<small>Coffee · Bakes · Tiffin</small></a>
+      <a class="logo" href="#top"><img src="img/logo.svg" alt="" width="40" height="40" style="float:left;margin-right:10px">Kaapi Katte<small>Coffee · Bakes · Tiffin</small></a>
       <button class="menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
       <nav class="menu" data-menu>
         <a href="#menu">Menu</a>
@@ -222,9 +222,9 @@
     <section class="story" id="story">
       <div class="wrap story-grid">
         <div class="gallery" aria-label="Photo gallery">
-          <div class="ph a">The brass brew bar</div>
-          <div class="ph b">Morning dosas</div>
-          <div class="ph c">The garden corner</div>
+          <div class="ph a" role="img" aria-label="Illustration: brass coffee filter and steel davara-tumblers on the counter">The brass brew bar</div>
+          <div class="ph b" role="img" aria-label="Illustration: masala dosa on a banana leaf with chutneys and sambar">Morning dosas</div>
+          <div class="ph c" role="img" aria-label="Illustration: a stone katte under a tree with garden tables">The garden corner</div>
         </div>
         <div>
           <span class="eyebrow">Our story</span>

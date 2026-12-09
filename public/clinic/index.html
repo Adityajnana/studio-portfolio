@@ -82,7 +82,7 @@
 
     .doctors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
     .doc { display: flex; gap: 20px; align-items: center; border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-    .avatar { flex: 0 0 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 28px; color: #fff; }
+    .avatar { flex: 0 0 92px; width: 92px; height: 92px; object-fit: cover; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 28px; color: #fff; }
     .doc h3 { margin: 0; }
     .doc .role { color: var(--teal); font-weight: 600; font-size: 14px; }
     .doc p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
@@ -263,7 +263,7 @@
         </div>
         <div class="doctors">
           <div class="doc">
-            <div class="avatar" style="background:#0f766e">AK</div>
+            <img class="avatar" src="img/dr-anjali.svg" alt="Illustrated portrait of Dr. Anjali Kamath">
             <div>
               <h3>Dr. Anjali Kamath</h3>
               <div class="role">BDS, MDS (Orthodontics) · Founder</div>
@@ -271,7 +271,7 @@
             </div>
           </div>
           <div class="doc">
-            <div class="avatar" style="background:#f0745a">RM</div>
+            <img class="avatar" src="img/dr-rohan.svg" alt="Illustrated portrait of Dr. Rohan Murthy">
             <div>
               <h3>Dr. Rohan Murthy</h3>
               <div class="role">BDS, MDS (Endodontics)</div>

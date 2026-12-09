@@ -319,7 +319,7 @@
           </div>
           <p class="belief">We believe most people get better with the right mix of medical care, talking therapy and daily routine, planned together with you and the people who support you, at a pace that feels safe.</p>
           <div class="founder">
-            <div class="ph" aria-hidden="true">SR</div>
+            <img class="ph" src="img/sharada.svg" alt="" style="object-fit:cover">
             <div><b>Dr. Sharada Rao</b><span>MD Psychiatry · Founder · 18 years of practice</span></div>
           </div>
           <div class="cta-row">
@@ -502,7 +502,7 @@
       <div class="wrap">
         <div class="split reveal">
           <h2>A space that feels like a home.</h2>
-          <p>Quiet rooms with natural light, a garden courtyard, and nothing that looks like a hospital ward. Photographs of the real centre go here.</p>
+          <p>Quiet rooms with natural light, a garden courtyard, and nothing that looks like a hospital ward.</p>
         </div>
         <div class="space" id="space"></div>
       </div>
@@ -656,14 +656,14 @@
 
     // Team
     const people = [
-      { n: 'Dr. Sharada Rao', r: 'Consultant psychiatrist · Founder', c: 'MBBS, MD (Psychiatry) · 18 years', aud: ['adults', 'elders'], ini: 'SR', pts: ['Leads every treatment plan', 'Special interest in mood and sleep', 'Sees patients in person and online'], sp: ['Depression', 'Bipolar disorder', 'Insomnia', 'Memory concerns'] },
-      { n: 'Dr. Imran Qureshi', r: 'Child and adolescent psychiatrist', c: 'MBBS, MD, DM (Child Psychiatry) · 9 years', aud: ['young'], ini: 'IQ', pts: ['Works closely with parents and schools', 'Calm, play-based first visits', 'Saturday clinic for students'], sp: ['ADHD', 'Exam anxiety', 'School refusal', 'Screen overuse'] },
-      { n: 'Ms. Kavya Hegde', r: 'Clinical psychologist', c: 'M.Phil Clinical Psychology, RCI registered · 11 years', aud: ['adults', 'young'], ini: 'KH', pts: ['CBT and acceptance-based therapy', 'Leads day-care therapy groups', 'Sessions in English and Kannada'], sp: ['Anxiety and panic', 'OCD', 'Grief', 'Relationship stress'] },
-      { n: 'Mr. Joseph Mathew', r: 'Psychiatric social worker', c: 'M.Phil Psychiatric Social Work · 14 years', aud: ['adults', 'elders'], ini: 'JM', pts: ['Coordinates integrated care plans', 'Family and carer support', 'Home-visit programme lead'], sp: ['De-addiction', 'Family therapy', 'Dementia care', 'Return to work'] },
+      { n: 'Dr. Sharada Rao', r: 'Consultant psychiatrist · Founder', c: 'MBBS, MD (Psychiatry) · 18 years', aud: ['adults', 'elders'], ini: 'SR', img: 'img/sharada.svg', pts: ['Leads every treatment plan', 'Special interest in mood and sleep', 'Sees patients in person and online'], sp: ['Depression', 'Bipolar disorder', 'Insomnia', 'Memory concerns'] },
+      { n: 'Dr. Imran Qureshi', r: 'Child and adolescent psychiatrist', c: 'MBBS, MD, DM (Child Psychiatry) · 9 years', aud: ['young'], ini: 'IQ', img: 'img/imran.svg', pts: ['Works closely with parents and schools', 'Calm, play-based first visits', 'Saturday clinic for students'], sp: ['ADHD', 'Exam anxiety', 'School refusal', 'Screen overuse'] },
+      { n: 'Ms. Kavya Hegde', r: 'Clinical psychologist', c: 'M.Phil Clinical Psychology, RCI registered · 11 years', aud: ['adults', 'young'], ini: 'KH', img: 'img/kavya.svg', pts: ['CBT and acceptance-based therapy', 'Leads day-care therapy groups', 'Sessions in English and Kannada'], sp: ['Anxiety and panic', 'OCD', 'Grief', 'Relationship stress'] },
+      { n: 'Mr. Joseph Mathew', r: 'Psychiatric social worker', c: 'M.Phil Psychiatric Social Work · 14 years', aud: ['adults', 'elders'], ini: 'JM', img: 'img/joseph.svg', pts: ['Coordinates integrated care plans', 'Family and carer support', 'Home-visit programme lead'], sp: ['De-addiction', 'Family therapy', 'Dementia care', 'Return to work'] },
     ];
     const peopleEl = document.getElementById('people');
     peopleEl.innerHTML = people.map((p, i) => `<article class="person reveal" data-aud="${p.aud.join(' ')}">
-      <div class="arch" aria-hidden="true">${scene(i + 1, palettes[(i * 2) % 6]).replace('</svg>', `<text x="100" y="210" text-anchor="middle" font-family="Source Serif 4, serif" font-size="34" fill="#122C4F" opacity=".8">${p.ini}</text></svg>`)}</div>
+      <div class="arch" aria-hidden="true"><img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
       <div><h3>${p.n}</h3><div class="role">${p.r}</div><div class="cred">${p.c}</div><ul class="checks">${p.pts.map(x => `<li>${x}</li>`).join('')}</ul></div>
       <ul class="spec"><b>Helps with</b>${p.sp.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('');
     document.querySelectorAll('.pills button').forEach(b => b.addEventListener('click', () => {
@@ -672,11 +672,8 @@
     }));
 
     // The space
-    const rooms = [['The garden courtyard', '#DCE5D8', '#8FA58A'], ['Quiet consultation rooms', '#F1EBDF', '#B08D57'], ['The day-care studio', '#E1E6EE', '#122C4F']];
-    document.getElementById('space').innerHTML = rooms.map(([t, bg, fg], i) => `<figure class="reveal"><div class="arch">${`<svg viewBox="0 0 200 230" preserveAspectRatio="xMidYMid slice"><rect width="200" height="230" fill="${bg}"/>
-      <rect x="40" y="60" width="120" height="90" rx="60" ry="60" fill="#FBF8F2" opacity=".8"/><rect x="0" y="170" width="200" height="60" fill="${fg}" opacity=".3"/>
-      ${i === 0 ? '<circle cx="70" cy="150" r="22" fill="#8FA58A"/><circle cx="130" cy="145" r="28" fill="#6E8A68"/>' : i === 1 ? '<rect x="60" y="140" width="80" height="34" rx="10" fill="#B08D57" opacity=".7"/><rect x="138" y="120" width="6" height="54" fill="#6E5228"/>' : '<circle cx="70" cy="160" r="10" fill="#122C4F"/><circle cx="100" cy="160" r="10" fill="#122C4F" opacity=".8"/><circle cx="130" cy="160" r="10" fill="#122C4F" opacity=".6"/>'}
-      <text x="100" y="218" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" fill="#46505C">Photo of the real space goes here</text></svg>`}</div><figcaption>${t}</figcaption></figure>`).join('');
+    const rooms = [['The garden courtyard', 'garden', 'Illustration: a shaded courtyard with a tulsi plant and a bench'], ['Quiet consultation rooms', 'room', 'Illustration: two armchairs by a window in a calm consultation room'], ['The day-care studio', 'studio', 'Illustration: a group seated in a circle in a bright activity room']];
+    document.getElementById('space').innerHTML = rooms.map(([t, img, alt]) => `<figure class="reveal"><div class="arch"><img src="img/space-${img}.svg" alt="${alt}" style="width:100%;height:100%;object-fit:cover;display:block"></div><figcaption>${t}</figcaption></figure>`).join('');
 
     // FAQ
     const faqs = [

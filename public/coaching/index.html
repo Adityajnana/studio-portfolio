@@ -102,7 +102,7 @@
     .toppers .eyebrow { color: var(--amber); }
     .topper-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .topper { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 22px; text-align: center; }
-    .topper .av { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; font-weight: 800; font-size: 22px; background: var(--amber); color: var(--navy); }
+    .topper .av { width: 64px; height: 64px; object-fit: cover; border: 3px solid var(--amber); border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; font-weight: 800; font-size: 22px; background: var(--amber); color: var(--navy); }
     .topper b { display: block; font-size: 24px; color: var(--amber); }
     .topper span { font-size: 14px; color: #c6cff0; }
     .quote { margin-top: 40px; max-width: 760px; font-size: 20px; color: #dfe5ff; border-left: 4px solid var(--amber); padding-left: 20px; }
@@ -138,7 +138,7 @@
   <div class="topbar">Admissions open for 2027–28 · Free demo class every Saturday</div>
   <header>
     <div class="wrap nav">
-      <a class="logo" href="#top"><span class="logo-mark">P</span>Prayatna</a>
+      <a class="logo" href="#top"><img class="logo-mark" src="img/logo.svg" alt="" width="36" height="36" style="background:none">Prayatna</a>
       <button class="menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
       <nav class="menu" data-menu>
         <a href="#courses">Courses</a>
@@ -268,10 +268,10 @@
           <h2>Our 2026 achievers</h2>
         </div>
         <div class="topper-grid">
-          <div class="topper"><div class="av">SN</div><b>KCET 312</b><span>Sneha N.</span></div>
-          <div class="topper"><div class="av">VR</div><b>NEET 641</b><span>Varun R.</span></div>
-          <div class="topper"><div class="av">AM</div><b>PUC 98.2%</b><span>Ayesha M.</span></div>
-          <div class="topper"><div class="av">KP</div><b>KCET 1,045</b><span>Karthik P.</span></div>
+          <div class="topper"><img class="av" src="img/sneha.svg" alt="Illustrated portrait of Sneha N."><b>KCET 312</b><span>Sneha N.</span></div>
+          <div class="topper"><img class="av" src="img/varun.svg" alt="Illustrated portrait of Varun R."><b>NEET 641</b><span>Varun R.</span></div>
+          <div class="topper"><img class="av" src="img/ayesha.svg" alt="Illustrated portrait of Ayesha M."><b>PUC 98.2%</b><span>Ayesha M.</span></div>
+          <div class="topper"><img class="av" src="img/karthik.svg" alt="Illustrated portrait of Karthik P."><b>KCET 1,045</b><span>Karthik P.</span></div>
         </div>
         <p class="quote">"The Sunday tests made the real exam feel like just another Sunday. My mentor knew exactly which chapters I was weak in."<small>Parent of a 2026 NEET student</small></p>
       </div>

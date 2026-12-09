@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- STUDIO NAME: search this file for "Studio Name" and replace it once the name is chosen. -->
-  <title>Studio Name | Websites and team portals, Bengaluru</title>
+  <!-- STUDIO NAME: not chosen yet. The header shows a neutral mark and "Websites & Portals"; replace those (and the title) once the name is chosen. -->
+  <title>Websites and team portals · Bengaluru</title>
   <meta name="description" content="Websites for small businesses and custom team portals for NGOs, research projects and field teams. Built fast, priced fairly, looked after properly." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -69,6 +69,7 @@
     .thumb { height: 200px; position: relative; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
     .thumb .bar { display: flex; gap: 5px; }
     .thumb .bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.5); }
+    .thumb .pic { position: absolute; top: 12px; right: 12px; width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.75); box-shadow: 0 6px 16px rgba(0,0,0,.25); }
     .thumb .t { font-size: 26px; line-height: 1.1; color: #fff; }
     .thumb.clinic { background: linear-gradient(150deg, #0f766e, #0b4f4a); }
     .thumb.clinic .t { font-family: 'Inter', sans-serif; font-weight: 700; }
@@ -136,7 +137,7 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="logo" href="#top">Studio Name<span>.</span></a>
+      <a class="logo" href="#top" aria-label="Websites and Portals, home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" style="vertical-align:-6px;margin-right:8px"><rect x="1" y="4" width="22" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M1 10 H23" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="22" r="6.5" fill="var(--accent)"/></svg>Websites <span>&amp;</span> Portals</a>
       <button class="menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
       <nav class="menu" data-menu>
         <a href="#services">Services</a>
@@ -199,19 +200,19 @@
         </div>
         <div class="work-grid">
           <a class="work" href="/clinic/">
-            <div class="thumb clinic"><div class="bar"><i></i><i></i><i></i></div><div class="t">Gentle dental care for the whole family.</div></div>
+            <div class="thumb clinic"><div class="bar"><i></i><i></i><i></i></div><img class="pic" src="clinic/img/dr-anjali.svg" alt="Illustrated dentist"><div class="t">Gentle dental care for the whole family.</div></div>
             <div class="work-body"><h3>Hasiru Dental Care</h3><p>Clinic: appointment booking, treatments with prices, doctor profiles, reviews.</p><span class="go">View site →</span></div>
           </a>
           <a class="work" href="/cafe/">
-            <div class="thumb cafe"><div class="bar"><i></i><i></i><i></i></div><div class="t">Strong kaapi, slow mornings.</div></div>
+            <div class="thumb cafe"><div class="bar"><i></i><i></i><i></i></div><img class="pic" src="cafe/img/dosa.svg" alt="Illustrated dosa on a banana leaf"><div class="t">Strong kaapi, slow mornings.</div></div>
             <div class="work-body"><h3>Kaapi Katte</h3><p>Café: tabbed menu, WhatsApp ordering, events, table reservations.</p><span class="go">View site →</span></div>
           </a>
           <a class="work" href="/coaching/">
-            <div class="thumb coaching"><div class="bar"><i></i><i></i><i></i></div><div class="t">Small batches. <mark>Real results.</mark></div></div>
+            <div class="thumb coaching"><div class="bar"><i></i><i></i><i></i></div><img class="pic" src="coaching/img/sneha.svg" alt="Illustrated student"><div class="t">Small batches. <mark>Real results.</mark></div></div>
             <div class="work-body"><h3>Prayatna Learning Centre</h3><p>Coaching centre: courses and fees, batch timetable, results, demo-class sign-up.</p><span class="go">View site →</span></div>
           </a>
           <a class="work" href="/mindcare/">
-            <div class="thumb mind"><div class="bar"><i></i><i></i><i></i></div><div class="t">Struggling is not a weakness. <i>Getting help is a strength.</i></div></div>
+            <div class="thumb mind"><div class="bar"><i></i><i></i><i></i></div><img class="pic" src="mindcare/img/space-room.svg" alt="Illustrated consultation room"><div class="t">Struggling is not a weakness. <i>Getting help is a strength.</i></div></div>
             <div class="work-body"><h3>Sahana Centre for Mind &amp; Wellbeing</h3><p>Psychiatry and day care: care options, services explorer, team filter, call-back form.</p><span class="go">View site →</span></div>
           </a>
         </div>
@@ -315,7 +316,7 @@
 
   <footer>
     <div class="wrap foot">
-      <span>© <span data-year></span> Studio Name · Bengaluru, Karnataka</span>
+      <span>© <span data-year></span> · Websites and team portals · Bengaluru, Karnataka</span>
       <span>Websites · Team portals · Care plans</span>
     </div>
   </footer>
