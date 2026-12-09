@@ -147,7 +147,7 @@ a.stat:hover { border-color: var(--line-2); }
 .alert.gold { background: var(--gold-50); color: var(--gold-ink); border: 1px solid #F6DDB3; }
 .alert.blue { background: var(--river-50); color: var(--river); border: 1px solid #CFE2EC; }
 .alert.green { background: var(--green-50); color: var(--green-ink); border: 1px solid #C9E8D5; }
-.alert b { font-weight: 700; } .alert a { color: inherit; font-weight: 700; }
+.alert b { font-weight: 700; } .alert a:not(.btn) { color: inherit; font-weight: 700; }
 
 .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 9px; background: var(--river-50); color: var(--river); white-space: nowrap; }
 .chip.red { background: var(--red-50); color: var(--red-ink); }

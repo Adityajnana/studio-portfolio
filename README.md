@@ -10,6 +10,7 @@ The studio's home page plus three sample client websites, all served by one tiny
 | `/coaching/` | Sample site: Prayatna Learning Centre (fictional coaching centre) |
 | `/mindcare/` | Sample site: Sahana Mind Care (fictional clinic, "calm premium" style) |
 | `/campus/` | Demo portal: Kaveri Valley College campus portal for students, teachers and leaders (see `public/campus/README.md`) |
+| `/team/` | Demo portal: Manasa Mitra Trust team portal for a mental-health NGO's field team, programme lead and data desk (see `public/team/README.md`) |
 
 Every sample site shows a "fictional business" ribbon at the top.
 
@@ -34,6 +35,7 @@ Once you own a domain, add these in Railway under **Settings → Networking → 
 - `yourstudio.in` → the studio home page
 - `clinic.yourstudio.in`, `cafe.yourstudio.in`, `coaching.yourstudio.in`, `mindcare.yourstudio.in` → each sample site
 - `campus.yourstudio.in`, or a second Railway domain such as `campus-portal.up.railway.app` → the campus portal (any host whose first label is `campus` or starts with `campus-`)
+- `team.yourstudio.in`, or a host such as `team-portal.up.railway.app` → the NGO team portal (first label `team` or starting with `team-`)
 
 The server routes each subdomain to the right sample automatically.
 
