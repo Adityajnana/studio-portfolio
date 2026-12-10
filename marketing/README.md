@@ -24,15 +24,15 @@ Four 30-second animated adverts with original music. No studio name appears in t
 
 ### The music
 
-Original, synthesised for these videos, so there are no licensing issues. Each track follows the same emotional arc, timed to the scenes:
+Original, synthesised for these videos, so there are no licensing issues. Warm piano, strings and soft brushed drums, with the high frequencies kept low so it sits gently under the voice-free visuals. Each track follows the same arc, timed to the scenes:
 
-1. **0–2.5 s, fragile:** soft piano in a minor key over a low pad (the problem feels personal).
-2. **2.5–7.5 s, tension:** a heartbeat pulse under the problem.
-3. **7.5–20 s, momentum:** a steady beat and arpeggio while the product is shown (things start to work).
-4. **20–25 s, build:** a rising swell and drum roll under the price and ease lines.
-5. **25 s, release:** a breath of silence, then a bright major-key resolve on the call to action. This is the moment to decide.
+1. **0–2.5 s, gentle:** soft piano over a quiet string bed in a minor key (the problem feels personal).
+2. **2.5–7.5 s, opening up:** strings and a simple piano melody come in, with a soft heartbeat kick.
+3. **7.5–20 s, momentum:** brushed drums and a warm bass ease in over five seconds while the product is shown.
+4. **20–25 s, smooth swell:** the strings grow and brighten, the kick fills out, and a low tom fill leads in. No risers or sudden hits.
+5. **25–30 s, resolve:** the music settles on a warm major chord as the call to action appears, then fades.
 
-Websites: A minor → F → C → G, resolving to C major. Portal: D minor → B♭ → F → C, resolving to F major (warmer, slower-feeling pad).
+Websites: A minor → F → C → G, resolving to C major. Portal: D minor → B♭ → F → C, resolving to F major. Tempo 96 BPM, so every chord change lands on a scene change.
 
 ## Ready-to-post captions
 
