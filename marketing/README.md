@@ -38,7 +38,7 @@ Websites: A minor → F → C → G, resolving to C major. Portal: D minor → B
 
 **Instagram / Facebook (websites video)**
 > Someone just searched for what you sell. Did they find you? 📍
-> A clear website with your prices, timings and a WhatsApp button. Live in about 2 weeks, from ₹15,000. We handle the domain, Google profile and updates.
+> A clear website with your prices, timings and a WhatsApp button. Live in about 2 weeks, from ₹12,000. We handle the domain, Google profile and updates.
 > See sample sites: studio-portfolio.up.railway.app
 > #SmallBusinessIndia #Bengaluru #WebsiteDesign #LocalBusiness
 

@@ -46,12 +46,12 @@ const who = el(`<span class="label">Clinics · cafés · coaching centres · sho
 // ---------- S4 ease + cost 20 – 25 (music builds) ----------
 const lines = [['Live in about <span class="acc">2 weeks</span>.', 20.05], ['You don’t learn any tools.', 21.0], ['Domain, Google profile,<br>updates: <span class="acc">we handle it</span>.', 21.9]];
 lines.forEach(([t, at], i) => { const d = el(t, `top:${130 + i * 120}px;font-size:38px`); d.classList.add('cap'); enter(d, at, 'up', .45); exit(d, 24.7, 'fade', .2); });
-const price = el(`<div class="label" style="color:#F2A541">Websites</div><div style="font-size:52px;font-weight:800;letter-spacing:-.03em;margin:6px 0">from ₹15,000</div><div style="font-size:18px;opacity:.8">Care plan from ₹1,500 a month · fixed quote first</div>`, 'top:560px'); price.classList.add('price'); enter(price, 22.9, 'pop', .5); exit(price, 24.7, 'fade', .2);
+const price = el(`<div class="label" style="color:#F2A541">Websites</div><div style="font-size:52px;font-weight:800;letter-spacing:-.03em;margin:6px 0">from ₹12,000</div><div style="font-size:18px;opacity:.8">Care plan from ₹1,000 a month · fixed quote first</div>`, 'top:560px'); price.classList.add('price'); enter(price, 22.9, 'pop', .5); exit(price, 24.7, 'fade', .2);
 // ---------- S5 resolve + CTA 25 – 30 ----------
 const dark = el('', ''); dark.classList.add('bg-dark'); key(dark, 'o', 24.85, 0, 'lin'); key(dark, 'o', 25.0, 1, 'lin');
 const r1 = el(`<span style="color:#fff">Be the one</span><br><span style="color:#F2A541">they find.</span>`, 'top:250px;font-size:60px'); r1.classList.add('cap'); enter(r1, 25.05, 'pop', .6);
 const mark = el(`<svg width="64" height="64" viewBox="0 0 30 30"><rect x="1" y="4" width="22" height="18" rx="4" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M1 10 H23" stroke="#fff" stroke-width="2.2"/><circle cx="23" cy="22" r="6.5" fill="#F2A541"/></svg>`, 'left:238px;top:140px'); enter(mark, 25.3, 'pop', .5);
-const cta1 = el(`<div style="color:#fff;font-size:22px;font-weight:700;margin-bottom:14px">See sample websites</div>`, 'left:0;right:0;text-align:center;top:500px'); enter(cta1, 26.0, 'up');
+const cta1 = el(`<div style="color:#fff;font-size:22px;font-weight:700;margin-bottom:14px">See samples · get an instant estimate</div>`, 'left:0;right:0;text-align:center;top:500px'); enter(cta1, 26.0, 'up');
 const url = el(`studio-portfolio.up.railway.app`, 'left:70px;right:70px;text-align:center;top:550px'); url.classList.add('url'); enter(url, 26.3, 'pop', .5);
 const fine = el(`Sample businesses shown are fictional.`, 'left:0;right:0;text-align:center;top:860px;color:#bbb;font-size:14px'); enter(fine, 26.6, 'up');
 seek(0);
