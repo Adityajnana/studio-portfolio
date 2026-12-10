@@ -8,6 +8,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;font:400 16px/1.6 var(--sans);color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
+img{height:auto}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0 0 .4em}
@@ -294,3 +295,53 @@ blockquote cite{display:block;font:600 13px var(--sans);font-style:normal;color:
   .print-sheet caption{font:700 18px var(--serif);text-align:left;margin-bottom:10px}
   .print-sheet th,.print-sheet td{border:1px solid #999;padding:6px 8px;text-align:left;vertical-align:top}
 }
+
+/* ---------- real photography ---------- */
+.brand img{height:40px;width:auto}
+.f-brand img{height:50px;width:auto}
+.strip{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;background:var(--g9)}
+.strip figure{margin:0;height:300px;overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.strip figure:hover img{transform:scale(1.06)}
+.step-art{position:relative;overflow:hidden}
+.step-art .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.step-art .badge{position:absolute;right:10px;bottom:10px;width:64px;height:64px;border-radius:14px;background:var(--cream);box-shadow:0 6px 16px rgba(0,0,0,.25);display:grid;place-items:center}
+.step-art .badge svg{width:84%}
+.step-art .cap{position:absolute;left:10px;top:10px;background:rgba(18,35,26,.8);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:5px 9px;border-radius:999px}
+.tl li img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.films{background:linear-gradient(170deg,var(--g8),var(--g9));color:#fff}
+.films .sec-head p{color:#B9C7BD}
+.film-tabs{display:inline-flex;gap:4px;background:rgba(255,255,255,.07);border-radius:999px;padding:4px;margin-bottom:18px}
+.film-tabs button{border:0;background:none;color:#C9D4CC;font:600 14px var(--sans);padding:10px 18px;border-radius:999px;cursor:pointer}
+.film-tabs button[aria-selected=true]{background:var(--gold);color:var(--g9)}
+.video{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000}
+.video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.video img{opacity:.75;transition:opacity .2s}
+.video:hover img{opacity:.9}
+.video button{position:absolute;inset:0;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+.video button span{width:74px;height:74px;border-radius:50%;background:var(--gold);color:var(--g9);display:grid;place-items:center;font-size:24px;padding-left:5px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .2s}
+.video button:hover span{transform:scale(1.08)}
+.testi .video button span{width:52px;height:52px;font-size:17px}
+.t-head{margin:48px 0 18px;font-size:32px}
+.testis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.testi .video{border-radius:16px}
+.testi b{display:block;margin-top:10px;font-size:15px}
+.gallery{background:var(--ivory)}
+.gal{columns:4 240px;column-gap:12px;margin-top:22px}
+.gal button{display:block;width:100%;padding:0;border:0;margin:0 0 12px;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--cream);break-inside:avoid}
+.gal img{width:100%;height:auto;transition:transform .4s}
+.gal button:hover img{transform:scale(1.04)}
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(8,15,11,.94);display:grid;place-items:center;padding:40px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(1000px,90vw);max-height:84vh;border-radius:12px}
+.lightbox button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;font-size:34px;width:54px;height:54px;border-radius:50%;cursor:pointer}
+.lb-x{top:20px;right:20px}.lb-p{left:20px;top:50%}.lb-n{right:20px;top:50%}
+.g-card .co-img{margin:-34px -34px 24px;height:200px;border-radius:24px 24px 0 0;overflow:hidden}
+.g-card .co-img img{width:100%;height:100%;object-fit:cover}
+.contact .front{border-radius:20px;margin-top:22px;width:100%;max-width:560px}
+@media (max-width:980px){.testis{grid-template-columns:1fr 1fr}.strip figure{height:200px}}
+@media (max-width:560px){.strip{grid-template-columns:1fr}.strip figure:not(:first-child){display:none}}
+
+.tl li img.fit{object-fit:contain;background:#F7EEDF}
+@media (max-width:560px){.gal{columns:2;column-gap:8px}.gal button{margin-bottom:8px;border-radius:10px}}

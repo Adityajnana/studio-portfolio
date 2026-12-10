@@ -93,13 +93,15 @@
     '<svg viewBox="0 0 200 200"><g transform="translate(-10 0) scale(.85)">' + KER('#EED7AA', 0) + '</g><g transform="translate(110 110) scale(.5)">' + KER('#EED7AA', 0) + '</g><g transform="translate(20 130) scale(.38)">' + KER('#E2C796', 0) + '</g></svg>',
     '<svg viewBox="0 0 200 200"><rect x="50" y="50" width="100" height="120" rx="8" fill="#BFC5BF"/><rect x="44" y="40" width="112" height="18" rx="6" fill="#9AA29B"/><rect x="60" y="86" width="80" height="50" rx="4" fill="#23412F"/><text x="100" y="118" text-anchor="middle" font-family="Georgia" font-size="22" fill="#E9D3AA">W240</text></svg>'
   ];
+  var PHOTOS = { 3: ['boiler.jpg', 'Steam boiler at the Vandaru factory'], 4: ['nuts-on-line.jpg', 'Cashews moving through a machine on the line'], 5: ['kernel-trays.jpg', 'A worker loading trays of kernels'], 7: ['grading-machine.jpg', 'Grading machine sorting kernels into crates'], 8: ['packed-cartons.jpg', 'Packed cartons stacked in the store'] };
   function go(i) {
     cur = (i + STEPS.length) % STEPS.length;
     $$('.station', stG).forEach(function (g, k) { g.classList.toggle('on', k === cur); });
     var s = STEPS[cur];
     $('#stepNo').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length;
     $('#stepTitle').textContent = s.t; $('#stepText').textContent = s.d; $('#stepWhy').textContent = s.w;
-    $('#stepArt').innerHTML = ART[cur];
+    var ph = PHOTOS[cur];
+    $('#stepArt').innerHTML = ph ? '<img class="ph" src="img/photos/' + ph[0] + '" alt="' + ph[1] + '"><span class="cap">At Vandaru</span><div class="badge">' + ART[cur] + '</div>' : ART[cur];
   }
   function stop() { if (playing) { clearInterval(playing); playing = null; $('#play').textContent = '▶ Play the line'; } }
   $('#play').addEventListener('click', function () {
@@ -277,20 +279,62 @@
 
   /* ---------- group ---------- */
   var CO = [
-    { m: 'Ca', n: 'Shree Krishnaprasad Cashews Pvt. Ltd.', tag: 'Cashew processing and export', d: 'The founding business, started in 2012. Processes and exports every grade of cashew kernel from a fully automated factory in Vandaru.', p: ['All grades of wholes, splits and pieces', 'Five automated lines, 20,000 kg a day', 'Exporting since 2016'], ct: '<a href="tel:+919535676976">+91 95356 76976</a> · <a href="mailto:info@skpcashews.com">info@skpcashews.com</a> · skpcashews.com' },
-    { m: 'Ag', n: 'Shree Krishnaprasad Agro Pvt. Ltd.', tag: 'Agro processing and machinery', d: 'Processes cashews and vegetable and edible oils at Haradi, Brahmavara, and builds and repairs machinery for the cashew industry.', p: ['Cashews, vegetable oils and edible oils', 'Machinery and spares for cashew and shell-oil processing', 'Consultancy for setting up cashew units'], ct: '<a href="tel:+919972619789">+91 99726 19789</a> · <a href="mailto:skpagropvtltd@gmail.com">skpagropvtltd@gmail.com</a>' },
+    { img: 'co-cashews.jpg', m: 'Ca', n: 'Shree Krishnaprasad Cashews Pvt. Ltd.', tag: 'Cashew processing and export', d: 'The founding business, started in 2012. Processes and exports every grade of cashew kernel from a fully automated factory in Vandaru.', p: ['All grades of wholes, splits and pieces', 'Five automated lines, 20,000 kg a day', 'Exporting since 2016'], ct: '<a href="tel:+919535676976">+91 95356 76976</a> · <a href="mailto:info@skpcashews.com">info@skpcashews.com</a> · skpcashews.com' },
+    { img: 'co-agro.jpg', m: 'Ag', n: 'Shree Krishnaprasad Agro Pvt. Ltd.', tag: 'Agro processing and machinery', d: 'Processes cashews and vegetable and edible oils at Haradi, Brahmavara, and builds and repairs machinery for the cashew industry.', p: ['Cashews, vegetable oils and edible oils', 'Machinery and spares for cashew and shell-oil processing', 'Consultancy for setting up cashew units'], ct: '<a href="tel:+919972619789">+91 99726 19789</a> · <a href="mailto:skpagropvtltd@gmail.com">skpagropvtltd@gmail.com</a>' },
     { m: 'Kn', n: 'Shree Krishnanugraha Agro Pvt. Ltd.', tag: 'Agricultural trading', d: 'Buys, sells, imports and exports farm produce, and offers brokerage, advisory and training.', p: ['Dry fruits, tea, coffee, cocoa and pepper', 'Millets, rice, wheat and other cereals', 'Market-making, brokerage and training'], ct: '<a href="tel:+919535676976">+91 95356 76976</a> · <a href="mailto:skaagropvtltd@gmail.com">skaagropvtltd@gmail.com</a>' },
     { m: 'In', n: 'Shree Krishnaprasad Infrastructures Pvt. Ltd.', tag: 'Infrastructure and real estate', d: 'Builds residential, commercial and industrial projects, and buys and sells land for clients.', p: ['Infrastructure development', 'Residential and commercial property', 'Land acquisition and sales'], ct: '<a href="tel:+919535676976">+91 95356 76976</a> · <a href="mailto:skpinfrasltd@gmail.com">skpinfrasltd@gmail.com</a>' },
-    { m: 'St', n: 'Shree Krishnaprasad Steel Pvt. Ltd.', tag: 'Steel trading and supply', d: 'The group\'s newest company supplies steel for homes, industry and infrastructure, for standard and custom orders.', p: ['TMT bars: Fe500, Fe550, Fe500D, ISI certified', 'Steel rods and square tubes', 'Hot- and cold-rolled sheets and plates'], ct: '<a href="tel:+916364933900">+91 63649 33900</a> · <a href="mailto:info@skpsteel.com">info@skpsteel.com</a> · skpsteel.com' },
+    { img: 'co-steel.jpg', m: 'St', n: 'Shree Krishnaprasad Steel Pvt. Ltd.', tag: 'Steel trading and supply', d: 'The group\'s newest company supplies steel for homes, industry and infrastructure, for standard and custom orders.', p: ['TMT bars: Fe500, Fe550, Fe500D, ISI certified', 'Steel rods and square tubes', 'Hot- and cold-rolled sheets and plates'], ct: '<a href="tel:+916364933900">+91 63649 33900</a> · <a href="mailto:info@skpsteel.com">info@skpsteel.com</a> · skpsteel.com' },
     { m: 'Ab', n: 'M/s Abhimanyu Imports & Exports', tag: 'International trade', d: 'Trades fresh produce and commodities between India and overseas markets, and supplies Indian retail.', p: ['Fresh fruit, vegetables and mushrooms', 'Pulses, aloe vera and seaweed', 'Nuts and seeds'], ct: '<a href="tel:+919535676976">+91 95356 76976</a> · <a href="mailto:skpcashews@gmail.com">skpcashews@gmail.com</a>' },
-    { m: 'Fd', n: 'Shree Krishnaprasad Foundation', tag: 'Charity and CSR', d: 'Hope. Help. Happiness. The group\'s charitable arm supports education, healthcare and livelihoods in rural Udupi.', p: ['Rural education', 'Healthcare support', 'Livelihood programmes'], ct: '<a href="tel:+919535676976">+91 95356 76976</a> · <a href="mailto:skpcashews@gmail.com">skpcashews@gmail.com</a>' }
+    { img: 'co-foundation.jpg', m: 'Fd', n: 'Shree Krishnaprasad Foundation', tag: 'Charity and CSR', d: 'Hope. Help. Happiness. The group\'s charitable arm supports education, healthcare and livelihoods in rural Udupi.', p: ['Rural education', 'Healthcare support', 'Livelihood programmes'], ct: '<a href="tel:+919535676976">+91 95356 76976</a> · <a href="mailto:skpcashews@gmail.com">skpcashews@gmail.com</a>' }
   ];
   $('#coList').innerHTML = CO.map(function (c, i) { return '<button role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '"><i>' + c.m + '</i><span>' + c.n + '<small>' + c.tag + '</small></span></button>'; }).join('');
   function showCo(i) {
     var c = CO[i];
     $$('#coList button').forEach(function (b, k) { b.setAttribute('aria-selected', k === i); });
-    $('#coCard').innerHTML = '<span class="tag">' + c.tag + '</span><h3>' + c.n + '</h3><p>' + c.d + '</p><ul>' + c.p.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><div class="ct">' + c.ct + '</div>';
+    $('#coCard').innerHTML = (c.img ? '<div class="co-img"><img src="img/photos/' + c.img + '" alt="' + c.n + '"></div>' : '') + '<span class="tag">' + c.tag + '</span><h3>' + c.n + '</h3><p>' + c.d + '</p><ul>' + c.p.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><div class="ct">' + c.ct + '</div>';
   }
   $('#coList').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) showCo(+b.dataset.i); });
   showCo(0);
+
+  /* ---------- films: load YouTube only on click ---------- */
+  function play(el) {
+    el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + el.dataset.video + '?autoplay=1&rel=0" title="SKP Group video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  }
+  $$('.video').forEach(function (v) { v.addEventListener('click', function (e) { if (e.target.closest('button')) play(v); }); });
+  var filmPoster = $('#mainFilm').innerHTML;
+  $$('.film-tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.film-tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+      var f = $('#mainFilm'); f.dataset.video = b.dataset.v; f.innerHTML = filmPoster;
+      f.querySelector('button').setAttribute('aria-label', 'Play ' + b.textContent);
+    });
+  });
+
+  /* ---------- gallery + lightbox ---------- */
+  var GAL = [];
+  for (var gi = 1; gi <= 13; gi++) GAL.push(['factory-' + (gi < 10 ? '0' : '') + gi + '.jpg', 'factory', 'Inside the Vandaru cashew factory']);
+  ['people-team.jpg', 'people-15.jpg', 'people-14.jpg', 'people-16.jpg'].forEach(function (f) { GAL.push([f, 'people', 'The SKP team']); });
+  for (var fi = 17; fi <= 25; fi++) GAL.push(['foundation-' + fi + '.jpg', 'foundation', 'A Shree Krishnaprasad Foundation event']);
+  var shown = GAL, lbI = 0;
+  function drawGal(cat) {
+    shown = GAL.filter(function (g) { return cat === 'all' || g[1] === cat; });
+    $('#gal').innerHTML = shown.map(function (g, i) { return '<button data-i="' + i + '" aria-label="Open photo: ' + g[2] + '"><img src="img/gallery/' + g[0] + '" alt="' + g[2] + '" loading="lazy" width="1000" height="667"></button>'; }).join('');
+  }
+  $('#galTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    $$('#galTabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); }); drawGal(b.dataset.cat);
+  });
+  function lbShow(i) { lbI = (i + shown.length) % shown.length; $('#lbImg').src = 'img/gallery/' + shown[lbI][0]; $('#lbImg').alt = shown[lbI][2]; }
+  $('#gal').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; lbShow(+b.dataset.i); $('#lb').hidden = false; $('.lb-x').focus(); });
+  $('.lb-x').addEventListener('click', function () { $('#lb').hidden = true; });
+  $('.lb-p').addEventListener('click', function () { lbShow(lbI - 1); });
+  $('.lb-n').addEventListener('click', function () { lbShow(lbI + 1); });
+  $('#lb').addEventListener('click', function (e) { if (e.target.id === 'lb') this.hidden = true; });
+  document.addEventListener('keydown', function (e) {
+    if ($('#lb').hidden) return;
+    if (e.key === 'Escape') $('#lb').hidden = true;
+    if (e.key === 'ArrowLeft') lbShow(lbI - 1);
+    if (e.key === 'ArrowRight') lbShow(lbI + 1);
+  });
+  drawGal('all');
 })();
