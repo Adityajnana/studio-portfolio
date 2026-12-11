@@ -22,7 +22,7 @@
       io.unobserve(e.target);
     });
   }, { threshold: 0.15 });
-  $$('.sec-head, .num-grid, .terms, .certs, .q-cols, .pillars, .markets, .f-in, .step-panel').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+  $$('.sec-head, .num-grid, .terms, .certs, .q-cols, .pillars, .markets, .f-in').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
   function countUp(el) {
     var to = +el.dataset.count, dec = +(el.dataset.dec || 0), t0 = null, dur = reduce ? 1 : 1600;
     function f(t) {
@@ -34,84 +34,6 @@
   }
   var start = Date.now();
   setInterval(function () { $('#liveKg').textContent = ((Date.now() - start) / 1000 * 20000 / 86400).toFixed(1) + ' kg'; }, 200);
-
-  /* ---------- factory line ---------- */
-  var STEPS = [
-    { t: 'Receive and test', s: 'Receive', ico: 'M-12 14h24l-3-22h-18zM-7-8c0-6 14-6 14 0', d: 'Raw cashew nuts arrive in jute bags from farms and traders. Each lot is sampled for moisture and for how much kernel it will yield.', w: 'Testing on arrival sets the price fairly and keeps poor lots off the line.' },
-    { t: 'Dry and store', s: 'Dry', ico: 'M0-6a6 6 0 1 0 .1 0M0-16v4M0 12v4M-16 0h4M12 0h4M-11-11l3 3M8 8l3 3M-11 11l3-3M8-8l3-3', d: 'Nuts are dried to a safe moisture level and stored in dry, airy godowns until they are needed.', w: 'Dry nuts keep for months without mould, so the factory can run all year.' },
-    { t: 'Calibrate', s: 'Calibrate', ico: 'M-16-8h32M-16 2h32M-16 12h32M-8-12v4M8-2v4M0 8v4', d: 'Drum sizers sort the nuts by size before they are cut.', w: 'Each cutter is set for one size, so more kernels come out whole.' },
-    { t: 'Steam', s: 'Steam', ico: 'M-8 14c-6-6 6-10 0-16s6-10 0-14M4 14c-6-6 6-10 0-16s6-10 0-14', d: 'Nuts are cooked in steam under pressure for a few minutes.', w: 'Steam makes the hard shell brittle and holds back the caustic shell oil, so the kernel stays clean.' },
-    { t: 'Shell', s: 'Shell', ico: 'M-14 6c4-14 24-14 28 0M-14 6l28 0M0-14v8', d: 'Automated cutters split each shell, and the kernel is separated from the shell pieces.', w: 'Careful cutting decides how many kernels stay whole, and wholes fetch the best price.' },
-    { t: 'Dry the kernels', s: 'Kernel dry', ico: 'M-3-14h6v18a7 7 0 1 1-6 0zM0 0v6', d: 'Kernels, still in their thin brown skin, are dried in hot-air ovens to about 3 to 5 percent moisture.', w: 'Drying loosens the skin and gives the kernel its crisp bite and long shelf life.' },
-    { t: 'Peel', s: 'Peel', ico: 'M-16-8h18M-16 0h22M-16 8h18M6-10l8 6M8 6l6 6', d: 'Air jets and gentle rollers lift off the skin, and skilled hands finish any kernels the machines missed.', w: 'A clean, ivory kernel without skin is what buyers pay for.' },
-    { t: 'Grade and sort', s: 'Grade', ico: 'M-14 14v-10M-4 14v-18M6 14v-24M16 14v-14', d: 'Kernels are sorted by size, colour and wholeness into W180 to W450, splits, butts and pieces. Colour sorters reject marked kernels.', w: 'Consistent grading means every carton matches the spec sheet.' },
-    { t: 'Pack and ship', s: 'Pack', ico: 'M-12-10h24v24h-24zM-14-14h28v4h-28zM-6 2h12', d: 'Graded kernels are vacuum-packed or gas-flushed in tins and pouches, checked, sealed and loaded into containers.', w: 'Removing air keeps kernels fresh and crunchy through a long sea voyage.' }
-  ];
-  var stG = $('#stations'), flowG = $('#flow'), cur = 0, playing = null;
-  var X = function (i) { return 76 + i * 131; };
-  STEPS.forEach(function (s, i) {
-    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'station'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + s.t);
-    var x = X(i);
-    g.innerHTML = '<text class="num" x="' + x + '" y="62">0' + (i + 1) + '</text>' +
-      '<line class="leg" x1="' + (x - 30) + '" y1="190" x2="' + (x - 30) + '" y2="226"/><line class="leg" x1="' + (x + 30) + '" y1="190" x2="' + (x + 30) + '" y2="226"/>' +
-      '<rect class="bodyr" x="' + (x - 48) + '" y="74" width="96" height="120" rx="16"/>' +
-      '<g transform="translate(' + x + ' 128)"><path class="ico" d="' + s.ico + '"/></g>' +
-      '<text class="lbl" x="' + x + '" y="270">' + s.s + '</text>';
-    g.addEventListener('click', function () { stop(); go(i); });
-    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(); go(i); } });
-    stG.appendChild(g);
-  });
-  var nuts = [];
-  for (var n = 0; n < 16; n++) {
-    var u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#nut'); flowG.appendChild(u); nuts.push({ el: u, x: 20 + n * 72.5 });
-  }
-  function drawNuts() {
-    nuts.forEach(function (o) {
-      o.el.setAttribute('transform', 'translate(' + o.x.toFixed(1) + ' 210)');
-      o.el.setAttribute('class', o.x > X(4) ? 'k' : '');
-    });
-  }
-  var last = 0;
-  function tick(t) {
-    var dt = last ? Math.min(50, t - last) : 0; last = t;
-    nuts.forEach(function (o) { o.x += dt * 0.045; if (o.x > 1170) o.x -= 1160; });
-    drawNuts(); requestAnimationFrame(tick);
-  }
-  drawNuts();
-  if (!reduce) requestAnimationFrame(tick);
-
-  var SHELL = '<path d="' + KERNEL + '" transform="translate(30 40) scale(1.15)" fill="#8C7552" stroke="#5E4C33" stroke-width="3"/>';
-  var KER = function (fill, skin) { return '<path d="' + KERNEL + '" transform="translate(40 50)" fill="' + fill + '"' + (skin ? ' stroke="#6E3E22" stroke-width="2"' : '') + '/>'; };
-  var ART = [
-    '<svg viewBox="0 0 200 200"><path d="M50 170h100l-12-110H62z" fill="#C9AE7E"/><path d="M62 60c0-20 76-20 76 0" stroke="#8C7552" stroke-width="6" fill="none"/><g transform="translate(70 95) scale(.45)">' + SHELL + '</g><g transform="translate(100 120) scale(.38)">' + SHELL + '</g></svg>',
-    '<svg viewBox="0 0 200 200"><circle cx="150" cy="48" r="20" fill="#DDA63F"/>' + SHELL + '</svg>',
-    '<svg viewBox="0 0 200 200"><g transform="translate(10 30) scale(.5)">' + SHELL + '</g><g transform="translate(90 40) scale(.4)">' + SHELL + '</g><g transform="translate(40 110) scale(.32)">' + SHELL + '</g><g transform="translate(115 120) scale(.26)">' + SHELL + '</g></svg>',
-    '<svg viewBox="0 0 200 200">' + SHELL + '<path d="M70 40c-8-10 8-16 0-26M100 36c-8-10 8-16 0-26M130 40c-8-10 8-16 0-26" stroke="#9DB8A3" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
-    '<svg viewBox="0 0 200 200"><path d="M20 130c10-40 40-60 60-50" stroke="#5E4C33" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M180 130c-10-40-40-60-60-50" stroke="#5E4C33" stroke-width="10" fill="none" stroke-linecap="round"/>' + KER('#9C6A43', 1) + '</svg>',
-    '<svg viewBox="0 0 200 200">' + KER('#A87A4E', 1) + '<path d="M50 180c6-8-6-12 0-20M100 184c6-8-6-12 0-20M150 180c6-8-6-12 0-20" stroke="#DDA63F" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
-    '<svg viewBox="0 0 200 200">' + KER('#EED7AA', 0) + '<path d="M160 50l12-6M168 72l14 0M160 92l12 6" stroke="#9C6A43" stroke-width="5" stroke-linecap="round"/></svg>',
-    '<svg viewBox="0 0 200 200"><g transform="translate(-10 0) scale(.85)">' + KER('#EED7AA', 0) + '</g><g transform="translate(110 110) scale(.5)">' + KER('#EED7AA', 0) + '</g><g transform="translate(20 130) scale(.38)">' + KER('#E2C796', 0) + '</g></svg>',
-    '<svg viewBox="0 0 200 200"><rect x="50" y="50" width="100" height="120" rx="8" fill="#BFC5BF"/><rect x="44" y="40" width="112" height="18" rx="6" fill="#9AA29B"/><rect x="60" y="86" width="80" height="50" rx="4" fill="#23412F"/><text x="100" y="118" text-anchor="middle" font-family="Georgia" font-size="22" fill="#E9D3AA">W240</text></svg>'
-  ];
-  var PHOTOS = { 3: ['boiler.jpg', 'Steam boiler at the Vandaru factory'], 4: ['nuts-on-line.jpg', 'Cashews moving through a machine on the line'], 5: ['kernel-trays.jpg', 'A worker loading trays of kernels'], 7: ['grading-machine.jpg', 'Grading machine sorting kernels into crates'], 8: ['packed-cartons.jpg', 'Packed cartons stacked in the store'] };
-  function go(i) {
-    cur = (i + STEPS.length) % STEPS.length;
-    $$('.station', stG).forEach(function (g, k) { g.classList.toggle('on', k === cur); });
-    var s = STEPS[cur];
-    $('#stepNo').textContent = 'Step ' + (cur + 1) + ' of ' + STEPS.length;
-    $('#stepTitle').textContent = s.t; $('#stepText').textContent = s.d; $('#stepWhy').textContent = s.w;
-    var ph = PHOTOS[cur];
-    $('#stepArt').innerHTML = ph ? '<img class="ph" src="img/photos/' + ph[0] + '" alt="' + ph[1] + '"><span class="cap">At Vandaru</span><div class="badge">' + ART[cur] + '</div>' : ART[cur];
-  }
-  function stop() { if (playing) { clearInterval(playing); playing = null; $('#play').textContent = '▶ Play the line'; } }
-  $('#play').addEventListener('click', function () {
-    if (playing) return stop();
-    this.textContent = '❚❚ Pause'; go(cur + 1);
-    playing = setInterval(function () { if (cur === STEPS.length - 1) stop(); else go(cur + 1); }, 3200);
-  });
-  $('#prev').addEventListener('click', function () { stop(); go(cur - 1); });
-  $('#next').addEventListener('click', function () { stop(); go(cur + 1); });
-  go(0);
 
   /* ---------- grades ---------- */
   var G = {
