@@ -27,6 +27,7 @@ const TYPES = {
   '.ico': 'image/x-icon',
   '.json': 'application/json',
   '.mp4': 'video/mp4',
+  '.mp3': 'audio/mpeg',
 };
 
 function send(res, status, body, type) {
@@ -38,11 +39,11 @@ function send(res, status, body, type) {
   res.end(body);
 }
 
-// Videos are streamed with Range support so phones and Safari can play and seek them.
-function sendVideo(req, res, file) {
+// Videos and audio are streamed with Range support so phones and Safari can play and seek them.
+function sendVideo(req, res, file, type) {
   fs.stat(file, (err, st) => {
     if (err) return send(res, 404, 'Not found');
-    const head = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' };
+    const head = { 'Content-Type': type || 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' };
     const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
     if (!m || (m[1] === '' && m[2] === '')) {
       res.writeHead(200, { ...head, 'Content-Length': st.size });
@@ -84,7 +85,8 @@ http
     const file = path.normalize(path.join(ROOT, urlPath));
     if (!file.startsWith(ROOT)) return send(res, 403, 'Forbidden');
 
-    if (path.extname(file).toLowerCase() === '.mp4') return sendVideo(req, res, file);
+    const ext = path.extname(file).toLowerCase();
+    if (ext === '.mp4' || ext === '.mp3') return sendVideo(req, res, file, TYPES[ext]);
 
     fs.readFile(file, (err, data) => {
       if (err) {

@@ -30,10 +30,9 @@ header{background:var(--wine);color:#fff;padding:18px max(2vw,16px) 16px;display
 header p{margin:0;color:#f3d9dc;max-width:62ch;font-size:15px}
 header .beat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#00000026;border-radius:12px;padding:8px 10px}
 header .beat button{min-height:44px;border-radius:10px;border:0;background:var(--sign);color:#1a1a1a;font-weight:600;padding:0 14px}
-header .beat button#blip{background:transparent;color:#fff;border:1.5px solid #ffffff88}
 header .beat button:disabled{opacity:.45}
 header .beat label{font-size:14px;color:#f3d9dc}
-header .beat input{width:140px;accent-color:var(--sign);height:28px}
+header .beat input{width:180px;accent-color:var(--sign);height:28px}
 header .beat output{font-variant-numeric:tabular-nums;font-size:14px;min-width:6.5em}
 header .beat small{flex-basis:100%;font-size:13px;color:#f3d9dc}header .beat small a{color:#fff}
 header nav{display:flex;gap:6px;margin-left:auto;white-space:nowrap;overflow-x:auto}
@@ -150,12 +149,11 @@ header .home{display:inline-block;font-size:13px;color:inherit;opacity:.7;text-d
 
 <header>
   <div><a class="home" href="/">← Studio home</a><h1>Yezdi D250 workshop</h1>
-  <p>Pick a fix and step through it beside the bike, or tap any part to label it. Press “Hear the beat” to hear the two-stroke idle and blip it. 248.5 cc two-stroke single, 4-speed, one lever for kick and gears, auto-clutch.</p></div>
+  <p>Pick a fix and step through it beside the bike, or tap any part to label it. 248.5 cc two-stroke single, 4-speed, one lever for kick and gears, auto-clutch.</p></div>
   <div class="beat" role="group" aria-label="Engine sound">
     <button id="beat" aria-pressed="false">Hear the beat</button>
-    <label for="rpm">Throttle</label><input id="rpm" type="range" min="1300" max="5500" step="100" value="1400"><output id="rpmv" for="rpm">1,400 rpm</output>
-    <button id="blip" disabled>Blip</button>
-    <small>Synthesised two-stroke beat, not a recording · <a href="https://www.youtube.com/results?search_query=Yezdi+250+exhaust+sound">real recordings</a></small>
+    <label for="bpos">Recording</label><input id="bpos" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the recording"><output id="bposv" for="bpos">0:00</output>
+    <small>A real Yezdi D250 Classic idling and revving, with and without the dB killers in the long silencers. Audio from the YouTube video “Yezdi D250 Classic Pure Sound”. <a href="https://www.youtube.com/results?search_query=Yezdi+D250+Classic+Pure+Sound+long+flutes+mufflers">Watch it</a></small>
   </div>
   <nav aria-label="Sections"><a href="#work">Workshop</a><a href="#specs">Specs</a><a href="#videos">Videos</a><a href="#sources">Sources</a></nav>
 </header>
@@ -255,7 +253,6 @@ header .home{display:inline-block;font-size:13px;color:inherit;opacity:.7;text-d
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-
 const ENG='Engine', FUEL='Fuel system', IGN='Ignition', ELE='Electrics', DRV='Drive', CHS='Chassis', CTL='Controls', LGT='Headlight';
 const P={
  tank:{n:'Fuel tank',s:FUEL,w:'Holds the petrol-oil premix. The cap is vented so fuel can flow out as the level drops.',a:'Like a water bottle with a sealed lid: block the vent and the flow stops, just as fuel stops when the cap vent clogs.',f:['Rust flakes block the tap filter','Blocked cap vent: bike dies after a few km, restarts after opening the cap'],c:'Ride with the cap loosened. If the dying stops, the vent is blocked.',g:'fuel'},
@@ -329,7 +326,6 @@ const TAGS={
  engine:['cylinderHead','sparkPlug','cylinder','piston','carb','clutchPack','dynamo','crankcase','sprocketF'],
  wiring:['battery','coil','regulator','dynamo','ignSwitch','bulb','horn','tail','sparkPlug']
 };
-
 
 /* guides: each step {x text, p part, v view, a bike animation, d close-up [scene, mode], yt video id, t seconds} */
 const CK=' <span class="chk">check</span>';
@@ -467,7 +463,6 @@ const G=[
   q:'Yezdi gear oil change'}
 ];
 const gById=Object.fromEntries(G.map(g=>[g.id,g]));
-
 const S=[
  {n:'Won\'t start',c:[['Fouled or wet plug','plug',90],['Flooded from over-tickling','nostart',75],['No fuel flow: tap, vent or filter','fuel',60],['Weak or no spark: points, coil, cap','points',50],['Low compression or air leak','nostart',30]]},
  {n:'Starts, then dies',c:[['Blocked cap vent or tap filter','fuel',80],['Pilot jet blocked','carb',70],['Idle set too low or air screw wrong','carb',55],['Water in the float bowl','fuel',40]]},
@@ -511,7 +506,6 @@ const SRC=[
  ['xBhp: Yezdi D250 Classic, forever bike','https://www.xbhp.com/machines/bike-98-yezdi-d-250-classic-forever-bike-forever-value/']
 ];
 
-
 /* ================= static lower sections ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -519,55 +513,54 @@ $('#spectable tbody').innerHTML=SPECS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</t
 $('#srclist').innerHTML=SRC.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
 
 
-/* ================= "Hear the beat": synthesised two-stroke single, twin pipes ================= */
-const ENG_STATE={on:false,rpm:1400,blip:0};
+/* ================= "Hear the beat": real recording of a Yezdi D250 Classic, looped ================= */
+const ENG_STATE={on:false,lvl:0};
 {
- let ac=null,master,comb,noise,timer=null,next=0,ev=0;
- const rpmEl=$('#rpm'),rpmOut=$('#rpmv'),btn=$('#beat'),blipB=$('#blip');
- function build(){
+ const SRC='yezdi-d250.mp3';
+ const btn=$('#beat'),pos=$('#bpos'),out=$('#bposv');
+ let ac=null,buf=null,node=null,gain=null,an=null,data=null,t0=0,off=0,el=null,loading=false;
+ const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+ const dur=()=>buf?buf.duration:(el&&isFinite(el.duration)?el.duration:80);
+ function now(){if(buf)return (off+(ENG_STATE.on?ac.currentTime-t0:0))%dur();return el?el.currentTime:0}
+ function ui(on){ENG_STATE.on=on;btn.setAttribute('aria-pressed',on?'true':'false');btn.textContent=on?'Stop the beat':'Hear the beat'}
+ async function load(){
   ac=new (window.AudioContext||window.webkitAudioContext)();
-  master=ac.createGain();master.gain.value=0;
-  const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;
-  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
-  // twin-pipe ring: two short feedback delays (one per pipe, slightly different lengths)
-  comb=ac.createGain();
-  [0.0047,0.0053].forEach(d=>{const dl=ac.createDelay(0.05);dl.delayTime.value=d;const fb=ac.createGain();fb.gain.value=0.55;const out=ac.createGain();out.gain.value=0.5;comb.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(out);out.connect(lp)});
-  comb.connect(lp);lp.connect(comp);comp.connect(master);master.connect(ac.destination);
-  noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);let b=0;
-  for(let i=0;i<d.length;i++){b=0.97*b+0.03*(Math.random()*2-1);d[i]=(Math.random()*2-1)*0.5+b*3}
+  gain=ac.createGain();gain.gain.value=0;an=ac.createAnalyser();an.fftSize=512;data=new Float32Array(an.fftSize);
+  gain.connect(an);an.connect(ac.destination);
+  try{const r=await fetch(SRC);if(!r.ok)throw 0;buf=await ac.decodeAudioData(await r.arrayBuffer())}
+  catch(e){el=new Audio(SRC);el.loop=true;el.preload='auto';try{ac.createMediaElementSource(el).connect(gain)}catch(_){} }
  }
- function fire(t,rpm,amp){
-  const f=rpm/60,dec=Math.min(0.05,0.9/f);
-  const s=ac.createBufferSource();s.buffer=noise;
-  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=140+rpm*0.05;bp.Q.value=1.4;
-  const g=ac.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+0.002);g.gain.exponentialRampToValueAtTime(0.0001,t+dec);
-  s.connect(bp);bp.connect(g);g.connect(comb);s.start(t,Math.random()*0.8,dec+0.02);
-  const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(45,t+dec);
-  const og=ac.createGain();og.gain.setValueAtTime(0.0001,t);og.gain.exponentialRampToValueAtTime(amp*0.9,t+0.003);og.gain.exponentialRampToValueAtTime(0.0001,t+dec*0.9);
-  o.connect(og);og.connect(comb);o.start(t);o.stop(t+dec+0.02);
+ function play(){
+  ac.resume();gain.gain.cancelScheduledValues(ac.currentTime);gain.gain.setTargetAtTime(1,ac.currentTime,0.05);
+  if(buf){node=ac.createBufferSource();node.buffer=buf;node.loop=true;node.loopStart=0.03;node.loopEnd=buf.duration-0.03;
+   node.connect(gain);t0=ac.currentTime;node.start(0,off%buf.duration)}
+  else el.play();
+  ui(true);
  }
- function tick(){
-  const now=ac.currentTime;
-  while(next<now+0.12){
-   ENG_STATE.blip*=0.985;
-   const rpm=ENG_STATE.rpm+ENG_STATE.blip*3800;const f=rpm/60;
-   const idle=rpm<2200;
-   // two-stroke idle: uneven, with occasional weak "ring-ding" misses
-   const jit=idle?(Math.random()-0.5)*0.09:(Math.random()-0.5)*0.02;
-   const weak=idle&&Math.random()<0.13;
-   fire(next,rpm,(weak?0.25:0.85+Math.random()*0.15)*(idle?1:0.8));
-   next+=(1/f)*(1+jit);ev++;
-  }
+ function stop(){
+  if(!ac)return;off=now();gain.gain.setTargetAtTime(0,ac.currentTime,0.05);
+  if(node){const n=node;setTimeout(()=>{try{n.stop()}catch(_){}},250);node=null}
+  if(el)setTimeout(()=>el.pause(),250);
+  ui(false);
  }
- function start(){
-  if(!ac)build();ac.resume();
-  next=ac.currentTime+0.05;master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0.7,ac.currentTime,0.08);
-  timer=setInterval(tick,25);ENG_STATE.on=true;btn.setAttribute('aria-pressed','true');btn.textContent='Stop the beat';blipB.disabled=false;
- }
- function stop(){if(!ac)return;master.gain.setTargetAtTime(0,ac.currentTime,0.06);clearInterval(timer);timer=null;ENG_STATE.on=false;btn.setAttribute('aria-pressed','false');btn.textContent='Hear the beat';blipB.disabled=true}
- btn.addEventListener('click',()=>{try{ENG_STATE.on?stop():start()}catch(e){btn.textContent='Sound not available here'}});
- rpmEl.addEventListener('input',()=>{ENG_STATE.rpm=+rpmEl.value;rpmOut.textContent=(+rpmEl.value).toLocaleString()+' rpm'});
- blipB.addEventListener('click',()=>{ENG_STATE.blip=1});
+ btn.addEventListener('click',async()=>{
+  if(ENG_STATE.on)return stop();
+  if(loading)return;
+  try{if(!ac){loading=true;btn.textContent='Loading…';await load();loading=false}play()}
+  catch(e){loading=false;btn.textContent='Sound not available here'}
+ });
+ pos.addEventListener('input',()=>{
+  const t=pos.value/1000*dur();out.textContent=fmt(t);
+  if(buf){off=t;if(ENG_STATE.on){const n=node;node=null;try{n.stop()}catch(_){}play()}}
+  else if(el)el.currentTime=t;
+ });
+ (function loop(){
+  if(ac&&ENG_STATE.on){
+   const t=now();if(document.activeElement!==pos){pos.value=Math.round(t/dur()*1000);out.textContent=fmt(t)}
+   an.getFloatTimeDomainData(data);let m=0;for(let i=0;i<data.length;i++)m=Math.max(m,Math.abs(data[i]));ENG_STATE.lvl=ENG_STATE.lvl*0.6+m*0.4;
+  }else ENG_STATE.lvl*=0.8;
+  requestAnimationFrame(loop);
+ })();
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&ENG_STATE.on)stop()});
 }
 
@@ -615,7 +608,6 @@ const mat={
  white:M('#f4f1ea',0,0.4),red:M('#b3121a',0.1,0.3,{emissive:'#5a0006'}),bulb:M('#fff6d8',0,0.2,{emissive:'#ffd27a',emissiveIntensity:0.9}),
  cork:M('#a8763f',0,0.85),copper:M('#b87333',0.9,0.3),battery:M('#2b2b2b',0,0.6),dial:M('#f5f5f0',0,0.5)
 };
-
 
 /* ================= close-up (detail) library ================= */
 const PI=Math.PI, TAU=PI*2;
@@ -1044,7 +1036,6 @@ DS.drain=(g,m)=>{
   return p<5?'Pour in through the filler with the level plug out.':'Stop when oil just appears at the level hole, then refit the plug.';
  }};
 };
-
 /* geometry helpers (all in world coords) */
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 function mesh(g,m,p){const o=new THREE.Mesh(g,m);if(p)o.position.copy(p);return o}
@@ -1226,7 +1217,6 @@ const WIRES={
 };
 const colOf={'w-ht':'#f2f2f2'};CIRC.forEach(c=>colOf[c.id]=c.c);
 Object.entries(WIRES).forEach(([id,list])=>{add(id,...list.map(p=>tube(p,id==='w-ht'?0.006:0.0055,WM(colOf[id]),false,60)));GR[id].visible=false});
-
 
 /* ================= views, state ================= */
 const EX={
@@ -1426,7 +1416,7 @@ function frame(){
   if(focus&&hl.has(id)){mt.emissive.set('#ffc928');mt.emissiveIntensity=id.startsWith('w-')?0.9:pulse*0.45}
   else{mt.emissive.copy(m.userData.emi);mt.emissiveIntensity=m.userData.ei}
  });
- if(ENG_STATE.on&&!reduce){const f=(ENG_STATE.rpm+ENG_STATE.blip*3800)/60;root.position.y=Math.sin(t*f*TAU)*(f<40?0.0016:0.0008);root.rotation.x=Math.sin(t*f*Math.PI)*0.0014}else{root.position.y=0;root.rotation.x=0}
+ if(ENG_STATE.on&&!reduce){const k=Math.min(1,ENG_STATE.lvl)*0.0022;root.position.y=(Math.random()-0.5)*k;root.rotation.x=(Math.random()-0.5)*k*0.8}else{root.position.y=0;root.rotation.x=0}
  renderer.render(scene,cam);
  tagEls.forEach(el=>{el._pos=el._pos||(()=>center(el.dataset.part))});
  placeTags(tagEls,host.clientWidth,host.clientHeight,v=>proj(v,cam,host),22,70);
@@ -1446,7 +1436,4 @@ $('#loading').remove();
 frame();
 }
 }
-
-</script>
-</body>
-</html>
+</script></body></html>
