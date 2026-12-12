@@ -368,7 +368,7 @@ const P={
  chain:{n:'Final drive chain',s:DRV,w:'Takes drive from the gearbox sprocket to the rear wheel. Runs on the right side, partly enclosed.',a:'A bicycle chain on a weightlifting diet: same idea, more load.',f:['Too slack: jerky, can jump teeth','Too tight: whine, wrecks bearings','Tight spots: worn chain'],c:'Turn the wheel and find the tightest spot, then check about 20–25 mm of up-and-down play there.',g:'chain'},
  sprocketF:{n:'Gearbox sprocket',s:DRV,w:'Small sprocket on the gearbox output shaft.',a:'',f:['Hooked teeth chew new chains'],c:'Replace the chain and sprockets together.',g:'chain',m:'engine'},
  sprocketR:{n:'Rear sprocket',s:DRV,w:'Large sprocket on the rear hub.',a:'',f:['Teeth worn to a shark-fin shape'],c:'Check that the teeth are symmetric, not hooked.',g:'chain'},
- chainAdj:{n:'Chain adjusters',s:DRV,w:'Adjuster on each end of the rear axle. Turning them moves the wheel back to take up slack. Both sides must move the same amount.',a:'Tent guy ropes: tighten one side only and the pole leans.',f:['Uneven adjustment: wheel out of line, chain wears fast'],c:'Count the flats or check the marks: both sides must match.',g:'chain'},
+ chainAdj:{n:'Chain adjusters',s:DRV,w:'One on each side of the rear axle. A lug under the swing arm, in front of the axle, holds a bolt with a nut on each side of the lug. The bolt head bears on the axle plate: turning the adjusting nut pushes the bolt, the plate and the wheel back to take up slack. Both sides must move the same amount.',a:'Tent guy ropes: tighten one side only and the pole leans.',f:['Uneven adjustment: wheel out of line, chain wears fast'],c:'Count the flats or check the marks: both sides must match.',g:'chain'},
  swingarm:{n:'Swing arm',s:CHS,w:'Pivoted fork that carries the rear wheel.',a:'',f:['Worn pivot bushes: vague handling'],c:'Lift the rear and push the wheel sideways: there should be no clunk.',g:null},
  shocks:{n:'Rear shock absorbers',s:CHS,w:'Spring and damper units on each side.',a:'',f:['Leaking damper: bouncy rear'],c:'Push down on the seat. It should rebound once and settle.',g:null},
  battery:{n:'Battery (6 V)',s:ELE,w:'Powers lights and horn at low revs, and is recharged by the generator through the regulator. Under the right side cover.',a:'A water tank on the roof: the generator pump fills it, the lights draw from it.',f:['Low electrolyte','Sulphated plates','Corroded terminals'],c:'Engine off it should read about 6.3 V. At brisk revs it should rise to about 7 V or a little more.',g:'lights',m:'wiring'},
@@ -453,9 +453,9 @@ const G=[
    {x:'Put the bike on the centre stand, in neutral. Turn the rear wheel slowly and find the chain\'s tightest point.',p:'chain',a:'wheelSpin',d:['chain','tight']},
    {x:'At that point, push the lower run up and down midway between the sprockets. You want about 20–25 mm of total movement.'+CK,p:'chain',d:['chain','slack']},
    {x:'Slacken the rear axle nut (and the brake anchor, if fitted).',p:'rearWheel',d:['axle','loosen']},
-   {x:'Turn both adjusters the same amount: count the flats, or match the marks on each side.',p:'chainAdj',a:'wheelBack',d:['axle','adjust']},
+   {x:'On each side, loosen the lock nut on the front of the lug under the swing arm. Turn the adjusting nut (between the lug and the axle) so it bears on the lug: it pushes the bolt back, and the bolt head pushes the axle plate and wheel back. Give both sides the same number of flats, or match the marks.',p:'chainAdj',a:'wheelBack',d:['axle','adjust']},
    {x:'Check alignment with string or a straightedge along both tyres. Both wheels must line up.',p:'rearWheel',a:'wheelBack'},
-   {x:'Tighten the axle nut, recheck the slack, then re-set the rear brake: moving the wheel changes its free play.',p:'chainAdj',d:['axle','tighten']}
+   {x:'Tighten the axle nut and the brake anchor bolt, then lock both adjusting nuts with their lock nuts. Recheck the slack, then re-set the rear brake: moving the wheel changes its free play.',p:'chainAdj',d:['axle','tighten']}
   ],
   spec:'If the chain can be pulled clear of the rear sprocket teeth at the back, it is worn out. Replace it with the sprockets.',
   warn:'Too tight is worse than too loose: the swing arm moves through an arc, and a tight chain loads the gearbox bearing.',
@@ -961,22 +961,26 @@ DS.chain=(g,m)=>{
 };
 
 DS.axle=(g,m)=>{
- g.add(box(9,1.5,0.9,V(-1,0,0),DM.black),box(3.4,0.6,0.94,V(1.2,0,0),DM.dark),box(0.4,1.9,1.3,V(3.6,0,0),DM.black));
+ // swing arm end (rear is +x), the lug welded under it in front of the axle, the push bolt with its two nuts, the axle plate
+ g.add(box(9,1.5,0.9,V(-1,0,0),DM.black),box(3.4,0.6,0.94,V(1.2,0,0),DM.dark));
  for(let k=0;k<7;k++)g.add(box(0.05,k%3===0?0.35:0.22,0.04,V(-0.4+k*0.45,0.62,0.47),M('#f0f0f0',0,0.5)));
- const blk=grp(box(1.0,1.2,1.3,null,DM.zinc),toZ(cyl(0.28,0.28,3,null,null,DM.steel,24)),toZ(cyl(0.75,0.75,0.12,null,V(0,0,0.73),DM.steel,32)),at(toZ(thr(0.28,0.7,0.12)),0,0,1.4),mesh(new THREE.ConeGeometry(0.14,0.3,3),DM.arrow,V(0,0.95,0.5)));
- blk.children[4].rotation.z=PI;
+ const LX=-2.6,BY=-0.95,BZ=0.62;
+ g.add(box(0.34,1.0,0.5,V(LX,-0.62,BZ),M('#3c4f7a',0.4,0.5)));
+ const blk=grp(box(1.0,1.2,1.3,null,DM.zinc),toZ(cyl(0.28,0.28,3,null,null,DM.steel,24)),box(1.5,1.6,0.12,V(0,-0.2,0.72),DM.zinc),box(0.24,0.55,0.34,V(-0.86,BY,BZ),DM.zinc),at(toZ(thr(0.28,0.7,0.12)),0,0,1.4));
  const nut=at(toZ(hexNut(1.2,0.6,0.28)),0,0,1.05);blk.add(nut);g.add(blk);
- const bolt=at(grp(toX(thr(0.18,3.0,0.1)),at(toX(hexNut(0.7,0.4,0)),1.55,0,0)),2.5,0,0);g.add(bolt);
- const lnut=at(toX(hexNut(0.7,0.3,0.18)),3.95,0,0);g.add(lnut);
+ const head=at(toX(hexNut(0.62,0.36,0)),1.55,0,0);
+ const bolt=grp(toX(thr(0.17,3.0,0.1)),head);bolt.position.set(0,BY,BZ);g.add(bolt);
+ const anut=grp(toX(hexNut(0.6,0.3,0.17)));anut.position.set(LX+0.34,BY,BZ);g.add(anut);
+ const lnut=at(toX(hexNut(0.6,0.3,0.17)),LX-0.34,BY,BZ);g.add(lnut);
  const sp=spanner(1.2);const spg=grp(sp);spg.rotation.x=PI/2;g.add(spg);
  const arr=arrow(1.5);g.add(arr);
- const T={loosen:[['Axle nut',nut],['Swing arm end',V(-3,0.75,0.45)]],adjust:[['Adjuster bolt',V(4.05,0.35,0)],['Lock-nut',lnut],['Alignment marks',V(0.5,0.8,0.47)]],tighten:[['Axle nut',nut],['Recheck slack, then brake',V(-3,0.75,0.45)]]};
- return {cam:[1.2,2.6,9.5],tgt:[1,0,0.4],tags:T[m],up(t){
+ const T={loosen:[['Axle nut',V(0.3,0,1.35)],['Lug on the swing arm',V(LX,-0.4,BZ+0.25)]],adjust:[['Lock nut',V(LX-0.34,BY-0.3,BZ)],['Bolt head',V(-0.75,BY-0.3,BZ)]],tighten:[['Axle nut',V(0.3,0,1.35)],['Lock nut',V(LX-0.34,BY-0.3,BZ)]]};
+ return {cam:[-1.2,1.2,12],tgt:[-1.1,-1.15,0.4],tags:T[m],up(t){
   let x=0.3;
-  if(m==='adjust'){x=0.1+0.9*ease(sw(t,6));bolt.rotation.x=x*40;spg.visible=false;arr.position.set(4.05,0,0);arr.rotation.set(0,PI/2,0);arr.scale.set(0.5,0.5,0.5)}
+  if(m==='adjust'){const e=ease(sw(t,6));x=0.1+0.9*e;anut.rotation.x=e*30;spg.visible=false;arr.position.copy(anut.position);arr.rotation.set(0,PI/2,0);arr.scale.set(0.45,0.45,0.45)}
   else{spg.visible=true;const a=(m==='loosen'?1:-1)*sw(t,2.4)*0.9;nut.rotation.y=a;spg.position.set(x,0,1.05);spg.rotation.set(PI/2,0,0);spg.rotateY(a+PI*0.75);arr.position.set(x,0,1.8);arr.rotation.set(0,0,0);arr.scale.set(m==='loosen'?1:-1,1,1)}
-  blk.position.x=x;bolt.position.x=2.5+ (x-0.3)*0.0;
-  return m==='loosen'?'Slacken the axle nut so the wheel can slide.':m==='adjust'?'Turn the adjuster: the axle slides back. Move both sides the same number of flats; the marks must match.':'Tighten the axle nut firmly. Then recheck the chain slack and re-set the rear brake.';
+  blk.position.x=x;bolt.position.x=x-0.86-0.12-0.18-1.55;
+  return m==='loosen'?'Slacken the axle nut so the wheel can slide, and the brake anchor bolt if your bike has one.':m==='adjust'?'Lock nut loose, then turn the adjusting nut so it bears on the lug: the bolt is pushed back, its head shoves the axle plate, and the wheel moves back. Same number of flats on both sides; the marks must match.':'Tighten the axle nut firmly and lock the adjusting nuts. Then recheck the chain slack and re-set the rear brake.';
  }};
 };
 
@@ -1444,7 +1448,11 @@ add('sprocketR',cyl(rR,rR,0.012,'z',RS,mat.iron,32));
  for(let i=1;i<6;i++){const t=i/6;pts.push(V(FS.x+(RS.x-FS.x)*t,(FS.y+rF)+((RS.y+rR)-(FS.y+rF))*t,CZ))}
  add('chain',tube(pts,0.0085,M('#4a4d50',0.85,0.45),true,200));
 }
-add('chainAdj',...[-1,1].map(s=>box(0.05,0.03,0.02,V(RW.x-0.03,RW.y,s*0.15),mat.chrome)),...[-1,1].map(s=>rod(V(RW.x-0.06,RW.y,s*0.15),V(RW.x-0.11,RW.y,s*0.15),0.005,mat.chrome)));
+{const CA=[];[-1,1].forEach(s=>{const z=s*0.128,y=RW.y-0.022;
+ CA.push(box(0.075,0.05,0.006,V(RW.x+0.005,RW.y-0.006,z),mat.chrome),box(0.012,0.016,0.012,V(RW.x+0.046,y,z),mat.chrome),
+  rod(V(RW.x+0.052,y,z),V(RW.x+0.16,y,z),0.0035,mat.chrome),box(0.006,0.012,0.012,V(RW.x+0.056,y,z),mat.chrome),
+  box(0.01,0.03,0.016,V(RW.x+0.13,y+0.006,z),mat.black),box(0.006,0.012,0.012,V(RW.x+0.12,y,z),mat.chrome),box(0.006,0.012,0.012,V(RW.x+0.14,y,z),mat.chrome))});
+ add('chainAdj',...CA);}
 add('swingarm',...[-1,1].map(s=>rod(V(-0.25,0.38,s*0.11),V(RW.x,RW.y,s*0.11),0.016,mat.black)),rod(V(-0.25,0.38,-0.11),V(-0.25,0.38,0.11),0.02,mat.black));
 {
  const sh=[];[-1,1].forEach(s=>{const a=V(-0.6,0.36,s*0.135),b=V(-0.5,0.77,s*0.135);sh.push(rod(a,b,0.012,mat.chrome));
