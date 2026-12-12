@@ -5,7 +5,7 @@
 //   /cafe/       -> sample café site
 //   /coaching/   -> sample coaching centre site
 //   /mindcare/   -> sample psychiatry clinic + day-care centre
-//   /yezdi/      -> interactive 3D Yezdi D250 workshop guide
+//   /yezdi/      -> interactive 3D Yezdi D250 workshop guide (+ /api/feedback for its community notes)
 // With a custom domain, subdomains also work: clinic.example.in -> /clinic/
 const http = require('http');
 const fs = require('fs');
@@ -58,6 +58,51 @@ function sendVideo(req, res, file, type) {
   });
 }
 
+// ---- Community feedback for /yezdi/ ----
+// POST /api/feedback stores one JSON line per note or vote.
+// GET  /api/feedback (header X-Feedback-Key: FEEDBACK_KEY) returns them all; /yezdi/feedback.html shows them.
+// On Railway, attach a volume and set FEEDBACK_DIR to its mount path, or notes are lost on each redeploy.
+const FEEDBACK_DIR = process.env.FEEDBACK_DIR || path.join(__dirname, 'data');
+const FEEDBACK_FILE = path.join(FEEDBACK_DIR, 'yezdi-feedback.jsonl');
+const FEEDBACK_KEY = process.env.FEEDBACK_KEY || '';
+const hits = new Map(); // ip -> [timestamps], simple rate limit
+const clip = (v, n) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, n) : '');
+
+function feedback(req, res) {
+  if (req.method === 'GET') {
+    if (!FEEDBACK_KEY || req.headers['x-feedback-key'] !== FEEDBACK_KEY) return send(res, 403, 'Forbidden');
+    return fs.readFile(FEEDBACK_FILE, 'utf8', (err, txt) => {
+      const rows = err ? [] : txt.split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+      res.end(JSON.stringify(rows));
+    });
+  }
+  if (req.method !== 'POST') return send(res, 405, 'Method not allowed');
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter(t => now - t < 3600e3);
+  if (recent.length >= 30) return send(res, 429, 'Too many');
+  recent.push(now); hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  let body = '';
+  req.on('data', c => { body += c; if (body.length > 10000) req.destroy(); });
+  req.on('end', () => {
+    let o;
+    try { o = JSON.parse(body); } catch { return send(res, 400, 'Bad JSON'); }
+    const row = {
+      at: new Date().toISOString(),
+      kind: o.kind === 'vote' ? 'vote' : 'note',
+      ctx: clip(o.ctx, 80), about: clip(o.about, 160), type: clip(o.type, 60),
+      msg: clip(o.msg, 2000), bike: clip(o.bike, 80), name: clip(o.name, 60), contact: clip(o.contact, 100),
+      vote: o.vote === 'up' ? 'up' : undefined,
+    };
+    if (row.kind === 'note' && !row.msg) return send(res, 400, 'Empty');
+    fs.mkdir(FEEDBACK_DIR, { recursive: true }, () =>
+      fs.appendFile(FEEDBACK_FILE, JSON.stringify(row) + '\n', err => (err ? send(res, 500, 'Could not save') : send(res, 201, 'Saved')))
+    );
+  });
+}
+
 http
   .createServer((req, res) => {
     let urlPath;
@@ -66,6 +111,8 @@ http
     } catch {
       return send(res, 400, 'Bad request');
     }
+
+    if (urlPath === '/api/feedback') return feedback(req, res);
 
     // Subdomain routing: clinic.yourdomain.in -> /clinic
     // campus.example.com or campus-portal.up.railway.app both serve /campus/.

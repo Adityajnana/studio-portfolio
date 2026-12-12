@@ -11,7 +11,8 @@ The studio's home page plus three sample client websites, all served by one tiny
 | `/mindcare/` | Sample site: Sahana Mind Care (fictional clinic, "calm premium" style) |
 | `/campus/` | Demo portal: Kaveri Valley College campus portal for students, teachers and leaders (see `public/campus/README.md`) |
 | `/team/` | Demo portal: Manasa Mitra Trust team portal for a mental-health NGO's field team, programme lead and data desk (see `public/team/README.md`) |
-| `/yezdi/` | Interactive 3D Yezdi D250 workshop: fix guides with animated close-ups, labelled parts, wiring, symptom finder, engine sound |
+| `/yezdi/` | Interactive 3D Yezdi D250 workshop: fix guides with animated close-ups, labelled parts, wiring, symptom finder, engine sound, community feedback |
+| `/yezdi/feedback.html` | Private reader for the workshop's community feedback (needs `FEEDBACK_KEY`) |
 
 Every sample site shows a "fictional business" ribbon at the top.
 
@@ -30,6 +31,16 @@ Then open http://localhost:3000.
 1. In Railway, click **New Project → Deploy from GitHub repo** and pick this repository.
 2. Railway detects Node and runs `npm start`. No settings or variables are needed.
 3. Under **Settings → Networking**, click **Generate Domain** to get a public link.
+
+### Community feedback for the Yezdi workshop
+
+Visitors' notes and "Helpful" votes are saved by the server to `yezdi-feedback.jsonl`. To keep them and read them:
+
+1. In Railway, open the service, then **+ New → Volume** (or right-click the service → Attach volume) and mount it at `/data`.
+2. Under **Variables**, add `FEEDBACK_DIR` = `/data` and `FEEDBACK_KEY` = a long password only you know.
+3. Read the feedback at `/yezdi/feedback.html` with that key. It can also be downloaded as CSV.
+
+Without the volume, feedback is still accepted but is wiped on every redeploy.
 
 ### Custom domain and subdomains (later)
 

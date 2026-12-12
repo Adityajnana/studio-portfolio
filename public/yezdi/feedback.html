@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yezdi workshop: community feedback</title>
+<style>
+:root{color-scheme:light dark;--line:light-dark(#e3dada,#2c3034);--mute:light-dark(#575b61,#a7abb0);--wine:#7a1424}
+body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;background:light-dark(#fff,#121416);color:light-dark(#15171a,#ecebe8)}
+header{background:var(--wine);color:#fff;padding:18px 20px}h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.85}
+main{max-width:1000px;margin:0 auto;padding:18px 20px}
+form{display:flex;gap:8px;flex-wrap:wrap}input,select,button{font:inherit;min-height:42px;border-radius:9px;border:1.5px solid var(--line);padding:0 12px;background:inherit;color:inherit}
+button{background:var(--wine);color:#fff;border:0;font-weight:600}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.stats div{border:1px solid var(--line);border-radius:10px;padding:10px 14px}.stats b{display:block;font-size:24px}
+.note{border-top:1px solid var(--line);padding:12px 0}.meta{font-size:13px;color:var(--mute)}.about{font-weight:600}.msg{white-space:pre-wrap;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#err{color:#d33;font-weight:600}
+</style>
+</head>
+<body>
+<header><h1>Community feedback</h1><p>Notes and "Helpful" votes from the Yezdi D250 workshop page. Private: needs the key set as FEEDBACK_KEY on Railway.</p></header>
+<main>
+<form id="f"><input id="k" type="password" placeholder="Feedback key" required autocomplete="current-password"><button>Show feedback</button></form>
+<p id="err"></p>
+<div id="out"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rows=[];
+async function load(key){
+  $('#err').textContent='';
+  const r=await fetch('/api/feedback',{headers:{'X-Feedback-Key':key}});
+  if(!r.ok){$('#err').textContent=r.status===403?'Wrong key, or FEEDBACK_KEY is not set on the server.':'Could not load ('+r.status+').';return}
+  sessionStorage.setItem('fbkey',key);rows=await r.json();draw();
+}
+function draw(){
+  const notes=rows.filter(r=>r.kind==='note').reverse(),votes=rows.filter(r=>r.kind==='vote');
+  const types=[...new Set(notes.map(n=>n.type))];
+  const per={};votes.forEach(v=>{per[v.about||v.ctx]=(per[v.about||v.ctx]||0)+1});
+  const tf=$('#tf')?$('#tf').value:'';
+  $('#out').innerHTML=`<div class="stats"><div><b>${notes.length}</b>notes</div><div><b>${votes.length}</b>helpful votes</div><div><b>${new Set(notes.map(n=>n.ctx)).size}</b>steps or parts commented on</div></div>
+  <div class="bar"><select id="tf"><option value="">All kinds</option>${types.map(t=>`<option ${t===tf?'selected':''}>${esc(t)}</option>`).join('')}</select><button id="csv" type="button">Download CSV</button></div>
+  <h2>Notes</h2>${notes.filter(n=>!tf||n.type===tf).map(n=>`<div class="note"><div class="meta">${esc(new Date(n.at).toLocaleString())} · ${esc(n.type)}${n.bike?' · '+esc(n.bike):''}${n.name?' · '+esc(n.name):''}${n.contact?' · '+esc(n.contact):''}</div><div class="about"><a href="./#${esc(n.ctx==='general'?'work':n.ctx)}" target="_blank">${esc(n.about)}</a></div><div class="msg">${esc(n.msg)}</div></div>`).join('')||'<p>No notes yet.</p>'}
+  <h2>Most helpful</h2><table><tr><th>Step or part</th><th>Votes</th></tr>${Object.entries(per).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('')||'<tr><td colspan="2">No votes yet.</td></tr>'}</table>`;
+  $('#tf').onchange=draw;
+  $('#csv').onclick=()=>{const cols=['at','kind','about','type','msg','bike','name','contact','ctx'];
+    const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';
+    const csv=[cols.join(',')].concat(rows.map(r=>cols.map(c=>q(r[c])).join(','))).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='yezdi-feedback.csv';a.click()};
+}
+$('#f').addEventListener('submit',e=>{e.preventDefault();load($('#k').value)});
+const saved=sessionStorage.getItem('fbkey');if(saved){$('#k').value=saved;load(saved)}
+</script>
+</body>
+</html>
