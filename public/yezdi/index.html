@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yezdi D250 workshop</title>
+<meta name="claude:search" content="An interactive 3D workshop model of a classic Yezdi D250 two-stroke motorcycle with fix guides beside it. Pick a fix and step through it: the bike animates each step while a close-up 3D view shows the nuts, screws, tickler, plug gap, points or chain links being worked on. Click any part for a labelled callout, or start from a symptom. Like an animated exploded-view service manual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15171a,#ecebe8);--mute:light-dark(#575b61,#a7abb0);
+--zone:light-dark(#f6f0f0,#1b1e21);--line:light-dark(#e3dada,#2c3034);
+--wine:#7a1424;--wine2:light-dark(#7a1424,#e0586a);--sign:#ffc928}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}h3{font-size:22px;font-weight:500}
+a{color:var(--wine2)}
+button,select,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:70ch;color:var(--mute);margin:8px 0 0}
+.scroll{overflow-x:auto}
+header{background:var(--wine);color:#fff;padding:18px max(2vw,16px) 16px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end}
+header p{margin:0;color:#f3d9dc;max-width:62ch;font-size:15px}
+header .beat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#00000026;border-radius:12px;padding:8px 10px}
+header .beat button{min-height:44px;border-radius:10px;border:0;background:var(--sign);color:#1a1a1a;font-weight:600;padding:0 14px}
+header .beat button#blip{background:transparent;color:#fff;border:1.5px solid #ffffff88}
+header .beat button:disabled{opacity:.45}
+header .beat label{font-size:14px;color:#f3d9dc}
+header .beat input{width:140px;accent-color:var(--sign);height:28px}
+header .beat output{font-variant-numeric:tabular-nums;font-size:14px;min-width:6.5em}
+header .beat small{flex-basis:100%;font-size:13px;color:#f3d9dc}header .beat small a{color:#fff}
+header nav{display:flex;gap:6px;margin-left:auto;white-space:nowrap;overflow-x:auto}
+header nav a{flex:none;color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:99px;padding:7px 13px;font-size:14px}
+
+/* workspace */
+#work{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);height:min(94vh,920px);min-height:640px}
+#stage{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 55% 40%,#3a4046 0%,#23272b 55%,#16191c 100%);color:#eee;user-select:none;-webkit-user-select:none}
+#stage::after{content:"";position:absolute;inset:0;background:#07080a;opacity:0;transition:opacity .35s;pointer-events:none;z-index:1}
+#stage.focus::after{opacity:.5}
+#gl{position:absolute;inset:0;z-index:2;touch-action:pan-y}
+#gl canvas,#dgl canvas{display:block;width:100%!important;height:100%!important}
+#tags,#lead{position:absolute;inset:0;pointer-events:none;z-index:3;width:100%;height:100%}
+#lead{z-index:4}
+.bar{position:absolute;z-index:6;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;background:#0d0f11cc;border:1px solid #ffffff22;border-radius:12px;padding:4px;gap:4px}
+.seg button,.tool{min-height:40px;padding:0 13px;border:0;border-radius:9px;background:transparent;color:#e9e9e9;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--sign);color:#1a1a1a}
+.tool{background:#0d0f11cc;border:1px solid #ffffff22}
+.tool[aria-pressed=true]{border-color:var(--sign);color:var(--sign)}
+#circuits{position:absolute;z-index:6;left:10px;bottom:10px;display:none;flex-wrap:wrap;gap:6px;max-width:calc(100% - 20px)}
+#stage.wiring #circuits{display:flex}
+#circuits button{min-height:38px;border-radius:99px;border:1px solid #ffffff33;background:#0d0f11d9;color:#eee;padding:0 12px 0 10px;font-size:13px;display:flex;align-items:center;gap:7px}
+#circuits i{width:12px;height:12px;border-radius:50%;display:inline-block}
+#hint{position:absolute;z-index:5;right:12px;bottom:12px;font-size:13px;color:#c8ccd0;background:#0d0f11aa;padding:6px 10px;border-radius:8px;max-width:60%}
+#stage.wiring #hint{display:none}
+.zoom{position:absolute;z-index:6;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid #ffffff33;background:#0d0f11cc;color:#fff;font-size:22px;line-height:1}
+#toast{position:absolute;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);background:#0d0f11e6;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+#loading{position:absolute;inset:0;display:grid;place-items:center;z-index:7;font-size:15px;color:#cfd3d6;background:#1f2326;padding:20px;text-align:center}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:var(--sign);color:#161616;font:600 12.5px/1 Inter,sans-serif;padding:6px 9px;border-radius:5px;white-space:nowrap;box-shadow:0 2px 0 #0006}
+.tag::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:18px;background:var(--sign);transform:translateX(-50%)}
+.tag::before{content:"";position:absolute;left:50%;top:calc(100% + 16px);width:8px;height:8px;border-radius:50%;background:#161616;border:2px solid var(--sign);transform:translateX(-50%)}
+#stage.focus .tag,#stage.notags .tag{display:none}
+
+/* panel */
+#panel{background:var(--bg);border-left:1px solid var(--line);overflow:auto;display:flex;flex-direction:column}
+.ptabs{display:flex;gap:4px;padding:10px 12px 0;position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:1px solid var(--line)}
+.ptabs button{flex:1;min-height:44px;border:0;background:none;color:var(--mute);font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+.ptabs button[aria-selected=true]{color:var(--wine2);border-bottom-color:var(--wine2)}
+.pane{padding:14px 16px 24px}
+.pane[hidden]{display:none}
+#gsel{width:100%;min-height:46px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font-weight:600}
+.gm{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mute);margin:8px 0 10px}
+.snav{display:flex;align-items:center;gap:8px}
+.snav button{min-height:44px;min-width:44px;border-radius:10px;border:1.5px solid var(--wine2);background:var(--bg);color:var(--wine2);font-weight:600;padding:0 12px}
+.snav #splay{background:var(--wine);border-color:var(--wine);color:#fff}
+#scount{flex:1;font-family:Oswald,sans-serif;font-size:20px;text-align:center}
+#sprog{display:flex;gap:3px;margin:10px 0 12px}
+#sprog button{flex:1;height:8px;min-width:0;border:0;border-radius:4px;background:var(--line);padding:0}
+#sprog button.done{background:color-mix(in srgb,var(--wine2) 45%,var(--line))}
+#sprog button.on{background:var(--wine2)}
+#stext{font-size:17px;line-height:1.5;margin:0 0 12px;min-height:3em}
+#inset{position:relative;height:260px;border-radius:12px;overflow:hidden;background:radial-gradient(110% 100% at 50% 35%,#40464c,#1c1f22);margin-bottom:10px}
+#inset[hidden]{display:none}
+#dgl{position:absolute;inset:0;touch-action:pan-y}
+#dtags{position:absolute;inset:0;pointer-events:none}
+.dtag{position:absolute;left:0;top:0;background:var(--sign);color:#141414;font:600 12px/1 Inter,sans-serif;padding:5px 7px;border-radius:4px;white-space:nowrap}
+.dtag::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;background:var(--sign);transform:translateX(-50%)}
+#hud{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:#0b0c0ecc;color:#fff;font-size:14px;line-height:1.4;min-height:38px}
+.dnote{position:absolute;right:8px;top:8px;font-size:12px;color:#d6d9dc;background:#0b0c0e99;padding:3px 8px;border-radius:6px}
+.nodetail{font-size:14px;color:var(--mute);background:var(--zone);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.spec{background:var(--zone);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px}
+.warn{border-left:4px solid var(--wine2);padding:6px 12px;margin-top:10px;font-size:15px}
+.vid{margin-top:10px;font-size:14px}
+#slist{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
+#slist li{counter-increment:s}
+#slist button{width:100%;text-align:left;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:9px 2px;font-size:14.5px;line-height:1.45}
+#slist button::before{content:counter(s);font-family:Oswald,sans-serif;font-size:17px;color:var(--wine2)}
+#slist button.on{background:var(--zone)}
+h4{margin:16px 0 0;font-size:13px;color:var(--wine2);font-weight:600}
+.chk{font-size:12.5px;font-weight:600;color:#5c4100;background:#ffe9a6;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.linkbtn{background:none;border:0;padding:6px 0;color:var(--wine2);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:15px;text-align:left}
+/* part pane */
+.phd{background:var(--wine);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.phd .sys{font-size:13px;color:#f3d0d5}.phd h3{font-size:26px;margin-top:2px}
+.an{background:#fff4cf;color:#2a2210;border-left:4px solid var(--sign);padding:8px 10px;border-radius:4px;margin:10px 0}
+.pane ul{margin:4px 0 0;padding-left:18px}
+.pbtn{min-height:44px;border-radius:10px;border:0;background:var(--wine);color:#fff;font-weight:600;padding:0 14px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips button{min-height:40px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 13px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.cause{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.cause b{font-family:Oswald,sans-serif;font-size:20px;color:var(--wine2)}
+.meter{height:6px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--wine2)}
+
+/* lower sections */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}td:first-child{font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.vidsteps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.vidsteps li{background:var(--zone);border-radius:10px;padding:12px 14px}.vidsteps b{color:var(--wine2)}
+footer{background:var(--wine);color:#f3d9dc;font-size:14px}footer a{color:#fff}
+@media(max-width:900px){
+ #work{display:block;height:auto;min-height:0}
+ #stage{position:sticky;top:0;height:48vh;min-height:300px;z-index:5}
+ #panel{border-left:0}
+ .ptabs{position:static}
+ #hint{display:none}
+ .seg button{padding:0 9px;font-size:13px}.tool{padding:0 10px;font-size:13px}
+ .tag{font-size:12px;padding:5px 7px}
+ #inset{height:230px}
+ .two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){#stage::after{transition:none}}
+header .home{display:inline-block;font-size:13px;color:inherit;opacity:.7;text-decoration:none;margin-bottom:4px}header .home:hover{opacity:1;text-decoration:underline}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+  <div><a class="home" href="/">← Studio home</a><h1>Yezdi D250 workshop</h1>
+  <p>Pick a fix and step through it beside the bike, or tap any part to label it. Press “Hear the beat” to hear the two-stroke idle and blip it. 248.5 cc two-stroke single, 4-speed, one lever for kick and gears, auto-clutch.</p></div>
+  <div class="beat" role="group" aria-label="Engine sound">
+    <button id="beat" aria-pressed="false">Hear the beat</button>
+    <label for="rpm">Throttle</label><input id="rpm" type="range" min="1300" max="5500" step="100" value="1400"><output id="rpmv" for="rpm">1,400 rpm</output>
+    <button id="blip" disabled>Blip</button>
+    <small>Synthesised two-stroke beat, not a recording · <a href="https://www.youtube.com/results?search_query=Yezdi+250+exhaust+sound">real recordings</a></small>
+  </div>
+  <nav aria-label="Sections"><a href="#work">Workshop</a><a href="#specs">Specs</a><a href="#videos">Videos</a><a href="#sources">Sources</a></nav>
+</header>
+
+<div id="work">
+  <section id="stage" aria-label="3D model of the Yezdi D250">
+    <div id="loading">Loading the 3D model…</div>
+    <div id="gl"></div>
+    <div id="tags"></div>
+    <svg id="lead" aria-hidden="true"></svg>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="View">
+        <button id="m-whole" data-mode="whole" aria-pressed="true">Whole bike</button>
+        <button id="m-headlight" data-mode="headlight" aria-pressed="false">Headlight</button>
+        <button id="m-engine" data-mode="engine" aria-pressed="false">Engine</button>
+        <button id="m-wiring" data-mode="wiring" aria-pressed="false">Wiring</button>
+      </div>
+      <div class="seg" id="paint" role="group" aria-label="Paint"><button data-paint="black" aria-pressed="true">Black</button><button data-paint="red" aria-pressed="false">Red</button><button data-paint="silver" aria-pressed="false">Silver</button></div>
+      <button class="tool" id="t-tags" aria-pressed="true">Labels</button>
+      <button class="tool" id="t-reset">Reset</button>
+    </div>
+    <div id="circuits" role="group" aria-label="Circuits"></div>
+    <div id="hint">Drag to turn · Ctrl + scroll or pinch to zoom · tap a part to label it</div>
+    <div class="zoom" role="group" aria-label="Zoom"><button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">−</button></div>
+    <div id="toast" aria-live="polite"></div>
+  </section>
+
+  <aside id="panel" aria-label="Fix guides and part information">
+    <div class="ptabs" role="tablist">
+      <button role="tab" id="tab-guide" aria-selected="true" data-tab="guide">Fix guides</button>
+      <button role="tab" id="tab-part" aria-selected="false" data-tab="part">Part info</button>
+      <button role="tab" id="tab-sym" aria-selected="false" data-tab="sym">Symptoms</button>
+    </div>
+    <div class="pane" id="p-guide">
+      <label for="gsel" style="position:absolute;left:-9999px">Choose a fix guide</label>
+      <select id="gsel"></select>
+      <div class="gm" id="gmeta"></div>
+      <div class="snav"><button id="sprev" aria-label="Previous step">Back</button><div id="scount"></div><button id="splay">Play</button><button id="snext" aria-label="Next step">Next</button></div>
+      <div id="sprog"></div>
+      <p id="stext"></p>
+      <div id="inset"><div id="dgl"></div><div id="dtags"></div><div class="dnote">Close-up · drag sideways to turn</div><div id="hud"></div></div>
+      <div id="nodetail" class="nodetail" hidden>No close-up for this step: watch the bike on the left.</div>
+      <div id="sextra"></div>
+      <div class="spec" id="gspec"></div>
+      <div class="warn" id="gwarn"></div>
+      <div class="vid" id="gvid"></div>
+      <h4>All steps</h4>
+      <ol id="slist"></ol>
+    </div>
+    <div class="pane" id="p-part" hidden></div>
+    <div class="pane" id="p-sym" hidden>
+      <p style="margin:0;color:var(--mute)">What is the bike doing? Causes are listed most likely first, cheapest to check first.</p>
+      <div class="chips" id="symchips"></div>
+      <div id="diag"></div>
+    </div>
+  </aside>
+</div>
+
+<section class="band" id="specs">
+  <div class="wrap">
+    <h2>Service figures and where they come from</h2>
+    <p class="lead">D250 Classic, Roadking and Deluxe share most of the engine. Where models or years differ, it says so. Figures tagged <span class="chk">check</span> come from secondary sources or common practice: confirm them in your year's manual.</p>
+    <div class="scroll" style="margin-top:14px">
+      <table class="stack" id="spectable"><thead><tr><th>Item</th><th>Figure</th><th>Source and confidence</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="videos" style="background:var(--zone)">
+  <div class="wrap two">
+    <div>
+      <h2>Videos, and how they join the model</h2>
+      <p>The model shows where things are and how they move; a video shows real hands doing it. Confirmed so far: a video of a <a href="https://www.youtube.com/watch?v=KHfZMjzFlgY">new Pacco 47 carburettor being fitted to a 1984 D250 Classic</a>. Each guide links to a YouTube search for its job.</p>
+    </div>
+    <div>
+      <h3>To pin a clip to a step</h3>
+      <ul class="vidsteps">
+        <li><b>Find the moment.</b> Note the second where the hands do the step, for example the air screw turned at 2:15.</li>
+        <li><b>Tie it to a step.</b> In this page's source each guide step is one line of data. Add <code>yt:"VIDEO_ID", t:135</code> to it and the step gets a “Watch this step” link that opens at 2:15.</li>
+        <li><b>Prefer D250 clips.</b> Roadking and Jawa 250/350 clips help with shared parts (clutch, chain, points); carburettors and electrics differ by model and year.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sources">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <p class="lead">The Old Rare Motorcycles blog manual, its Scribd copy and the xBhp D250 article could not be opened from the environment that built this page, so none of their figures are quoted here.</p>
+    <ul id="srclist" style="margin-top:12px"></ul>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">A community troubleshooting aid, not a factory manual. The 3D models are simplified drawings that show where parts sit and how they move, not exact shapes. Wiring colours on the model are a teaching key; colours on your loom vary by year.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+
+const ENG='Engine', FUEL='Fuel system', IGN='Ignition', ELE='Electrics', DRV='Drive', CHS='Chassis', CTL='Controls', LGT='Headlight';
+const P={
+ tank:{n:'Fuel tank',s:FUEL,w:'Holds the petrol-oil premix. The cap is vented so fuel can flow out as the level drops.',a:'Like a water bottle with a sealed lid: block the vent and the flow stops, just as fuel stops when the cap vent clogs.',f:['Rust flakes block the tap filter','Blocked cap vent: bike dies after a few km, restarts after opening the cap'],c:'Ride with the cap loosened. If the dying stops, the vent is blocked.',g:'fuel'},
+ fuelTap:{n:'Fuel tap (petcock)',s:FUEL,w:'Opens, closes or switches to reserve. A small gauze filter sits on its stem inside the tank.',a:'A kitchen tap with a tea strainer on the inlet.',f:['Clogged gauze starves the carburettor at high speed','Leaking cork or rubber seal'],c:'Pull the fuel pipe off the carb into a jar. Flow should be a steady stream, not drips.',g:'fuel'},
+ seat:{n:'Seat',s:CHS,w:'Dual seat on the rear frame loop. It tilts or lifts off to reach the electrics and air filter on most years.',a:'The lid of the bike\'s electrical cupboard.',f:['Hinge or catch wear'],c:'Check the catch holds firmly.',g:null},
+ frame:{n:'Frame',s:CHS,w:'Tubular steel cradle. It is also the earth (negative) return for most electrical circuits.',a:'The skeleton, and also the return wire of every circuit, like the ground in a house.',f:['Rust under paint at earth points causes dim lights and a weak horn'],c:'Clean earth points to bare metal if electrics are weak.',g:'lights'},
+ fork:{n:'Front fork',s:CHS,w:'Telescopic fork with oil damping. Steering head bearings sit in the frame headstock.',a:'Knees that bend over bumps, with oil acting like a shock absorber in a door closer.',f:['Oil seal leaks','Notchy steering from worn head bearings','Bottoming out with low oil'],c:'Hold the front brake and pump the fork: it should move smoothly, without clunks.',g:null},
+ frontWheel:{n:'Front wheel',s:CHS,w:'Spoked rim on a drum-brake hub.',a:'',f:['Loose spokes ping when tapped','Wheel bearing play'],c:'Lift the wheel and rock it side to side: there should be no knock.',g:'brakes'},
+ rearWheel:{n:'Rear wheel and brake drum',s:CHS,w:'Spoked wheel carrying the rear sprocket and the rear drum brake.',a:'',f:['Out of line after chain adjustment','Brake rubbing after axle moved'],c:'Spin it: there should be no rubbing and it should coast freely.',g:'chain'},
+ frontBrake:{n:'Front brake lever',s:CTL,w:'Pulls the cable to the front drum brake. Right handlebar.',a:'',f:['Spongy feel from a stretched cable','Lever reaches the grip'],c:'Lever should firm up before it travels half way.',g:'brakes'},
+ rearBrake:{n:'Rear brake pedal',s:CTL,w:'Right foot. A rod runs back to the rear drum.',a:'',f:['Too much free play','Brake light switch out of adjustment'],c:'About 20–25 mm free movement at the pedal tip.',g:'brakes'},
+ handlebar:{n:'Handlebar and horn button',s:CTL,w:'Carries the levers, the throttle and, on the left, the dip and horn switch.',a:'',f:['Corroded switch contacts: horn or dip dead'],c:'Wiggle the switch while pressing it. If the horn cuts in and out, clean the contacts.',g:'lights'},
+ clutchLever:{n:'Clutch lever',s:CTL,w:'Needed to move off from rest and to stop. On the move, the auto-clutch frees the clutch on its own whenever you press the gear lever.',a:'A manual override. The automatic system does most of the work, the lever is for starting and stopping.',f:['Snapped cable, a known Yezdi weak point: carry a spare','Too little free play makes the clutch slip'],c:'A few mm of free play at the cable before the lever starts to lift the clutch.',g:'clutch'},
+ throttle:{n:'Throttle and cable',s:CTL,w:'Twist grip pulls a cable that lifts the carburettor slide.',a:'A window blind cord: pull it and the slide (the blind) rises to let more air in.',f:['Sticky return: revs hang','No free play: idle rises when you turn the bars'],c:'2–3 mm of free play at the grip, and it should snap shut on its own.',g:'carb'},
+ headShell:{n:'Headlight shell (nacelle)',s:LGT,w:'Houses the reflector, bulbs, wiring connectors, and on top the speedometer and ignition switch.',a:'The bike\'s junction box. Many wires meet here, so it is the first place to look for electrical faults.',f:['Loose connectors from vibration','Chafed wires at the shell entry'],c:'Open the rim and tug each connector gently: none should come away.',g:'lights',m:'headlight'},
+ headRim:{n:'Headlight rim and glass',s:LGT,w:'Chrome rim holding the glass lens. Usually one screw at the bottom: remove it, pull the rim forward and unhook it at the top.',a:'The front door of the junction box.',f:['Cracked glass lets water in and dulls the reflector'],c:'Look for condensation behind the glass after a wash.',g:'lights',m:'headlight'},
+ reflector:{n:'Reflector',s:LGT,w:'Silvered parabolic bowl that throws the bulb\'s light forward in a beam.',a:'Like cupping your hands behind a candle to push its light one way.',f:['Tarnished silvering gives a weak, yellow beam'],c:'If it is dull or rusty, replace it. Polishing removes the thin silver.',g:'lights',m:'headlight'},
+ bulb:{n:'Headlight bulb and pilot bulb',s:LGT,w:'6 V twin-filament main bulb (high and low) plus a small pilot bulb. Fitting a 12 V bulb by mistake gives a dim, orange light.',a:'',f:['Blown filament','Wrong voltage bulb','Corroded holder'],c:'Read the voltage on the bulb base. It must match the bike: 6 V.',g:'lights',m:'headlight'},
+ speedo:{n:'Speedometer',s:CTL,w:'Cable-driven speedometer in the top of the nacelle.',a:'',f:['Needle flicks: dry or kinked cable','Dead: snapped inner cable'],c:'Pull out the inner cable and spin it: if it is snapped the two ends come out.',g:null,m:'headlight'},
+ ignSwitch:{n:'Ignition and light switch',s:ELE,w:'Key switch on the nacelle. It switches the lighting circuit and, on most versions, the ignition kill.',a:'The main switchboard in a house.',f:['Worn contacts: lights or engine cut out over bumps'],c:'Idle the engine and wiggle the key. If it stutters, the switch is worn.',g:'lights',m:'wiring'},
+ horn:{n:'Horn',s:ELE,w:'Electric horn below the headlight, fed from the battery through the horn button.',a:'',f:['Weak note: low battery or poor earth','Silent: blown fuse or button contacts'],c:'Connect it straight to the battery with two wires. If it sounds, the fault is in the wiring.',g:'lights',m:'wiring'},
+ tail:{n:'Tail and brake light',s:ELE,w:'Combined tail and stop lamp at the rear mudguard.',a:'',f:['Water in the lens','Earth through a rusty mudguard'],c:'Run a temporary earth wire to the frame. If it brightens, clean the earth.',g:'lights',m:'wiring'},
+ cylinderHead:{n:'Cylinder head',s:ENG,w:'Finned alloy cap on the cylinder. It forms the top of the combustion chamber and holds the spark plug.',a:'The lid on a pressure cooker: it must seal perfectly, and it gets the hottest.',f:['Carbon build-up raises compression and causes pinking','Leaking head joint: oily black streaks between the fins'],c:'Look for black wet streaks between the head and the barrel.',g:'decarb',m:'engine'},
+ cylinder:{n:'Cylinder (barrel) and ports',s:ENG,w:'Finned iron barrel. In a two-stroke the ports cut in its wall are the valves: the piston uncovers the transfer and exhaust ports as it moves. The D250 has twin exhaust ports, so two pipes.',a:'A flute: the holes in the wall do the work, and the piston is the finger that opens and closes them.',f:['Carbon choking the exhaust ports: power loss','Scoring from a seizure'],c:'With the pipes off, shine a torch into the exhaust ports. If carbon has narrowed them, decarbonise.',g:'decarb',m:'engine'},
+ piston:{n:'Piston and connecting rod',s:ENG,w:'Each upward stroke compresses the charge above and draws fresh mixture into the crankcase below. Each downward stroke is power. One power stroke every turn of the crank.',a:'A bicycle pump that pumps at both ends: squeezing at the top, sucking at the bottom.',f:['Seizure from a lean mixture or too little oil','Worn rings: hard starting, low compression'],c:'Kick slowly with the plug in. You should feel a firm bounce of compression.',g:'nostart',m:'engine'},
+ sparkPlug:{n:'Spark plug and HT cap',s:IGN,w:'Fires the charge. Its tip colour tells you the mixture, so it is the engine\'s report card.',a:'The engine\'s thermometer and diary in one: its colour tells you how the engine has been running.',f:['Wet and black, or oily: fouled, no spark','Bridged gap','Cracked insulator'],c:'Tan or light brown is right. Black and sooty is rich, white is lean. Gap 0.7–0.8 mm.',g:'plug',m:'engine'},
+ carb:{n:'Carburettor',s:FUEL,w:'Pacco P47Y on the D250 Classic, Jikov with a tickler on the Roadking. It mixes petrol with air: slide and needle for mid-range, main jet for full throttle, pilot circuit and air screw for idle.',a:'A barista mixing coffee and milk: the jets are the measuring cups, the slide decides how big a cup you get.',f:['Blocked pilot jet: no idle','High float level: floods, smokes, plug fouls','Air leak at the manifold: lean, revs hang'],c:'Warm the engine, then check that the idle is steady and the throttle blips cleanly.',g:'carb',m:'engine'},
+ airFilter:{n:'Air filter box',s:FUEL,w:'Cleans the air going into the carburettor. A choked filter makes the mixture rich.',a:'A face mask for the engine: dirty, and it struggles to breathe.',f:['Oil-soaked or dusty element: rich running, black plug','Split hose: unfiltered air'],c:'Hold the element up to the light. It should glow evenly through.',g:'carb'},
+ crankcase:{n:'Crankcase and gearbox',s:ENG,w:'Alloy cases holding the crankshaft (sealed, pressurised by the piston) and, behind it, the 4-speed gearbox in its own oil.',a:'Two rooms in one house: the crank chamber must be airtight, the gearbox room is an oil bath.',f:['Leaking crank seal: hard starting and erratic idle','Low gearbox oil: notchy shifts'],c:'Check the gearbox oil at the level plug, with the bike upright.',g:'gearoil',m:'engine'},
+ clutchCover:{n:'Right engine cover',s:DRV,w:'Polished cover over the primary drive and clutch, which run in oil.',a:'',f:['Oil weep at the gasket'],c:'Look for an oil film around its edge.',g:'gearoil',m:'engine'},
+ clutchPack:{n:'Clutch plates',s:DRV,w:'Five cork-lined plates in an oil bath. Springs squeeze them together to pass drive; the auto-clutch cam pushes them apart whenever you press the gear lever.',a:'A stack of coins pressed between two hands: squeeze and they turn together, relax and they slip.',f:['Slip: worn cork or no free play','Drag: too much free play, or wrong (too thick) oil'],c:'In top gear at low speed, open the throttle hard. If the revs rise but speed does not, the clutch is slipping.',g:'clutch',m:'engine'},
+ dynamoCover:{n:'Left engine cover',s:IGN,w:'Covers the generator and the contact-breaker points (CDI pickup on later bikes). The gear and kick lever pivots here.',a:'',f:['Water ingress after a wash causes misfires'],c:'Keep its gasket in good shape. Damp points stop the spark.',g:'points',m:'engine'},
+ dynamo:{n:'Generator and contact-breaker points',s:IGN,w:'On the left crank end. Makes charging current and, through the points and coil, the spark. Points ignition until about 1992; CDI after that.',a:'The points are a light switch the crank flicks once per turn. Each flick off is what makes the spark.',f:['Pitted or wrongly gapped points: weak spark, wrong timing','Worn brushes: battery not charging'],c:'Points gap 0.45 mm at full opening (Model B manual).',g:'points',m:'engine'},
+ kickGear:{n:'Kick-start and gear lever',s:CTL,w:'The famous single lever. For gears, rock it with your foot. To start, push the lever inward on its shaft and swing it forward to the kick position, kick, then let it return to gear duty.',a:'A Swiss-army tool: one handle, two blades, and you click it into the mode you need.',f:['Lever slips on its splines','Doesn\'t engage the kick: worn engagement dog or spring'],c:'Pinch bolt tight, no play on the splines.',g:'clutch'},
+ exhaust:{n:'Twin exhaust pipes',s:ENG,w:'One pipe from each exhaust port. Their length and shape tune the pulses that help fill the cylinder.',a:'Like an echo timed to come back just as the door closes, pushing escaping fresh gas back in.',f:['Dented or loose pipe nut: power loss and popping','Carbon-lined: sluggish'],c:'Check the port nuts are tight. Loose ones leak and pop.',g:'decarb'},
+ silencer:{n:'Silencers',s:ENG,w:'Two silencers with removable baffles. Two-stroke oil collects here as carbon.',a:'A coffee filter: over time it clogs and the flow slows.',f:['Clogged baffles: big loss of top speed','Oil dripping from the tail'],c:'If top speed has dropped but the engine is healthy, clean the baffles first.',g:'decarb'},
+ chain:{n:'Final drive chain',s:DRV,w:'Takes drive from the gearbox sprocket to the rear wheel. Runs on the right side, partly enclosed.',a:'A bicycle chain on a weightlifting diet: same idea, more load.',f:['Too slack: jerky, can jump teeth','Too tight: whine, wrecks bearings','Tight spots: worn chain'],c:'Turn the wheel and find the tightest spot, then check about 20–25 mm of up-and-down play there.',g:'chain'},
+ sprocketF:{n:'Gearbox sprocket',s:DRV,w:'Small sprocket on the gearbox output shaft.',a:'',f:['Hooked teeth chew new chains'],c:'Replace the chain and sprockets together.',g:'chain',m:'engine'},
+ sprocketR:{n:'Rear sprocket',s:DRV,w:'Large sprocket on the rear hub.',a:'',f:['Teeth worn to a shark-fin shape'],c:'Check that the teeth are symmetric, not hooked.',g:'chain'},
+ chainAdj:{n:'Chain adjusters',s:DRV,w:'Adjuster on each end of the rear axle. Turning them moves the wheel back to take up slack. Both sides must move the same amount.',a:'Tent guy ropes: tighten one side only and the pole leans.',f:['Uneven adjustment: wheel out of line, chain wears fast'],c:'Count the flats or check the marks: both sides must match.',g:'chain'},
+ swingarm:{n:'Swing arm',s:CHS,w:'Pivoted fork that carries the rear wheel.',a:'',f:['Worn pivot bushes: vague handling'],c:'Lift the rear and push the wheel sideways: there should be no clunk.',g:null},
+ shocks:{n:'Rear shock absorbers',s:CHS,w:'Spring and damper units on each side.',a:'',f:['Leaking damper: bouncy rear'],c:'Push down on the seat. It should rebound once and settle.',g:null},
+ battery:{n:'Battery (6 V)',s:ELE,w:'Powers lights and horn at low revs, and is recharged by the generator through the regulator. Under the right side cover.',a:'A water tank on the roof: the generator pump fills it, the lights draw from it.',f:['Low electrolyte','Sulphated plates','Corroded terminals'],c:'Engine off it should read about 6.3 V. At brisk revs it should rise to about 7 V or a little more.',g:'lights',m:'wiring'},
+ sideCover:{n:'Side covers and toolbox',s:CHS,w:'The battery and electrics sit behind the right cover; the toolbox is on the left.',a:'',f:['Missing rubber grommets: rattles'],c:'Carry a plug spanner, a spare plug and a clutch cable in the toolbox.',g:null},
+ coil:{n:'Ignition coil',s:IGN,w:'Under the tank. Turns the low-voltage pulse into the high voltage that jumps the plug gap.',a:'A transformer: a small push on one side becomes a huge shove on the other.',f:['Cracked case: misfire when hot or wet','Weak output: misfire under load'],c:'With the plug earthed on the cylinder, kick: you should see a fat blue spark.',g:'nostart',m:'wiring'},
+ regulator:{n:'Regulator and cut-out',s:ELE,w:'Keeps the charging voltage in check, and on generator systems disconnects the battery at low revs so it cannot discharge back into the generator.',a:'A valve that lets water into the tank but not back out.',f:['Overcharging boils the battery and blows bulbs','Not charging: battery flat after short rides'],c:'Measure battery volts at brisk revs. Too low means no charge; well over about 7.5 V means overcharge.',g:'lights',m:'wiring'},
+ throttleCable:{n:'Throttle cable',s:CTL,w:'Runs from the twist grip to the top of the carburettor, where an adjuster and lock-nut set its free play.',a:'',f:['Frayed inner wire makes the throttle stick'],c:'2–3 mm free play at the grip.',g:'carb'},
+ clutchCable:{n:'Clutch cable',s:CTL,w:'From the left lever to the clutch operating mechanism.',a:'',f:['Frayed nipple end, then snaps'],c:'Pull back the boot at the lever and look for broken strands.',g:'clutch'},
+ 'w-ign':{n:'Ignition low-tension circuit',s:'Wiring circuit',w:'Generator and points → coil primary. Opening the points collapses the coil\'s field, inducing the spark.',a:'Pulling a stretched rubber band and letting go: the snap is the spark.',f:['Broken or chafed wire: no spark','Points shorted to earth'],c:'Use a test lamp across the points: it should flick on and off as you turn the engine slowly.',g:'points',m:'wiring'},
+ 'w-ht':{n:'High-tension lead',s:'Wiring circuit',w:'Carries tens of thousands of volts from the coil to the plug cap.',a:'',f:['Cracked lead tracks to the frame in the wet','Loose cap'],c:'Run the engine in the dark. Blue sparks crawling along the lead mean it is leaking.',g:'plug',m:'wiring'},
+ 'w-chg':{n:'Charging circuit',s:'Wiring circuit',w:'Generator → regulator and cut-out → battery positive.',a:'',f:['Broken feed: battery never charges'],c:'Measure battery volts at idle, then at brisk revs. They should rise.',g:'lights',m:'wiring'},
+ 'w-light':{n:'Lighting circuit',s:'Wiring circuit',w:'Battery → ignition and light switch → dip switch → headlight; also feeds the tail and pilot lamps.',a:'',f:['High resistance at old connectors: dim lights'],c:'Measure the voltage at the bulb holder with the light on. More than about 0.5 V below battery volts means a bad joint.',g:'lights',m:'wiring'},
+ 'w-horn':{n:'Horn circuit',s:'Wiring circuit',w:'Battery → horn → horn button, which completes the circuit to earth.',a:'',f:['Button corroded'],c:'Bridge the button wires. If the horn sounds, clean or replace the button.',g:'lights',m:'wiring'},
+ 'w-earth':{n:'Earth return',s:'Wiring circuit',w:'Battery negative to the frame. Every circuit returns through it.',a:'The return lane of a road: block it and every trip fails.',f:['Rusty earth tag: all electrics weak at once'],c:'If lights, horn and charging are all weak together, clean this first.',g:'lights',m:'wiring'}
+};
+
+const CIRC=[
+ {id:'w-ign',n:'Ignition',c:'#ff8a1f',parts:['w-ign','w-ht','dynamo','coil','sparkPlug']},
+ {id:'w-chg',n:'Charging',c:'#ffd84a',parts:['w-chg','dynamo','regulator','battery']},
+ {id:'w-light',n:'Lighting',c:'#3fa7ff',parts:['w-light','battery','ignSwitch','bulb','tail']},
+ {id:'w-horn',n:'Horn',c:'#43d17a',parts:['w-horn','battery','horn','handlebar']},
+ {id:'w-earth',n:'Earth',c:'#b9b9b9',parts:['w-earth','battery','frame']}
+];
+const CIRCOF={};CIRC.forEach(c=>{CIRCOF[c.id]=c.parts});CIRCOF['w-ht']=CIRCOF['w-ign'];
+const ELEC=new Set(['battery','coil','regulator','ignSwitch','horn','tail','bulb','dynamo','sparkPlug','w-ign','w-ht','w-chg','w-light','w-horn','w-earth']);
+
+// labels shown per view
+const TAGS={
+ whole:['tank','headShell','sparkPlug','carb','silencer','chain','kickGear','clutchLever','seat','chainAdj','cylinderHead','exhaust'],
+ headlight:['headRim','reflector','bulb','speedo','ignSwitch','headShell','horn'],
+ engine:['cylinderHead','sparkPlug','cylinder','piston','carb','clutchPack','dynamo','crankcase','sprocketF'],
+ wiring:['battery','coil','regulator','dynamo','ignSwitch','bulb','horn','tail','sparkPlug']
+};
+
+
+/* guides: each step {x text, p part, v view, a bike animation, d close-up [scene, mode], yt video id, t seconds} */
+const CK=' <span class="chk">check</span>';
+const YT=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const G=[
+ {id:'carb',t:'Setting the carburettor',time:'30 min',tools:'Flat screwdriver, 8 and 10 mm spanners',lvl:'Easy',
+  steps:[
+   {x:'Clean or replace the air filter, and check the rubber hose to the carb for splits. A choked filter makes everything rich.',p:'airFilter',a:'filterOut'},
+   {x:'Check the throttle cable: 2–3 mm of free play at the grip, and the grip snaps shut on its own. Set it with the adjuster on top of the carb, then lock its nut.',p:'throttle',a:'throttle',d:['carb','cable']},
+   {x:'Warm the engine with about 10 minutes of riding. Never set the idle on a cold two-stroke.',p:'cylinder'},
+   {x:'Throttle stop screw: screw it in to set a slightly fast, steady idle.',p:'carb',v:'engine',d:['carb','idle']},
+   {x:'Air (mixture) screw: start about 1½ turns out from lightly seated. Turn it slowly in until the revs drop, then out until they peak and start to fall. Set it midway, at the fastest, smoothest idle.'+CK,p:'carb',v:'engine',d:['carb','air']},
+   {x:'Back the stop screw out to an even, slow tick-over, then repeat the air-screw step once.',p:'carb',v:'engine',d:['carb','idle']},
+   {x:'Road test, then read the plug: tan is right, black is rich, white is lean.',p:'sparkPlug',v:'engine',a:'plugOut',d:['plug','read']},
+   {x:'If the plug says rich or lean in the mid-range, move the needle clip one groove. A higher groove lowers the needle and leans the mixture; a lower groove richens it. The main jet only governs full throttle.',p:'carb',v:'engine',d:['carb','clip']}
+  ],
+  spec:'Carb: Pacco P47Y on the D250 Classic; Jikov with a tickler on the Roadking. The needle clip normally sits in a middle groove.'+CK,
+  warn:'Never clean jets with wire or a pin: it enlarges the hole. Use carb cleaner and compressed air. If petrol overflows from the carb, the float needle or float level is at fault, not the screws.',
+  q:'Yezdi carburettor Pacco tuning', v:'KHfZMjzFlgY', vt:'Pacco 47 fitted to a 1984 D250'},
+ {id:'plug',t:'Cleaning and gapping the spark plug',time:'10 min',tools:'Plug spanner, wire brush, feeler gauge',lvl:'Easy',
+  steps:[
+   {x:'Pull off the HT cap by its body, not the lead. Blow dirt away from around the plug base so nothing falls into the cylinder.',p:'sparkPlug',v:'engine',a:'plugOut',d:['plug','out']},
+   {x:'Unscrew the plug anticlockwise, keeping the spanner square so the insulator does not crack.',p:'sparkPlug',v:'engine',a:'plugOut',d:['plug','out']},
+   {x:'Read the tip. Tan is healthy. Black and dry means rich or a choked filter. Wet and oily means flooding. White means lean or overheating.',p:'sparkPlug',d:['plug','read']},
+   {x:'Clean the electrodes with a wire brush and scrape carbon off the insulator nose gently. Wipe it dry.',p:'sparkPlug',d:['plug','brush']},
+   {x:'Set the gap to 0.7–0.8 mm by bending only the side electrode. The feeler gauge should slide through with light drag.',p:'sparkPlug',d:['plug','gap']},
+   {x:'Screw it in by hand until it seats, then tighten about ¼ turn more (½ turn with a new washer). Refit the cap firmly.',p:'sparkPlug',v:'engine',d:['plug','in']}
+  ],
+  spec:'Plug: Mico W175 or Champion L82, a cold grade. Gap 0.7–0.8 mm (D250 spec sheet). Always carry a spare, gapped plug.',
+  warn:'The alloy head strips easily. Never cross-thread or over-tighten.',
+  q:'two stroke spark plug cleaning gap Yezdi'},
+ {id:'clutch',t:'Adjusting the clutch',time:'20 min',tools:'Screwdriver, spanners for the lock-nuts',lvl:'Medium',
+  steps:[
+   {x:'Screw the handlebar cable adjuster all the way in, so the cable is fully slack.',p:'clutchLever',a:'clutchPull',d:['barrel','slack']},
+   {x:'At the engine, hold the push-rod adjusting screw and loosen its lock-nut. Its position varies by year: look under the small cap or inspection cover.'+CK,p:'clutchCover',v:'engine',d:['adjuster','loosen']},
+   {x:'Turn the screw in gently until you feel it touch the push-rod, then back it off ¼–½ turn.'+CK,p:'clutchPack',v:'engine',d:['adjuster','set']},
+   {x:'Hold the screw still with the screwdriver and tighten the lock-nut.',p:'clutchPack',v:'engine',d:['adjuster','lock']},
+   {x:'Take up the cable with the handlebar adjuster until there is 10–20 mm of free play at the lever tip. Lock the adjuster.',p:'clutchCable',a:'clutchPull',d:['barrel','clutch']},
+   {x:'Test the auto-clutch: engine running, bike on the stand, press the gear lever. The clutch should free briefly on its own, so the gear goes in without a clunk.',p:'kickGear',a:'kick'},
+   {x:'Road test: hard acceleration in top should not make the revs flare (slip), and neutral should be easy to find at rest (no drag).',p:'clutchPack',v:'engine'}
+  ],
+  spec:'Five cork-lined plates in an oil bath. Too thick an oil causes drag; worn cork causes slip.',
+  warn:'Never set zero free play. The clutch would ride half-engaged, burn the cork and slip.',
+  q:'Yezdi clutch adjustment auto clutch'},
+ {id:'chain',t:'Chain adjustment and wheel alignment',time:'25 min',tools:'Axle spanner, ruler, string or straightedge',lvl:'Easy',
+  steps:[
+   {x:'Put the bike on the centre stand, in neutral. Turn the rear wheel slowly and find the chain\'s tightest point.',p:'chain',a:'wheelSpin',d:['chain','tight']},
+   {x:'At that point, push the lower run up and down midway between the sprockets. You want about 20–25 mm of total movement.'+CK,p:'chain',d:['chain','slack']},
+   {x:'Slacken the rear axle nut (and the brake anchor, if fitted).',p:'rearWheel',d:['axle','loosen']},
+   {x:'Turn both adjusters the same amount: count the flats, or match the marks on each side.',p:'chainAdj',a:'wheelBack',d:['axle','adjust']},
+   {x:'Check alignment with string or a straightedge along both tyres. Both wheels must line up.',p:'rearWheel',a:'wheelBack'},
+   {x:'Tighten the axle nut, recheck the slack, then re-set the rear brake: moving the wheel changes its free play.',p:'chainAdj',d:['axle','tighten']}
+  ],
+  spec:'If the chain can be pulled clear of the rear sprocket teeth at the back, it is worn out. Replace it with the sprockets.',
+  warn:'Too tight is worse than too loose: the swing arm moves through an arc, and a tight chain loads the gearbox bearing.',
+  q:'Yezdi chain adjustment'},
+ {id:'points',t:'Contact-breaker points and timing',time:'45 min',tools:'Feeler gauge, test lamp, screwdriver',lvl:'Advanced',
+  steps:[
+   {x:'For points-ignition bikes (until about 1992). Remove the left engine cover to reach the generator and points.',p:'dynamoCover',v:'engine'},
+   {x:'Turn the engine and watch the cam open the points. Inspect the contact faces: light pitting can be dressed with a points file; craters mean replace.',p:'dynamo',v:'engine',a:'dynamoSpin',d:['points','spin']},
+   {x:'Turn the engine until the points are fully open, then set the gap to 0.45 mm with a clean feeler gauge and tighten the fixing screw. (Model B manual figure.)',p:'dynamo',v:'engine',d:['points','gap']},
+   {x:'Timing: connect a test lamp across the points and turn the engine forwards slowly. The lamp lights the moment the points open. That moment should fall at the manual\'s mark before top dead centre.',p:'dynamo',v:'engine',d:['points','timing']},
+   {x:'If it is early or late, slacken the base-plate screws and turn the plate slightly, then recheck the gap: gap and timing affect each other.',p:'dynamo',v:'engine',d:['points','timing']},
+   {x:'Put a tiny smear of grease on the cam felt, never on the contacts. Refit the cover with a sound gasket.',p:'dynamoCover',v:'engine'}
+  ],
+  spec:'Points gap 0.45 mm (Model B). Later CDI bikes: about 23° ± 2° BTDC at 3000 rpm with a strobe.'+CK+' Points-era timing is set in mm before TDC: use your manual\'s figure.',
+  warn:'Over-advanced timing risks holing the piston. Mark the original plate position before you move anything.',
+  q:'Jawa Yezdi contact breaker points timing'},
+ {id:'decarb',t:'Decarbonising: head, ports and silencers',time:'2–3 h',tools:'Socket set, wooden scraper, new gasket, wire brush',lvl:'Medium',
+  steps:[
+   {x:'Start with the cheap part: remove the baffle retaining bolt, pull the silencer baffles, and burn or brush off the carbon.',p:'silencer',a:'silencerOut',d:['baffle','clean']},
+   {x:'Remove the exhaust pipes at the port nuts and clean their inner ends.',p:'exhaust'},
+   {x:'Loosen the cylinder head nuts a little at a time in a cross pattern, then lift the head off.',p:'cylinderHead',v:'engine',d:['head','off']},
+   {x:'Bring the piston to the top. Scrape the carbon off the crown and the head with something softer than alloy: wood, plastic or brass. Leave a thin ring of carbon at the piston edge.',p:'piston',v:'engine',d:['piston','scrape']},
+   {x:'Scrape the exhaust ports clean with the piston covering them, so no grit falls in. Do not change the port shape.',p:'cylinder',v:'engine'},
+   {x:'Refit with a new head gasket. Tighten the nuts evenly in the same cross pattern, and re-tighten after the first heat cycle.',p:'cylinderHead',v:'engine',d:['head','on']}
+  ],
+  spec:'Interval: whenever top speed falls off; owners commonly decarb every few thousand km.'+CK,
+  warn:'Do not let carbon flakes fall into the transfer ports or crankcase.',
+  q:'Yezdi decarbonising cylinder head'},
+ {id:'brakes',t:'Brake adjustment',time:'10 min',tools:'Fingers, spanner for the lock-nut',lvl:'Easy',
+  steps:[
+   {x:'Front: turn the cable adjuster until the lever firms up before it travels halfway to the grip.',p:'frontBrake',a:'frontLever',d:['barrel','brake']},
+   {x:'Spin the front wheel: it must turn freely, without rubbing.',p:'frontWheel',a:'frontSpin'},
+   {x:'Rear: turn the wing nut on the brake rod until the pedal has about 20–25 mm of free play at the tip.',p:'rearBrake',a:'pedal',d:['brake','adjust']},
+   {x:'Check that the brake light comes on as the brake starts to bite.',p:'tail',a:'pedal'}
+  ],
+  spec:'If the brake arm passes 90° to the cable or rod with the brake fully on, the shoes are worn. Replace them.',
+  warn:'Grease or oil on the shoes cannot be cleaned out reliably. Replace contaminated shoes.',
+  q:'Yezdi brake adjustment drum'},
+ {id:'lights',t:'Dim or dead lights and horn (6 V)',time:'30 min',tools:'Multimeter or test lamp, sandpaper, contact cleaner',lvl:'Medium',
+  steps:[
+   {x:'Battery first: about 6.3 V with the engine off. Top up with distilled water to the upper line.',p:'battery',v:'wiring',a:'coverOff',d:['battery','rest']},
+   {x:'Clean the battery terminals and the battery-to-frame earth, and the headlight and tail earths, to bright metal.',p:'w-earth',v:'wiring',d:['battery','clean']},
+   {x:'Open the headlight rim and check every connector and the bulb holder for green corrosion.',p:'headRim',v:'headlight'},
+   {x:'Check the bulb is 6 V and the right type. A 12 V bulb on a 6 V bike glows dull orange.',p:'bulb',v:'headlight',d:['bulb','check']},
+   {x:'Engine at brisk revs: battery volts should rise to about 7 V. If not, check the generator and regulator.',p:'regulator',v:'wiring',d:['battery','charge']},
+   {x:'Look for chewed or chafed wires along the frame. Rats are a known enemy of stored Yezdi looms.',p:'w-light',v:'wiring'}
+  ],
+  spec:'All-6 V system, frame earth. Bulbs, horn and battery must all be 6 V parts.'+CK+' for 12 V conversions.',
+  warn:'Disconnect the battery before working on the loom.',
+  q:'Yezdi wiring headlight 6V'},
+ {id:'fuel',t:'Fuel flow: tap, filter, tank, float',time:'30 min',tools:'Jar, screwdriver, spanners',lvl:'Easy',
+  steps:[
+   {x:'Loosen the fuel cap and ride. If a bike that kept dying now runs, the cap vent is blocked.',p:'tank'},
+   {x:'Pull the fuel pipe off the carb into a jar and turn the tap on. Flow should be a steady stream, not drips.',p:'fuelTap',a:'tapTurn',d:['tap','flow']},
+   {x:'If it only drips, drain the tank, unscrew the tap and wash its gauze filter in petrol. Rust flakes mean the tank needs flushing.',p:'fuelTap',d:['tap','clean']},
+   {x:'Remove the float chamber lid. Empty water or sediment, check the float is not holed (shake it: no liquid inside), and check the needle tip is not ridged.',p:'carb',v:'engine',d:['carb','bowl']},
+   {x:'Re-assemble, turn the tap on and tickle briefly. The carb must not keep overflowing.',p:'carb',v:'engine',d:['carb','tickler']}
+  ],
+  spec:'Fuel: petrol with two-stroke oil premixed in a can, not in the tank. Owners commonly run about 1:25–1:30 with modern 2T oil.'+CK,
+  warn:'Work outdoors, away from flames. Petrol vapour ignites easily.',
+  q:'Yezdi petrol tank tap cleaning'},
+ {id:'nostart',t:'Won\'t start: the five checks',time:'20 min',tools:'Plug spanner, spare plug',lvl:'Easy',
+  steps:[
+   {x:'Fuel: tap on, fuel in the tank, and a steady flow at the carb.',p:'fuelTap',a:'tapTurn',d:['tap','flow']},
+   {x:'Spark: remove the plug, refit it in its cap, rest it on the cylinder fins and kick. You want a fat blue spark. None? Try a new plug, then check the cap, coil and points.',p:'sparkPlug',a:'kick',d:['plug','spark']},
+   {x:'Flooding: a wet plug means flooding. Turn the fuel off, open the throttle fully and kick 10 times with the plug out. Dry or replace the plug.',p:'sparkPlug',d:['plug','read']},
+   {x:'Cold start: on the Jikov carb press the tickler 2–3 times until fuel just shows; on the Pacco use the choke. Then one steady, full kick.',p:'carb',v:'engine',d:['carb','tickler']},
+   {x:'Compression: kick slowly. There should be a firm bounce. If it is weak, the rings or head gasket are suspect.',p:'piston',v:'engine',a:'kick'},
+   {x:'Air leaks: spray a little carb cleaner around the carb manifold while it idles. If the revs change, there is a leak.',p:'carb',v:'engine'}
+  ],
+  spec:'Most non-starts are the plug or flooding. Carry a spare, gapped plug.',
+  warn:'Do not over-tickle: a flooded two-stroke is the most common reason it will not start.',
+  q:'Yezdi starting problem fix'},
+ {id:'gearoil',t:'Gearbox oil check and change',time:'30 min',tools:'Drain tray, spanners, funnel',lvl:'Easy',
+  steps:[
+   {x:'Ride a few km to warm the oil, then stand the bike upright on the centre stand.',p:'crankcase',v:'engine'},
+   {x:'Remove the drain plug and let it drain fully. Clean the plug.',p:'crankcase',v:'engine',d:['drain','drain']},
+   {x:'Refit the drain plug, remove the level plug, and fill until oil just reaches the level hole.',p:'clutchCover',v:'engine',d:['drain','fill']},
+   {x:'Refit the level plug and check for leaks around the covers after a short ride.',p:'clutchCover',v:'engine'}
+  ],
+  spec:'Use the grade and quantity in your manual.'+CK+' Too thick an oil makes the clutch drag.',
+  warn:'Avoid oils with friction modifiers (some car oils): they make the cork clutch slip.',
+  q:'Yezdi gear oil change'}
+];
+const gById=Object.fromEntries(G.map(g=>[g.id,g]));
+
+const S=[
+ {n:'Won\'t start',c:[['Fouled or wet plug','plug',90],['Flooded from over-tickling','nostart',75],['No fuel flow: tap, vent or filter','fuel',60],['Weak or no spark: points, coil, cap','points',50],['Low compression or air leak','nostart',30]]},
+ {n:'Starts, then dies',c:[['Blocked cap vent or tap filter','fuel',80],['Pilot jet blocked','carb',70],['Idle set too low or air screw wrong','carb',55],['Water in the float bowl','fuel',40]]},
+ {n:'Loss of power and top speed',c:[['Clogged silencer baffles','decarb',85],['Carbon in exhaust ports','decarb',65],['Choked air filter','carb',55],['Clutch slipping','clutch',45],['Late ignition timing','points',40],['Chain too tight or brakes dragging','chain',30]]},
+ {n:'Smoky, rich, plugs foul',c:[['Air filter choked','carb',75],['Float level high or needle leaking','fuel',65],['Needle clip too low (rich)','carb',50],['Too much oil in the premix','fuel',45]]},
+ {n:'Pinking, overheating',c:[['Lean mixture: air leak or blocked jet','carb',80],['Carbon build-up in the head','decarb',60],['Timing too advanced','points',50],['Plug too hot a grade','plug',35]]},
+ {n:'Clutch slips',c:[['No free play at the lever','clutch',85],['Auto-clutch adjuster set too tight','clutch',65],['Wrong gearbox oil','gearoil',45],['Worn cork plates','clutch',40]]},
+ {n:'Hard to find neutral, clutch drags',c:[['Too much free play','clutch',80],['Gearbox oil too thick or old','gearoil',60],['Auto-clutch out of adjustment','clutch',55]]},
+ {n:'Jerky drive, chain noise',c:[['Chain too slack','chain',85],['Worn chain or sprockets','chain',65],['Wheel out of line','chain',50]]},
+ {n:'Dim lights, weak horn',c:[['Rusty earth connection','lights',85],['Battery low or sulphated','lights',70],['Corroded connectors in the headlight','lights',60],['Wrong voltage bulb','lights',40]]},
+ {n:'Battery keeps going flat',c:[['Regulator or cut-out faulty','lights',70],['Generator brushes worn','points',55],['Broken charging wire','lights',45],['Battery end of life','lights',40]]}
+];
+
+const SPECS=[
+ ['Engine','248.5 cc two-stroke single, air-cooled, bore 65 mm × stroke 75 mm','Yezdi 250 Model B manual (via search). High.'],
+ ['Gearbox','4-speed, in unit with the crankcase','Model B manual. High.'],
+ ['Clutch','5-plate, cork-lined steel plates, oil bath; automatic declutching on gear change (cam and roller on the selector)','Model B manual; D250 and Roadking owner review. High.'],
+ ['Kick and gear','Single combined lever, left side','Model B manual; owner reviews. High.'],
+ ['Carburettor','Pacco P47Y (D250 Classic); Jikov with tickler (Roadking)','Wikipedia (Yezdi Roadking); parts suppliers. High.'],
+ ['Spark plug','Mico W175 or Champion L82 (cold type), gap 0.7–0.8 mm','D250 spec sheet on Scribd (user upload). Medium.'],
+ ['Points gap','0.45 mm','Model B manual. High for points bikes.'],
+ ['Ignition','Contact-breaker points to about 1992, CDI after (Roadking 1993–96)','Wikipedia. Medium; varies by model.'],
+ ['Ignition timing','About 23° ± 2° BTDC at 3000 rpm (CDI-era sheet)','D250/Deluxe spec sheet and an owner blog. Medium <span class="chk">check</span>'],
+ ['Clutch free play','10–20 mm at the lever tip','General 250 cc practice. <span class="chk">check</span>'],
+ ['Chain slack','About 20–25 mm at the tightest point','General practice. <span class="chk">check</span>'],
+ ['Electrics','6 V, frame earth','Period standard for the model. <span class="chk">check</span> for 12 V conversions'],
+ ['Premix','Two-stroke oil premixed in the petrol','Ratio not confirmed here. <span class="chk">check</span> your manual']
+];
+
+const SRC=[
+ ['Yezdi Roadking, Wikipedia (carburettors, ignition changeover)','https://en.wikipedia.org/wiki/Yezdi_Roadking'],
+ ['Yezdi D250 spec sheet, Scribd (plug, gap, timing)','https://www.scribd.com/document/857900840/Copy-of-Yezdi-D-250'],
+ ['Jawa B 353/04 (Yezdi Model B) specification and operator\'s manual','https://manualmachine.com/jawa/b/21092294-specification-and-operators-manual'],
+ ['Yezdi Roadking and D250 Classic ownership review, BikeAdvice (auto-clutch, clutch cable, rat-chewed looms)','https://bikeadvice.in/yezdi-roadking-d250-classic-ownership-review-shawn/'],
+ ['Yezdi Classic 250 starting issues, Team-BHP forum (float, jets, plug, timing, air leaks)','https://www.team-bhp.com/forum/motorbikes/283256-yezdi-classic-250-starting-issues.html'],
+ ['Help tuning carb, Yezdi Roadking, Team-BHP forum','https://www.team-bhp.com/forum/motorbikes/38812-help-tuning-micarb-yezdi-roadking.html'],
+ ['Owner blog with Roadking and D250 specs','https://amal91-yezdi.blogspot.com/'],
+ ['Pacco 47 carburettor fitted to a 1984 D250 Classic (YouTube)','https://www.youtube.com/watch?v=KHfZMjzFlgY'],
+ ['Your sources (not reachable from the build environment): Old Rare Motorcycles 250 cc manual','https://oldraremotorcycles.blogspot.com/p/yezdi-250cc-all-series-manual.html'],
+ ['Scribd copy of the same manual','https://www.scribd.com/document/474151517/Rare-Motorcycle-Yezdi-250cc-All-Series-Manual'],
+ ['xBhp: Yezdi D250 Classic, forever bike','https://www.xbhp.com/machines/bike-98-yezdi-d-250-classic-forever-bike-forever-value/']
+];
+
+
+/* ================= static lower sections ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#spectable tbody').innerHTML=SPECS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('#srclist').innerHTML=SRC.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+
+
+/* ================= "Hear the beat": synthesised two-stroke single, twin pipes ================= */
+const ENG_STATE={on:false,rpm:1400,blip:0};
+{
+ let ac=null,master,comb,noise,timer=null,next=0,ev=0;
+ const rpmEl=$('#rpm'),rpmOut=$('#rpmv'),btn=$('#beat'),blipB=$('#blip');
+ function build(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  master=ac.createGain();master.gain.value=0;
+  const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
+  // twin-pipe ring: two short feedback delays (one per pipe, slightly different lengths)
+  comb=ac.createGain();
+  [0.0047,0.0053].forEach(d=>{const dl=ac.createDelay(0.05);dl.delayTime.value=d;const fb=ac.createGain();fb.gain.value=0.55;const out=ac.createGain();out.gain.value=0.5;comb.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(out);out.connect(lp)});
+  comb.connect(lp);lp.connect(comp);comp.connect(master);master.connect(ac.destination);
+  noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);let b=0;
+  for(let i=0;i<d.length;i++){b=0.97*b+0.03*(Math.random()*2-1);d[i]=(Math.random()*2-1)*0.5+b*3}
+ }
+ function fire(t,rpm,amp){
+  const f=rpm/60,dec=Math.min(0.05,0.9/f);
+  const s=ac.createBufferSource();s.buffer=noise;
+  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=140+rpm*0.05;bp.Q.value=1.4;
+  const g=ac.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+0.002);g.gain.exponentialRampToValueAtTime(0.0001,t+dec);
+  s.connect(bp);bp.connect(g);g.connect(comb);s.start(t,Math.random()*0.8,dec+0.02);
+  const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(45,t+dec);
+  const og=ac.createGain();og.gain.setValueAtTime(0.0001,t);og.gain.exponentialRampToValueAtTime(amp*0.9,t+0.003);og.gain.exponentialRampToValueAtTime(0.0001,t+dec*0.9);
+  o.connect(og);og.connect(comb);o.start(t);o.stop(t+dec+0.02);
+ }
+ function tick(){
+  const now=ac.currentTime;
+  while(next<now+0.12){
+   ENG_STATE.blip*=0.985;
+   const rpm=ENG_STATE.rpm+ENG_STATE.blip*3800;const f=rpm/60;
+   const idle=rpm<2200;
+   // two-stroke idle: uneven, with occasional weak "ring-ding" misses
+   const jit=idle?(Math.random()-0.5)*0.09:(Math.random()-0.5)*0.02;
+   const weak=idle&&Math.random()<0.13;
+   fire(next,rpm,(weak?0.25:0.85+Math.random()*0.15)*(idle?1:0.8));
+   next+=(1/f)*(1+jit);ev++;
+  }
+ }
+ function start(){
+  if(!ac)build();ac.resume();
+  next=ac.currentTime+0.05;master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0.7,ac.currentTime,0.08);
+  timer=setInterval(tick,25);ENG_STATE.on=true;btn.setAttribute('aria-pressed','true');btn.textContent='Stop the beat';blipB.disabled=false;
+ }
+ function stop(){if(!ac)return;master.gain.setTargetAtTime(0,ac.currentTime,0.06);clearInterval(timer);timer=null;ENG_STATE.on=false;btn.setAttribute('aria-pressed','false');btn.textContent='Hear the beat';blipB.disabled=true}
+ btn.addEventListener('click',()=>{try{ENG_STATE.on?stop():start()}catch(e){btn.textContent='Sound not available here'}});
+ rpmEl.addEventListener('input',()=>{ENG_STATE.rpm=+rpmEl.value;rpmOut.textContent=(+rpmEl.value).toLocaleString()+' rpm'});
+ blipB.addEventListener('click',()=>{ENG_STATE.blip=1});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&ENG_STATE.on)stop()});
+}
+
+/* ================= 3D setup ================= */
+const stage=$('#stage'), host=$('#gl');
+if(!window.THREE||!THREE.OrbitControls){$('#loading').textContent='The 3D library could not load. Check your connection and reload.';}
+else {
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mkRenderer(el,shadow){
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;
+ r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=0.9;
+ if(shadow){r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap}
+ el.appendChild(r.domElement);return r;
+}
+function mkEnv(r){
+ const pm=new THREE.PMREMGenerator(r);const es=new THREE.Scene();
+ const sg=new THREE.SphereGeometry(10,32,16);const cols=[];
+ const top=new THREE.Color('#b4bcc4'),bot=new THREE.Color('#0c0d0f');const pos=sg.attributes.position;
+ for(let i=0;i<pos.count;i++){const t=(pos.getY(i)/10+1)/2;const c=bot.clone().lerp(top,t**2);cols.push(c.r,c.g,c.b)}
+ sg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+ es.add(new THREE.Mesh(sg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
+ const pan=(x,y,z,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:'#ffffff',side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
+ pan(4,6,3,4,1.2);pan(-3,2,5,3,0.8);pan(-5,4,-2,1.5,3);pan(0,3,-6,6,0.6);pan(5,1,-3,0.6,2);
+ return pm.fromScene(es,0.03).texture;
+}
+const renderer=mkRenderer(host,true);
+const scene=new THREE.Scene();scene.environment=mkEnv(renderer);
+const cam=new THREE.PerspectiveCamera(36,1,0.05,50);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);
+ctl.enableDamping=true;ctl.dampingFactor=0.08;ctl.minDistance=0.35;ctl.maxDistance=6;ctl.maxPolarAngle=Math.PI*0.53;
+scene.add(new THREE.HemisphereLight('#dfe8f0','#3a2f2a',0.55));
+const sun=new THREE.DirectionalLight('#fff3e6',1.6);
+sun.position.set(2.5,4,2.2);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-1.5,right:1.5,top:1.5,bottom:-1.5,near:0.5,far:10});sun.shadow.bias=-0.0005;
+scene.add(sun);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(2.4,48),new THREE.ShadowMaterial({opacity:0.38}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+const M=(c,me=0.1,ro=0.6,ex={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:me,roughness:ro},ex));
+const mat={
+ paint:new THREE.MeshPhysicalMaterial({color:'#0f1012',metalness:0.15,roughness:0.3,clearcoat:1,clearcoatRoughness:0.05}),
+ wine:new THREE.MeshPhysicalMaterial({color:'#6a0f1c',metalness:0.1,roughness:0.35,clearcoat:1,clearcoatRoughness:0.08}),chrome:M('#dfe3e7',1,0.08),alloy:M('#b8bcc1',0.75,0.38),black:M('#17181a',0.3,0.5),
+ rubber:M('#0f0f10',0,0.9),iron:M('#3a3c3f',0.6,0.55),seat:M('#141414',0,0.75),glass:M('#cfe6ff',0.1,0.05,{transparent:true,opacity:0.35}),
+ white:M('#f4f1ea',0,0.4),red:M('#b3121a',0.1,0.3,{emissive:'#5a0006'}),bulb:M('#fff6d8',0,0.2,{emissive:'#ffd27a',emissiveIntensity:0.9}),
+ cork:M('#a8763f',0,0.85),copper:M('#b87333',0.9,0.3),battery:M('#2b2b2b',0,0.6),dial:M('#f5f5f0',0,0.5)
+};
+
+
+/* ================= close-up (detail) library ================= */
+const PI=Math.PI, TAU=PI*2;
+const clamp01=x=>Math.max(0,Math.min(1,x));
+const ease=x=>{x=clamp01(x);return x<.5?2*x*x:1-((-2*x+2)**2)/2};
+const sw=(t,p)=>(1-Math.cos(t/p*TAU))/2;
+const DM={
+ cast:M('#a3a7ac',0.65,0.5),alloy:M('#c3c7cb',0.85,0.3),polish:M('#dde1e4',1,0.12),steel:M('#c9ced3',1,0.2),
+ zinc:M('#b9bec4',0.95,0.28),dsteel:M('#5a5e63',0.9,0.35),chrome:M('#e8ebee',1,0.06),brass:M('#c9a13b',1,0.3),copper:M('#b87333',0.95,0.3),
+ black:M('#17181a',0.3,0.5),rubber:M('#141414',0,0.85),dark:M('#050505',0,1),ceramic:M('#f1efe8',0,0.22),
+ handle:new THREE.MeshPhysicalMaterial({color:'#c8261c',roughness:0.25,metalness:0,clearcoat:1}),wood:M('#a87a46',0,0.8),
+ tan:M('#c79a55',0,0.6),yellow:M('#f2c014',0,0.4),fibre:M('#7a5a35',0,0.8),
+ arrow:new THREE.MeshBasicMaterial({color:'#ffc928',side:THREE.DoubleSide,toneMapped:false}),
+ fuel:M('#d9a441',0.1,0.1,{transparent:true,opacity:0.75}),oil:M('#7a4a12',0.2,0.1,{transparent:true,opacity:0.9}),
+ glass:new THREE.MeshPhysicalMaterial({color:'#e8f2ff',roughness:0.05,metalness:0,transparent:true,opacity:0.22,side:THREE.DoubleSide})
+};
+function grp(...o){const g=new THREE.Group();o.forEach(x=>x&&g.add(x));return g}
+function at(o,x,y,z){o.position.set(x,y,z);return o}
+// axis helpers: objects are built along +y; these turn them
+const toZ=o=>{o.rotation.x=PI/2;return o}, toNZ=o=>{o.rotation.x=-PI/2;return o}, toX=o=>{o.rotation.z=-PI/2;return o}, toNX=o=>{o.rotation.z=PI/2;return o};
+function hexNut(af,h,hole,m=DM.zinc){
+ const R=af/Math.sqrt(3),s=new THREE.Shape();
+ for(let k=0;k<6;k++){const a=k*PI/3;k?s.lineTo(Math.cos(a)*R,Math.sin(a)*R):s.moveTo(Math.cos(a)*R,Math.sin(a)*R)}
+ s.closePath();
+ if(hole){const p=new THREE.Path();p.absarc(0,0,hole,0,TAU,true);s.holes.push(p)}
+ const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelThickness:h*0.1,bevelSize:af*0.045,bevelSegments:2,curveSegments:28});
+ g.translate(0,0,-h/2);g.rotateX(-PI/2);
+ const o=mesh(g,m);if(hole)o.add(cyl(hole*0.98,hole*0.98,h*0.9,null,null,DM.dark,20));return o;
+}
+function thr(r,len,pitch,m=DM.zinc){
+ const g=grp(cyl(r*0.84,r*0.84,len,null,null,m,24));
+ const turns=len/pitch,n=Math.max(24,Math.round(turns*24)),pts=[];
+ for(let i=0;i<=n;i++){const a=i/n*turns*TAU;pts.push(V(Math.cos(a)*r*0.86,-len/2+i/n*len*0.98+len*0.01,Math.sin(a)*r*0.86))}
+ g.add(tube(pts,pitch*0.24,m,false,n*2));return g;
+}
+function slotHead(r,h,m=DM.zinc){return grp(cyl(r*0.92,r,h,null,null,m,32),sph(r*0.92,V(0,h/2,0),[1,0.25,1],m),box(r*2.05,h*0.55,r*0.26,V(0,h*0.45,0),DM.dark))}
+function spring(r,len,turns,w,m=DM.steel){const pts=[],n=turns*28;for(let i=0;i<=n;i++){const a=i/n*turns*TAU;pts.push(V(Math.cos(a)*r,-len/2+i/n*len,Math.sin(a)*r))}return tube(pts,w,m,false,n*2)}
+function driver(){ // tip at origin, pointing -y, handle up +y
+ const pts=[[0.18,0],[0.4,0.15],[0.46,0.5],[0.43,1.6],[0.47,2.3],[0.36,2.75],[0.18,2.9],[0,2.92]].map(p=>new THREE.Vector2(p[0],p[1]));
+ const h=mesh(new THREE.LatheGeometry(pts,40),DM.handle,V(0,3.7,0));
+ const ribs=[];for(let k=0;k<8;k++){const a=k/8*TAU;ribs.push(box(0.07,1.5,0.05,V(Math.cos(a)*0.445,4.75,Math.sin(a)*0.445),DM.dark))}
+ return grp(box(0.34,0.55,0.07,V(0,0.27,0),DM.steel),cyl(0.1,0.1,3.0,null,V(0,2.0,0),DM.chrome,20),cyl(0.22,0.14,0.35,null,V(0,3.6,0),DM.chrome),h,...ribs);
+}
+function spanner(af){ // ring end at origin, flat in XZ plane, handle along +x
+ const R=af*0.95,s=new THREE.Shape();s.absarc(0,0,R,0,TAU,false);
+ const p=new THREE.Path();for(let k=0;k<=12;k++){const a=k*PI/6,r=k%2?af*0.52:af*0.6;k?p.lineTo(Math.cos(a)*r,Math.sin(a)*r):p.moveTo(Math.cos(a)*r,Math.sin(a)*r)}s.holes.push(p);
+ const eg=(sh,d)=>{const g=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:d*0.2,bevelSize:d*0.2,bevelSegments:2,curveSegments:32});g.translate(0,0,-d/2);g.rotateX(-PI/2);return g};
+ const hs=new THREE.Shape();const L=af*8,w=af*0.36;hs.moveTo(R*0.85,-w);hs.lineTo(L,-w*0.8);hs.absarc(L,0,w*0.8,-PI/2,PI/2,false);hs.lineTo(R*0.85,w);hs.closePath();
+ return grp(mesh(eg(s,af*0.32),DM.chrome),mesh(eg(hs,af*0.22),DM.chrome));
+}
+function arrow(r,arc=PI*1.35){ // around z axis, CCW
+ const c=mesh(new THREE.ConeGeometry(r*0.17,r*0.4,16),DM.arrow,V(Math.cos(arc)*r,Math.sin(arc)*r,0));c.rotation.z=arc;
+ return grp(mesh(new THREE.TorusGeometry(r,r*0.055,8,48,arc),DM.arrow),c);
+}
+function arrowLin(len){const g=grp(cyl(len*0.035,len*0.035,len*0.75,null,V(0,len*0.375,0),DM.arrow,10),mesh(new THREE.ConeGeometry(len*0.09,len*0.25,14),DM.arrow,V(0,len*0.875,0)));return g}
+function ctex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;t.userData={c,x,draw};return t}
+function textPlane(txt,w,h,bg='#d9dde1',fg='#111',font=56){
+ const t=ctex(512,Math.round(512*h/w),(x,W,H)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);x.fillStyle=fg;x.font=`600 ${font}px Inter,Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,W/2,H/2)});
+ return mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));
+}
+function feeler(txt){const blade=box(3.2,0.03,0.42,V(1.6,0,0),DM.steel);const lab=textPlane(txt,1.4,0.3,'#c9ced3','#111',150);lab.rotation.x=-PI/2;lab.position.set(1.9,0.02,0);return grp(blade,lab,box(0.4,0.08,0.5,V(3.3,0,0),DM.steel))}
+function drops(g,n,from,len,m,r){const a=[];for(let i=0;i<n;i++){const s=sph(r,null,[1,1.5,1],m);g.add(s);a.push(s)}
+ return(t,on,sp=1)=>a.forEach((s,i)=>{const p=((t*sp)+i/n)%1;s.position.set(from.x+Math.sin(i*7)*0.03,from.y-p*len,from.z);s.visible=on})}
+function spin(o,axis){const inner=new THREE.Group();while(o.children.length)inner.add(o.children[0]);o.add(inner);o.userData.spin=inner;return inner}
+
+/* ---------- scenes: each returns {cam, tgt, tags:[[text,obj|Vector3]], up(t)->hud text} ---------- */
+const DS={};
+
+DS.carb=(g,m)=>{
+ const C=DM.cast;
+ g.add(cyl(1,1,3.4,'x',V(0,0,0),C,40),cyl(1.15,1.0,0.45,'x',V(1.9,0,0),C,40),cyl(0.82,0.82,0.02,'x',V(2.13,0,0),DM.dark,40));
+ g.add(box(0.3,2.4,3.1,V(-1.85,0,0),C));
+ const nuts=[];[-1.2,1.2].forEach(z=>{g.add(at(toX(thr(0.17,1.0,0.09)),-1.75,0,z));const n=at(toX(hexNut(0.55,0.3,0.17)),-1.55,0,z);g.add(n);nuts.push(n)});
+ g.add(cyl(0.92,0.92,2.2,null,V(0,1.4,0),C,40));
+ // top cap with knurling and cable adjuster
+ const cap=at(grp(cyl(1.02,1.02,0.45,null,null,DM.polish,48)),0,2.65,0);
+ for(let k=0;k<40;k++){const a=k/40*TAU;cap.add(box(0.06,0.42,0.09,V(Math.cos(a)*1.03,0,Math.sin(a)*1.03),DM.polish))}
+ cap.add(at(thr(0.2,0.95,0.09),0,0.62,0));
+ const adj=at(hexNut(0.62,0.22,0.2),0,0.4,0);cap.add(adj);
+ cap.add(cyl(0.26,0.26,0.32,null,V(0,1.18,0),DM.chrome),tube([V(0,1.3,0),V(-0.2,2.3,0),V(-1.4,3.3,0),V(-2.8,3.7,0)],0.13,DM.rubber,false,40));
+ g.add(cap);
+ // float chamber + tickler
+ g.add(box(0.7,0.9,0.8,V(0.3,0.1,1.2),C),cyl(0.8,0.8,2.2,null,V(0.3,0.1,1.85),C,40));
+ const lid=at(grp(cyl(0.86,0.86,0.25,null,null,C,40)),0.3,1.33,1.85);
+ [0,1,2].forEach(k=>{const a=k/3*TAU+0.5;lid.add(at(slotHead(0.12,0.1),Math.cos(a)*0.65,0.15,Math.sin(a)*0.65))});
+ const tick=at(grp(cyl(0.1,0.1,0.6,null,V(0,0,0),DM.chrome),spring(0.16,0.3,4,0.025),cyl(0.25,0.25,0.22,null,V(0,0.38,0),DM.rubber,28)),0,0.4,0);
+ lid.add(tick);g.add(lid);
+ // float + needle inside
+ const flt=at(grp(cyl(0.55,0.55,0.9,null,null,DM.brass,32),cyl(0.06,0.02,0.6,null,V(0,0.75,0),DM.steel),cyl(0.07,0.07,0.14,null,V(0,1.0,0),DM.rubber)),0.3,0.0,1.85);
+ g.add(flt);
+ // fuel inlet banjo, overflow, drain
+ g.add(toZ(cyl(0.38,0.38,0.35,null,V(0.3,0.6,2.72),C,28)));
+ const bj=at(toZ(hexNut(0.5,0.28,0)),0.3,0.6,2.98);g.add(bj);
+ g.add(tube([V(0.6,0.6,2.72),V(1.3,0.7,2.72),V(1.9,1.5,2.9),V(2.1,2.8,3.0)],0.14,DM.fuel,false,40));
+ const ovf=cyl(0.07,0.07,1.0,null,V(0.75,-1.3,1.85),DM.brass,12);g.add(ovf);
+ g.add(at(hexNut(0.45,0.25,0),0.3,-1.07,1.85));
+ // air screw (points -z) and throttle stop screw
+ g.add(cyl(0.33,0.33,0.4,'z',V(-1.0,0.25,-0.95),C,24),cyl(0.33,0.33,0.4,'z',V(0.5,1.2,-0.95),C,24));
+ const mkScrew=(len,hr)=>{const o=grp();const s=grp(at(slotHead(hr,0.22),0,len/2+0.12,0),thr(0.12,len,0.07),at(spring(0.19,len*0.45,6,0.028),0,len*0.2,0));o.add(s);o.userData.s=s;return o};
+ const air=at(toNZ(mkScrew(0.9,0.26)),-1.0,0.25,-1.3);g.add(air);
+ const idl=at(toNZ(mkScrew(1.4,0.3)),0.5,1.2,-1.35);g.add(idl);
+ // slide + needle (shown in clip mode)
+ const slide=at(grp(cyl(0.85,0.85,1.6,null,null,DM.steel,40),box(0.3,0.7,1.75,V(0,-0.5,0),DM.dark)),0,1.6,0);slide.visible=false;g.add(slide);
+ const ndl=at(grp(cyl(0.05,0.015,3.2,null,V(0,-1.6,0),DM.chrome,12)),2.4,3.2,-0.5);
+ const grooves=[0,1,2,3,4].map(i=>{const r=mesh(new THREE.TorusGeometry(0.052,0.014,6,20),DM.dsteel,V(0,-0.25-i*0.16,0));r.rotation.x=PI/2;ndl.add(r);return r});
+ const clip=mesh(new THREE.TorusGeometry(0.1,0.025,8,24,PI*1.7),DM.brass);clip.rotation.x=PI/2;ndl.add(clip);ndl.visible=false;g.add(ndl);
+ const dr=at(grp(),0,0,0);const dd=driver();dr.add(dd);g.add(dr);dr.visible=false;
+ const arr=arrow(0.55);g.add(arr);arr.visible=false;
+ const drip=drops(g,4,V(0.75,-1.85,1.85),1.6,DM.fuel,0.07);
+ const T={cable:[['Cable adjuster',cap.children[cap.children.length-4]],['Lock-nut',adj],['Throttle cable',V(-1.0,5.6,0)]],
+  idle:[['Throttle stop screw',idl],['Air screw',air],['Mounting nut',nuts[0]]],air:[['Air (mixture) screw',air],['Spring keeps it from moving',V(-1.0,0.25,-1.55)],['Throttle stop screw',idl]],
+  tickler:[['Tickler button',tick],['Float chamber',V(0.3,0.4,2.65)],['Overflow: fuel shows here',V(0.75,-1.8,1.85)],['Fuel inlet',bj]],
+  clip:[['Needle',V(2.4,1.4,-0.5)],['Clip',clip],['Higher groove = leaner',V(2.4,3.0,-0.5)],['Slide',slide]],
+  bowl:[['Float',flt],['Float needle',V(0.3,1.1,1.85)],['Lid screws',V(0.3,1.55,1.2)]]};
+ const CAM={cable:[[3.5,6,-5.5],[0,3.1,0]],idle:[[-4,3,-7.5],[0,0.8,-0.6]],air:[[-4.5,2.2,-6.5],[-0.6,0.4,-0.8]],tickler:[[4,5,6.5],[0.3,0.6,1.6]],clip:[[5.2,3.6,-5.2],[1.6,3.3,-0.2]],bowl:[[5,4,7.5],[0.3,1.4,1.8]]}[m];
+ const placeDriver=(scr,dist)=>{const wp=new THREE.Vector3();scr.userData.s.children[0].getWorldPosition(wp);dr.position.set(wp.x,wp.y,wp.z-dist);dr.rotation.set(-PI/2,0,0)};
+ return {cam:CAM[0],tgt:CAM[1],tags:T[m],up(t){
+  arr.visible=false;
+  if(m==='air'||m==='idle'){
+   const scr=m==='air'?air:idl,p=t%9;let ang,ax,h;
+   if(m==='air'){ if(p<3){ang=-ease(p/3)*PI*1.5;h='Turn in slowly… the revs start to drop.'} else if(p<6){ang=-PI*1.5+ease((p-3)/3)*PI*3;h='Turn out… the revs rise, peak, then begin to fall.'} else {ang=PI*1.5-ease((p-6)/3)*PI*1.5;h='Set it midway, at the fastest, smoothest idle.'} }
+   else { if(p<4.5){ang=-ease(p/4.5)*PI*2;h='Screw in: idle speed rises. Set a slightly fast, steady idle.'} else {ang=-PI*2+ease((p-4.5)/4.5)*PI*1.2;h='Screw out to lower it to an even, slow tick-over.'} }
+   scr.userData.s.rotation.y=ang;scr.userData.s.position.y=-ang*0.012;
+   dr.visible=true;placeDriver(scr,0.22);dd.rotation.y=ang;
+   arr.visible=true;arr.position.copy(dr.position).add(V(0,0,-0.6));arr.rotation.set(0,0,0);arr.scale.x=(Math.sin(ang*3)>=0)?1:-1;return h}
+  if(m==='cable'){const a=sw(t,3);adj.rotation.y=a*PI;adj.position.y=0.4+a*0.12;return a<0.5?'Loosen the lock-nut, then turn the adjuster to set 2–3 mm of free play at the grip.':'Then tighten the lock-nut against the cap so the setting holds.'}
+  if(m==='tickler'){const p=t%5;const press=p<2.4?Math.max(0,Math.sin(p/2.4*3*PI)):0;tick.position.y=0.4-press*0.22;drip(t,p>1.6&&p<4.2,0.9);return p<2.4?'Press the tickler 2–3 times: it pushes the float down so fuel floods the jet.':'Stop as soon as fuel shows at the overflow. More only floods the engine.'}
+  if(m==='clip'){const e=ease(Math.min(1,t/2));cap.position.y=2.65+e*2.6;slide.visible=true;slide.position.y=1.6+e*1.6;ndl.visible=e>0.5;
+   const k=2+Math.round(Math.sin(t*0.8)*1);const cur=grooves[Math.max(0,Math.min(4,k))];clip.position.y+= (cur.position.y-clip.position.y)*0.08;
+   return k<2?'Clip in a higher groove: the needle sits lower, the mixture is leaner.':k>2?'Clip in a lower groove: the needle sits higher, the mixture is richer.':'Middle groove: the usual starting point.'}
+  if(m==='bowl'){const e=ease(Math.min(1,t/2.2)),f=ease(Math.min(1,(t-2)/2));lid.position.y=1.33+e*2.0;lid.rotation.z=-e*0.35;flt.position.y=0.0+f*2.6;flt.rotation.y=t*0.4;
+   return t<2.2?'Remove the lid screws and lift the lid.':'Lift out the float and needle. Shake the float: no liquid inside. The needle tip should have no ridge.'}
+ }};
+};
+
+DS.plug=(g,m)=>{
+ const dep=M('#c79a55',0.1,0.7);
+ const P=grp();g.add(P);
+ P.add(box(0.16,0.55,0.26,V(0.52,-0.2,0),DM.steel),box(0.68,0.14,0.26,V(0.25,-0.44,0),DM.steel));
+ P.add(cyl(0.07,0.07,0.42,null,V(0,-0.12,0),dep,16),cyl(0.1,0.25,0.55,null,V(0,0.18,0),dep,24),cyl(0.5,0.5,0.03,null,V(0,0.01,0),DM.dark,32));
+ P.add(at(thr(0.62,1.9,0.16,DM.steel),0,0.95,0));
+ const wsh=mesh(new THREE.TorusGeometry(0.72,0.08,10,40),DM.steel,V(0,1.95,0));wsh.rotation.x=PI/2;P.add(wsh);
+ P.add(at(hexNut(1.6,0.7,0,DM.steel),0,2.4,0),cyl(0.75,0.62,0.35,null,V(0,2.92,0),DM.steel,40));
+ const pts=[[0.6,0],[0.62,0.2]];for(let i=0;i<6;i++){pts.push([0.5,0.35+i*0.42],[0.6,0.5+i*0.42],[0.6,0.62+i*0.42])}pts.push([0.42,3.0],[0.3,3.1],[0,3.1]);
+ P.add(mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),48),DM.ceramic,V(0,3.05,0)));
+ P.add(at(thr(0.16,0.5,0.08,DM.steel),0,6.35,0),cyl(0.3,0.3,0.35,null,V(0,6.7,0),DM.steel,24));
+ const tags=[];let CAM;
+ if(m==='read'||m==='brush'){CAM=[[2.2,-0.4,3.0],[0.2,-0.2,0]]}if(m==='gap'){CAM=[[1.6,-1.3,2.4],[0.25,-0.35,0]]}
+ const fb=feeler('0.75 mm');const fbg=grp(fb);fbg.rotation.y=PI/2;g.add(fbg);fbg.visible=false;
+ const brush=grp(box(3.0,0.25,0.45,V(1.9,0,0),DM.wood),box(0.9,0.3,0.5,V(0,0,0),DM.wood),box(0.85,0.35,0.45,V(0,-0.32,0),M('#8a6a2a',0.7,0.9)));g.add(brush);brush.visible=false;
+ const bolt=tube([V(0.02,-0.31,0),V(0.05,-0.33,0.03),V(0.0,-0.35,-0.02),V(0.04,-0.37,0)],0.012,new THREE.MeshBasicMaterial({color:'#9fd0ff',toneMapped:false}),false,12);P.add(bolt);bolt.visible=false;
+ let head=null,sock=null;
+ if(m==='out'||m==='in'){
+  head=grp();for(let i=0;i<6;i++)head.add(box(5.4,0.22,5.4,V(0,1.7-i*0.42,0),DM.cast));head.add(box(3,2.6,3,V(0,0.6,0),DM.cast));g.add(head);
+  sock=grp(cyl(1.05,1.05,3.0,null,V(0,1.5,0),new THREE.MeshStandardMaterial({color:'#d4d8dc',metalness:1,roughness:0.2,transparent:true,opacity:0.45}),40),rod(V(-2.2,2.7,0),V(2.2,2.7,0),0.14,DM.chrome));
+  g.add(sock);CAM=[[6,7,9],[0,2.8,0]];
+ }
+ if(m==='spark'){P.rotation.z=PI/2;P.position.set(1.0,0.75,0);const fins=grp();for(let i=0;i<5;i++)fins.add(box(7,0.2,4,V(0,-i*0.42,0),DM.cast));g.add(fins);bolt.visible=true;CAM=[[-1.5,2.5,5],[0.6,0.6,0]]}
+ const T={read:[['Insulator nose: read its colour',V(0.16,0.25,0)],['Centre electrode',V(0,-0.25,0)],['Side (earth) electrode',V(0.55,-0.1,0)]],
+  gap:[['Gap 0.7–0.8 mm',V(0.1,-0.35,0.1)],['Bend only this electrode',V(0.55,-0.1,0)]],
+  brush:[['Wire brush',V(0,0.1,0.6)],['Clean to bare metal',V(0,-0.3,0)]],
+  out:[['Plug spanner',V(1.05,2.2,0)],['Sealing washer',V(0.72,1.95,0)],['Threads go into the alloy head',V(0,0.6,1.6)]],
+  in:[['Hand-tight first',V(1.05,2.2,0)],['Then ¼ turn (½ with a new washer)',V(0,3.9,0)]],
+  spark:[['Plug body earthed on the fins',V(-0.5,0.75,0)],['Spark jumps here',V(1.33,0.75,0)]]};
+ const cols=[[0xc79a55,'Tan or light brown: mixture and heat are right.'],[0x1d1a18,'Black and sooty: running rich. Check the air filter, choke and float level.'],[0xece9e2,'White or blistered: running lean or hot. Check for air leaks; stop riding hard.']];
+ return {cam:CAM?CAM[0]:[2.2,-0.1,3],tgt:CAM?CAM[1]:[0.2,-0.15,0],tags:T[m],up(t){
+  if(m==='read'){const k=Math.floor(t/3.2)%3;dep.color.lerp(new THREE.Color(cols[k][0]),0.08);return cols[k][1]}
+  if(m==='gap'){fbg.visible=true;const p=sw(t,4);fbg.position.set(0.18,-0.345,1.6-p*2.4);return 'Slide the 0.75 mm blade between the electrodes: light drag. Tap or lever the side electrode to adjust.'}
+  if(m==='brush'){brush.visible=true;brush.position.set(0.1,-0.05+Math.sin(t*9)*0.08,0.55+Math.sin(t*4.5)*0.35);brush.rotation.y=PI/2;const c=clamp01(t/6);dep.color.setRGB(0.11+c*0.67,0.1+c*0.5,0.09+c*0.24);return c<1?'Brush across the electrodes; scrape the nose gently.':'Clean: blow it dry before refitting.'}
+  if(m==='out'||m==='in'){const p=(t%6)/5,e=ease(m==='out'?p:1-p);P.position.y=-2.0+e*2.6;P.rotation.y=-e*PI*7;sock.position.y=P.position.y+1.9;sock.rotation.y=P.rotation.y;
+   if(m==='out')return 'Keep the spanner square on the hex; turn anticlockwise and lift the plug out.';return p<0.6?'Start it by hand so it cannot cross-thread.':'Seat it, then tighten ¼ turn more (½ turn with a new washer).'}
+  if(m==='spark'){bolt.visible=(Math.sin(t*23)>0.3)&&(t%1.4<0.9);return 'Kick the engine over: a fat blue spark means the ignition works. Thin and orange means weak.'}
+ }};
+};
+
+DS.adjuster=(g,m)=>{
+ g.add(toZ(cyl(3.2,3.2,0.45,null,V(0,0,0),DM.polish,64)));
+ const rim=mesh(new THREE.TorusGeometry(3.2,0.12,12,64),DM.polish,V(0,0,0.2));g.add(rim);
+ for(let k=0;k<8;k++){const a=k/8*TAU;g.add(at(toZ(slotHead(0.2,0.16)),Math.cos(a)*2.75,Math.sin(a)*2.75,0.28))}
+ g.add(toZ(cyl(1.0,1.1,0.45,null,V(0,0,0.42),DM.polish,40)));
+ const scr=at(toZ(grp()),0,0,0.75);const si=grp(at(thr(0.3,1.6,0.14),0,0.3,0),box(0.62,0.12,0.14,V(0,1.1,0),DM.dark));scr.add(si);g.add(scr);
+ const ln=at(toZ(hexNut(1.0,0.4,0.3)),0,0,0.9);g.add(ln);
+ const sp=spanner(1.0);const spg=at(grp(sp),0,0,0.9);spg.rotation.x=PI/2;g.add(spg);
+ const dr=driver();const drg=at(grp(dr),0,0,1.85);drg.rotation.x=PI/2;g.add(drg);
+ const arr=arrow(1.4);arr.position.z=1.3;g.add(arr);
+ const T={loosen:[['Lock-nut',V(0.5,0.4,0.9)],['Adjusting screw',V(0,0,1.8)]],set:[['Adjusting screw',V(0,0,1.8)],['Lock-nut (loose)',V(0.5,0.4,0.9)]],lock:[['Hold the screw still',V(0,0,2.6)],['Tighten the lock-nut',V(0.5,0.4,0.9)]]};
+ return {cam:[3.4,2.8,7.5],tgt:[0,0,1],tags:T[m],up(t){
+  spg.visible=m!=='set';drg.visible=m!=='loosen';
+  if(m==='loosen'){const a=sw(t,2.4)*1.0;spg.rotation.y=a;ln.rotation.y=a;arr.scale.x=1;return 'Hold the screw with a screwdriver and turn the lock-nut anticlockwise to free it.'}
+  if(m==='set'){const p=t%8;let a,h;if(p<4){a=-ease(p/4)*PI*2.5;h='Turn the screw in gently until you feel it touch the push-rod. Stop there.'}else if(p<5){a=-PI*2.5;h='It has touched: do not force it.'}else{a=-PI*2.5+ease((p-5)/2)*PI/2;h='Back it off ¼ to ½ turn. This gap is the clutch free play.'}
+   si.rotation.y=a;si.position.y=-a*0.03;dr.rotation.y=a;drg.position.z=1.85-a*0.03*-1;arr.scale.x=p<5?-1:1;return h}
+  if(m==='lock'){const a=-sw(t,2.4)*1.0;spg.rotation.y=a;ln.rotation.y=a;arr.scale.x=-1;return 'Keep the screwdriver still so the setting cannot move, and tighten the lock-nut.'}
+ }};
+};
+
+DS.barrel=(g,m)=>{
+ g.add(cyl(0.42,0.42,8,'x',V(-1.5,0,0),DM.chrome,32));
+ const grip=cyl(0.62,0.62,3.2,'x',V(-3.7,0,0),DM.rubber,32);g.add(grip);for(let k=0;k<10;k++)g.add(cyl(0.65,0.65,0.08,'x',V(-5+k*0.3,0,0),DM.rubber,32));
+ g.add(cyl(0.68,0.68,0.9,'x',V(-1.4,0,0),DM.alloy,32),box(1.3,0.6,1.6,V(-1.3,0,1.0),DM.alloy));
+ const lv=at(grp(),-1.6,0,1.7);const ls=new THREE.Shape();ls.moveTo(0,-0.2);ls.quadraticCurveTo(-2.5,-0.35,-4.6,-0.08);ls.absarc(-4.6,0.08,0.18,-PI/2,PI/2,true);ls.quadraticCurveTo(-2.5,0.15,0,0.25);ls.closePath();
+ const lg=new THREE.ExtrudeGeometry(ls,{depth:0.3,bevelEnabled:true,bevelThickness:0.05,bevelSize:0.05,bevelSegments:2});lg.rotateX(PI/2);lv.add(mesh(lg,DM.chrome));lv.add(cyl(0.18,0.18,0.5,null,V(0,0,0),DM.zinc));g.add(lv);
+ const bar=at(toX(grp(thr(0.3,1.2,0.1,DM.alloy),cyl(0.38,0.38,0.5,null,V(0,0.4,0),DM.alloy,20))),-0.2,0,1.2);g.add(bar);
+ for(let k=0;k<16;k++){const a=k/16*TAU;bar.children[1].add(box(0.05,0.5,0.06,V(Math.cos(a)*0.39,0,Math.sin(a)*0.39),DM.alloy))}
+ const lk=at(toX(cyl(0.48,0.48,0.22,null,null,DM.zinc,6)),-0.55,0,1.2);g.add(lk);
+ g.add(tube([V(0.3,0,1.2),V(1.8,0.3,1.3),V(3.2,-0.4,0.6),V(4.2,-2.0,0)],0.14,DM.rubber,false,40));
+ const fp=arrow(4.3,0.22);fp.rotation.x=-PI/2;fp.position.set(-1.6,0.5,1.7);fp.rotation.z=PI-0.05;g.add(fp);
+ const T={slack:[['Cable adjuster',bar],['Lock-ring',lk]],clutch:[['Free play: 10–20 mm here',V(-6.0,0.3,1.9)],['Adjuster',bar],['Lock-ring',lk]],brake:[['Lever firms up before halfway',V(-6.0,0.3,1.9)],['Adjuster',bar]]};
+ return {cam:[-1.5,7.5,7.5],tgt:[-2,0,1],tags:T[m],up(t){
+  if(m==='slack'){const a=ease(clamp01((t%5)/3));bar.rotation.x=a*PI*4;bar.position.x=-0.2+a*0.3;lv.rotation.y=0;return 'Screw the adjuster fully in: the cable goes slack, so the engine end can be set without tension.'}
+  if(m==='clutch'){const p=t%5;let a;if(p<1){a=-ease(p)*0.12}else if(p<2.6){a=-0.12-ease((p-1)/1.6)*0.4}else a=-0.52+ease((p-2.6)/2)*0.52;lv.rotation.y=-a;return p<1?'First part of the pull is free play: no resistance.':p<2.6?'Then you feel the clutch springs. Set 10–20 mm of free play at the lever tip.':'Lock the ring against the lever body.'}
+  if(m==='brake'){const p=t%4;const a=p<2?ease(p/2)*0.4:0.4-ease((p-2)/2)*0.4;lv.rotation.y=a;return 'Pull the lever: it should go firm before it travels halfway. Turn the adjuster out to take up slack.'}
+ }};
+};
+
+DS.chain=(g,m)=>{
+ const N=18,pitch=1.0;const rollers=[],plates=[];
+ const ps=new THREE.Shape();ps.moveTo(-0.5,0.4);ps.quadraticCurveTo(0,0.25,0.5,0.4);ps.absarc(0.5,0,0.4,PI/2,-PI/2,true);ps.quadraticCurveTo(0,-0.25,-0.5,-0.4);ps.absarc(-0.5,0,0.4,-PI/2,PI/2,true);
+ [-0.5,0.5].forEach(x=>{const h=new THREE.Path();h.absarc(x,0,0.13,0,TAU,true);ps.holes.push(h)});
+ const pg=new THREE.ExtrudeGeometry(ps,{depth:0.08,bevelEnabled:true,bevelThickness:0.02,bevelSize:0.02,bevelSegments:1,curveSegments:16});pg.translate(0,0,-0.04);
+ for(let i=0;i<N;i++){const r=grp(toZ(cyl(0.3,0.3,0.6,null,null,DM.dsteel,24)),toZ(cyl(0.13,0.13,1.12,null,null,DM.chrome,12)));g.add(r);rollers.push(r)}
+ for(let i=0;i<N-1;i++){const z=i%2?0.46:0.36,mt=i%2?DM.steel:DM.dsteel;const a=mesh(pg,mt),b=mesh(pg,mt);a.userData.z=z;b.userData.z=-z;g.add(a,b);plates.push([a,b])}
+ const rt=ctex(128,512,(x,W,H)=>{x.fillStyle='#f4f2ea';x.fillRect(0,0,W,H);x.fillStyle='#111';x.font='600 30px Inter,Arial';for(let k=0;k<=50;k++){const y=H-20-k*(H-40)/50;const l=k%10===0?60:k%5===0?42:26;x.fillRect(0,y,l,3);if(k%10===0)x.fillText(String(k),70,y+10)}});
+ const ruler=mesh(new THREE.PlaneGeometry(0.9,3.6),new THREE.MeshBasicMaterial({map:rt,toneMapped:false}),V(0.9,-1.4,-0.2));g.add(ruler);
+ const finger=sph(0.35,null,[1,1.3,1],M('#d9a383',0,0.6));g.add(finger);finger.visible=false;
+ const marker=box(1.4,0.05,0.05,null,DM.arrow);g.add(marker);
+ return {cam:[1,1,14],tgt:[0,-0.8,0],tags:[['Roller',rollers[3]],['Ruler at mid-point',V(0.9,0.2,-0.2)]],up(t){
+  let A,s=0,h;
+  if(m==='slack'){A=0.2+1.6*sw(t,3);h=`Push up, then down, at the mid-point: total movement about 20–25 mm. Now: ${Math.round(8+A*10)} mm.`;finger.visible=true}
+  else{s=(t*0.5)%1;A=0.5+0.4*Math.sin(t*0.6);h=A<0.4?'Tight spot: measure the slack here.':'Turn the wheel slowly and watch the chain: stop where it is tightest.'}
+  const y=x=>-A*Math.cos(PI*x/(N*pitch))+A*0.15;
+  const xs=rollers.map((r,i)=>(i-N/2+0.5+s)*pitch);
+  rollers.forEach((r,i)=>r.position.set(xs[i],y(xs[i]),0));
+  plates.forEach((p,i)=>{const x0=xs[i],x1=xs[i+1],y0=y(x0),y1=y(x1);p.forEach(o=>{o.position.set((x0+x1)/2,(y0+y1)/2,o.userData.z);o.rotation.z=Math.atan2(y1-y0,x1-x0)})});
+  finger.position.set(0,y(0)-0.75,0);marker.position.set(0.9,y(0)-0.31,-0.15);
+  return h;
+ }};
+};
+
+DS.axle=(g,m)=>{
+ g.add(box(9,1.5,0.9,V(-1,0,0),DM.black),box(3.4,0.6,0.94,V(1.2,0,0),DM.dark),box(0.4,1.9,1.3,V(3.6,0,0),DM.black));
+ for(let k=0;k<7;k++)g.add(box(0.05,k%3===0?0.35:0.22,0.04,V(-0.4+k*0.45,0.62,0.47),M('#f0f0f0',0,0.5)));
+ const blk=grp(box(1.0,1.2,1.3,null,DM.zinc),toZ(cyl(0.28,0.28,3,null,null,DM.steel,24)),toZ(cyl(0.75,0.75,0.12,null,V(0,0,0.73),DM.steel,32)),at(toZ(thr(0.28,0.7,0.12)),0,0,1.4),mesh(new THREE.ConeGeometry(0.14,0.3,3),DM.arrow,V(0,0.95,0.5)));
+ blk.children[4].rotation.z=PI;
+ const nut=at(toZ(hexNut(1.2,0.6,0.28)),0,0,1.05);blk.add(nut);g.add(blk);
+ const bolt=at(grp(toX(thr(0.18,3.0,0.1)),at(toX(hexNut(0.7,0.4,0)),1.55,0,0)),2.5,0,0);g.add(bolt);
+ const lnut=at(toX(hexNut(0.7,0.3,0.18)),3.95,0,0);g.add(lnut);
+ const sp=spanner(1.2);const spg=grp(sp);spg.rotation.x=PI/2;g.add(spg);
+ const arr=arrow(1.5);g.add(arr);
+ const T={loosen:[['Axle nut',nut],['Swing arm end',V(-3,0.75,0.45)]],adjust:[['Adjuster bolt',V(4.05,0.35,0)],['Lock-nut',lnut],['Alignment marks',V(0.5,0.8,0.47)]],tighten:[['Axle nut',nut],['Recheck slack, then brake',V(-3,0.75,0.45)]]};
+ return {cam:[1.2,2.6,9.5],tgt:[1,0,0.4],tags:T[m],up(t){
+  let x=0.3;
+  if(m==='adjust'){x=0.1+0.9*ease(sw(t,6));bolt.rotation.x=x*40;spg.visible=false;arr.position.set(4.05,0,0);arr.rotation.set(0,PI/2,0);arr.scale.set(0.5,0.5,0.5)}
+  else{spg.visible=true;const a=(m==='loosen'?1:-1)*sw(t,2.4)*0.9;nut.rotation.y=a;spg.position.set(x,0,1.05);spg.rotation.set(PI/2,0,0);spg.rotateY(a+PI*0.75);arr.position.set(x,0,1.8);arr.rotation.set(0,0,0);arr.scale.set(m==='loosen'?1:-1,1,1)}
+  blk.position.x=x;bolt.position.x=2.5+ (x-0.3)*0.0;
+  return m==='loosen'?'Slacken the axle nut so the wheel can slide.':m==='adjust'?'Turn the adjuster: the axle slides back. Move both sides the same number of flats; the marks must match.':'Tighten the axle nut firmly. Then recheck the chain slack and re-set the rear brake.';
+ }};
+};
+
+DS.points=(g,m)=>{
+ g.add(toZ(cyl(3.2,3.2,0.2,null,V(0,0,-0.1),DM.alloy,64)));
+ const st=mesh(new THREE.TorusGeometry(3.35,0.28,12,64),DM.copper,V(0,0,-0.35));g.add(st);
+ const cs=new THREE.Shape();for(let i=0;i<=72;i++){const a=i/72*TAU,r=0.75+0.3*Math.max(0,Math.cos(a))**3;i?cs.lineTo(Math.cos(a)*r,Math.sin(a)*r):cs.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
+ const camM=mesh(new THREE.ExtrudeGeometry(cs,{depth:0.6,bevelEnabled:false}),DM.steel);camM.position.z=0.05;g.add(camM,toZ(cyl(0.3,0.3,0.9,null,V(0,0,0.4),DM.dsteel,20)));
+ const PV=V(-1.6,1.15,0.5);g.add(toZ(cyl(0.16,0.16,1.0,null,PV,DM.steel,16)));
+ const arm=at(grp(box(3.15,0.18,0.35,V(1.55,0.2,0),DM.steel),box(0.3,0.6,0.35,V(1.6,-0.09,0),DM.fibre),cyl(0.13,0.13,0.1,null,V(3.0,0.05,0),DM.chrome,16)),PV.x,PV.y,PV.z);g.add(arm);
+ g.add(box(0.9,0.28,0.5,V(1.4,0.86,0.4),DM.steel),cyl(0.13,0.13,0.16,null,V(1.4,1.07,0.5),DM.chrome,16));
+ g.add(at(toZ(slotHead(0.2,0.14)),0.75,0.86,0.72));
+ g.add(tube([V(-1.4,1.55,0.5),V(-0.6,2.1,0.5),V(0.6,2.0,0.5),V(1.2,1.6,0.5)],0.05,DM.steel,false,30));
+ const fb=feeler('0.45 mm');fb.position.set(1.4,1.2,2.3);fb.rotation.y=PI/2;g.add(fb);fb.visible=false;
+ const lampM=M('#fff6d8',0,0.2,{emissive:'#ffc85a',emissiveIntensity:0});
+ const lamp=grp(sph(0.35,V(3.4,-2.0,0.6),null,lampM),cyl(0.2,0.2,0.35,null,V(3.4,-2.45,0.6),DM.brass));g.add(lamp);
+ g.add(tube([V(3.4,-2.6,0.6),V(3.2,-1,1),V(1.8,0.8,0.8),V(1.4,0.9,0.6)],0.04,M('#d22',0.1,0.5),false,30),tube([V(3.5,-2.6,0.6),V(2.6,-2.6,0.2),V(2.4,-2.2,0.05)],0.04,M('#222',0.1,0.5),false,20));
+ lamp.visible=m==='timing';
+ const lift=th=>{const a=PI/2-th;return 0.3*Math.max(0,Math.cos(a))**3};
+ const T={spin:[['Cam',V(0.9,0,0.4)],['Fibre heel',V(0,0.85,0.5)],['Contacts',V(1.4,1.25,0.5)],['Pivot',PV]],gap:[['0.45 mm gap',V(1.4,1.25,0.6)],['Fixing screw',V(0.75,0.86,0.75)]],timing:[['Test lamp',V(3.4,-2.0,0.6)],['Contacts',V(1.4,1.25,0.5)]]};
+ return {cam:[1.0,0.6,11],tgt:[0.6,0.3,0],tags:T[m],up(t){
+  let th;
+  if(m==='gap'){th=Math.min(PI/2,t*1.2);fb.visible=t>1.4;fb.position.x=1.4;fb.position.z=2.6-Math.min(1,(t-1.4)/1.5)*1.6+Math.sin(t*3)*0.08;fb.position.y=1.16+0.12}
+  else th=t*(m==='timing'?0.7:1.4);
+  camM.rotation.z=th;const L=lift(th%TAU);arm.rotation.z=L/1.6;
+  const open=L>0.03;lampM.emissiveIntensity=m==='timing'&&open?2.2:0;
+  if(m==='spin')return 'The cam pushes the heel, the contacts open, and the coil fires. Look at the contact faces: light pitting can be filed; craters mean replace.';
+  if(m==='gap')return t<1.4?'Turn the engine until the heel is on the top of the cam: points fully open.':'0.45 mm feeler: slides through with light drag. Adjust, then tighten the fixing screw.';
+  return open?'Lamp ON: the points have just opened. This is the instant of the spark.':'Lamp off: points closed. Turn the engine forwards slowly.';
+ }};
+};
+
+DS.head=(g,m)=>{
+ g.add(box(5,0.5,5,V(0,0,0),DM.cast));
+ for(let i=0;i<6;i++){g.add(box(3.0,0.16,5,V(0,0.4+i*0.32,0),DM.cast),box(5,0.16,3.0,V(0,0.4+i*0.32,0),DM.cast))}
+ g.add(cyl(0.9,1.0,2.4,null,V(0,1.2,0),DM.cast,32),at(hexNut(1.2,0.5,0,DM.steel),0,2.6,0),cyl(0.42,0.38,1.6,null,V(0,3.6,0),DM.ceramic,24));
+ const pos=[[-1,-1],[1,1],[1,-1],[-1,1]].map(p=>V(p[0]*1.95,0.5,p[1]*1.95));
+ const nuts=pos.map(p=>{g.add(cyl(0.55,0.55,0.25,null,V(p.x,0.35,p.z),DM.cast,24),at(thr(0.2,1.4,0.11),p.x,0.9,p.z));const n=at(hexNut(0.8,0.5,0.2),p.x,0.75,p.z);g.add(n);return n});
+ const wr=grp(cyl(0.55,0.55,1.0,null,V(0,0.5,0),DM.chrome,6),cyl(0.12,0.12,2.2,null,V(0,2.1,0),DM.chrome),rod(V(-1.4,3.2,0),V(1.4,3.2,0),0.12,DM.chrome));g.add(wr);
+ return {cam:[5.5,7.5,7.5],tgt:[0,1,0],tags:nuts.map((n,i)=>[String(i+1),n]),up(t){
+  const k=Math.floor(t/1.6)%4,p=(t%1.6)/1.6,lap=Math.floor(t/6.4)%4;
+  nuts.forEach((n,i)=>{const done=lap+(i<k?1:0)+(i===k?ease(p):0);const r=m==='off'?Math.min(4,done)*0.12:Math.max(0,4-done)*0.12;n.position.y=0.75+r;n.rotation.y=(m==='off'?1:-1)*done*PI*0.6});
+  wr.position.set(pos[k].x,0.75+nuts[k].position.y-0.75,pos[k].z);wr.rotation.y=nuts[k].rotation.y;
+  return m==='off'?`Nut ${k+1}: loosen a little. Work in a cross pattern (1-2-3-4), round and round, until all are free.`:`Nut ${k+1}: tighten a little. Same cross pattern, evenly. Re-tighten after the first heat cycle.`;
+ }};
+};
+
+DS.baffle=(g,m)=>{
+ const og=new THREE.CylinderGeometry(1.2,1.2,8,48,1,true,PI*0.15,PI*1.35);g.add(toX(mesh(og,M('#e8ebee',1,0.08,{side:THREE.DoubleSide}))));
+ g.add(at(toX(mesh(new THREE.TorusGeometry(1.2,0.08,8,48),DM.chrome)),4,0,0));g.children[1].rotation.set(0,PI/2,0);
+ const dot=ctex(256,256,(x,W,H)=>{x.fillStyle='#bfc4c9';x.fillRect(0,0,W,H);x.fillStyle='#111';for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.beginPath();x.arc(32+i*64,32+j*64,13,0,TAU);x.fill()}});
+ dot.wrapS=dot.wrapT=THREE.RepeatWrapping;dot.repeat.set(6,10);
+ const bm=new THREE.MeshStandardMaterial({map:dot,metalness:0.6,roughness:0.5,color:'#2a2522'});
+ const baf=grp(toX(cyl(0.6,0.6,6.5,null,null,bm,32)),toX(cyl(0.95,0.95,0.15,null,V(3.3,0,0),DM.steel,32)));g.add(baf);
+ const bolt=grp(toX(hexNut(0.55,0.35,0)),at(toX(thr(0.14,0.9,0.08)),-0.5,0,0));bolt.position.set(3.75,0.6,0);g.add(bolt);
+ const brush=grp(box(0.4,0.3,2.6,V(0,0.9,0),DM.wood),box(0.5,0.35,0.9,V(0,0.55,0),M('#8a6a2a',0.7,0.9)));g.add(brush);brush.visible=false;
+ return {cam:[4,4.5,11],tgt:[3,0,0],tags:[['Baffle',V(1,0.6,0.6)],['Retaining bolt',bolt],['Carbon',V(-1,-0.6,0.6)]],up(t){
+  const p=t%11;
+  const b=ease(clamp01(p/2));bolt.position.x=3.75+b*1.6;bolt.rotation.x=b*PI*6;bolt.visible=p<2.6;
+  const s=ease(clamp01((p-2.2)/2.6));baf.position.x=s*6.5;
+  const c=clamp01((p-5)/3);bm.color.setRGB(0.16+c*0.84,0.14+c*0.86,0.13+c*0.87);
+  brush.visible=p>5&&p<8.3;brush.position.set(6.5+Math.sin(t*6)*2.5,0.1,0);
+  return p<2.2?'Undo the retaining bolt at the tail.':p<5?'Pull the baffle out of the silencer.':p<8.3?'Burn off or wire-brush the carbon until the holes are clear.':'Clean baffle: refit with the bolt tight. Top speed usually comes straight back.';
+ }};
+};
+
+DS.piston=(g,m)=>{
+ g.add(mesh(new THREE.CylinderGeometry(2.25,2.25,1.6,48,1,true),M('#4a4c50',0.6,0.5,{side:THREE.DoubleSide}),V(0,0.1,0)));
+ g.add(mesh(new THREE.TorusGeometry(2.25,0.12,10,48),DM.dsteel,V(0,0.9,0)));g.children[1].rotation.x=PI/2;
+ g.add(cyl(2.15,2.15,1.6,null,V(0,-0.2,0),DM.alloy,48));
+ const carb=M('#1b1715',0,0.95);
+ const ring=mesh(new THREE.RingGeometry(1.85,2.12,48),carb,V(0,0.61,0));ring.rotation.x=-PI/2;g.add(ring);
+ const disc=mesh(new THREE.CircleGeometry(1.85,48),carb,V(0,0.615,0));disc.rotation.x=-PI/2;g.add(disc);
+ const scr=grp(box(0.5,0.16,4.5,V(0,0,2.25),DM.wood),box(0.9,0.1,0.4,V(0,-0.03,0),DM.wood));g.add(scr);
+ return {cam:[4,5.5,6],tgt:[0,0.4,0],tags:[['Carbon',V(0,0.62,0)],['Leave this ring',V(2.0,0.62,0)],['Wooden scraper',V(0,0.8,3)]],up(t){
+  const p=t%8,e=clamp01(p/5.5);disc.scale.setScalar(Math.max(0.001,1-e));
+  scr.position.set(Math.sin(t*5)*1.2*(1-e*0.5),0.72,1.0-e*1.2);scr.rotation.y=Math.sin(t*2)*0.3;
+  return e<1?'Scrape with wood or plastic, never steel on alloy. Keep grit out of the bore.':'Leave a thin ring of carbon at the edge: it helps the top ring seal.';
+ }};
+};
+
+DS.bulb=(g,m)=>{
+ const pts=[[0.55,0],[0.55,0.8],[0.9,1.3],[1.3,2.0],[1.32,2.4],[1.15,3.0],[0.7,3.35],[0,3.45]].map(p=>new THREE.Vector2(p[0],p[1]));
+ g.add(mesh(new THREE.LatheGeometry(pts,48),DM.glass));
+ const lab=ctex(512,128,(x,W,H)=>{x.fillStyle='#c9a13b';x.fillRect(0,0,W,H);x.fillStyle='#2b1d00';x.font='700 54px Inter,Arial';x.fillText('6V  35/35W',40,82);x.fillText('6V  35/35W',300,82)});
+ g.add(cyl(0.6,0.6,1.2,null,V(0,-0.6,0),new THREE.MeshStandardMaterial({map:lab,metalness:0.8,roughness:0.35}),48));
+ g.add(at(toX(cyl(0.12,0.12,0.3,null,null,DM.brass)),0.7,-0.35,0),at(toX(cyl(0.12,0.12,0.3,null,null,DM.brass)),-0.7,-0.6,0));
+ g.add(cyl(0.18,0.2,0.08,null,V(0.25,-1.22,0),M('#b0b0b0',1,0.4)),cyl(0.18,0.2,0.08,null,V(-0.25,-1.22,0),M('#b0b0b0',1,0.4)));
+ const hiM=M('#e8d8b0',0.5,0.4,{emissive:'#ffd27a',emissiveIntensity:0}),loM=M('#e8d8b0',0.5,0.4,{emissive:'#ffd27a',emissiveIntensity:0});
+ const coil=(y,z,mm)=>{const p=[];for(let i=0;i<=80;i++){const a=i/80*TAU*10;p.push(V(-0.45+i/80*0.9,y+Math.cos(a)*0.07,z+Math.sin(a)*0.07))}return tube(p,0.018,mm,false,160)};
+ g.add(coil(2.3,0.2,hiM),coil(1.95,-0.25,loM));
+ [[-0.45,2.3,0.2],[0.45,2.3,0.2],[-0.45,1.95,-0.25],[0.45,1.95,-0.25]].forEach(p=>g.add(rod(V(p[0]*0.6,0.2,p[2]*0.5),V(p[0],p[1],p[2]),0.025,DM.steel,6)));
+ g.add(cyl(0.12,0.3,0.5,null,V(0,1.4,-0.25),DM.steel,24));
+ const pl=new THREE.PointLight('#ffd27a',0,6);pl.position.set(0,2.1,0);g.add(pl);
+ return {cam:[3.2,2.6,5.4],tgt:[0,1.1,0],tags:[['Main-beam filament',V(0,2.3,0.2)],['Dip filament',V(0,1.95,-0.25)],['Read the voltage here: 6 V',V(0.6,-0.6,0)],['Offset pins: fits one way',V(0.85,-0.35,0)]],up(t){
+  g.rotation.y=Math.sin(t*0.5)*0.6;const hi=Math.floor(t/2.5)%2===0;hiM.emissiveIntensity=hi?2.2:0;loM.emissiveIntensity=hi?0:2.2;pl.intensity=1.4;
+  return (hi?'Main beam lit. ':'Dip lit. ')+'Twin filament, 6 V. A 12 V bulb on this bike glows dull orange.';
+ }};
+};
+
+DS.battery=(g,m)=>{
+ g.add(box(3.4,2.4,1.8,V(0,1.2,0),new THREE.MeshPhysicalMaterial({color:'#e9e4d6',roughness:0.4,transparent:true,opacity:0.6})));
+ g.add(box(3.2,1.7,1.6,V(0,0.95,0),M('#7fa6c8',0.1,0.1,{transparent:true,opacity:0.5})));
+ g.add(box(3.42,0.04,0.02,V(0,2.05,0.91),M('#b3121a')),box(3.42,0.04,0.02,V(0,1.45,0.91),M('#b3121a')));
+ g.add(box(3.5,0.3,1.9,V(0,2.55,0),DM.black));[-1,0,1].forEach(x=>g.add(cyl(0.22,0.22,0.2,null,V(x,2.78,0),DM.black,16)));
+ g.add(cyl(0.22,0.25,0.5,null,V(-1.45,2.9,0),M('#8a8d90',0.8,0.5)),cyl(0.28,0.28,0.06,null,V(-1.45,2.72,0),M('#c0161c')),cyl(0.22,0.25,0.5,null,V(1.45,2.9,0),M('#8a8d90',0.8,0.5)),cyl(0.28,0.28,0.06,null,V(1.45,2.72,0),DM.black));
+ const crust=grp();for(let i=0;i<14;i++)crust.add(sph(0.08+Math.random()*0.07,V(-1.45+(Math.random()-0.5)*0.55,2.75+Math.random()*0.35,(Math.random()-0.5)*0.55),null,M('#cfe3d2',0,0.9)));g.add(crust);crust.visible=m==='clean';
+ let val='6.32',lv=null;
+ const lcd=ctex(256,128,(x,W,H)=>{x.fillStyle='#b9c7a4';x.fillRect(0,0,W,H);x.fillStyle='#111';x.font='700 80px Inter,Arial';x.textAlign='right';x.fillText(val,200,96);x.font='600 34px Inter';x.fillText('V',240,96)});
+ const meter=grp(box(2.0,3.4,0.6,null,DM.yellow),box(1.7,2.9,0.05,V(0,-0.1,0.31),DM.black),mesh(new THREE.PlaneGeometry(1.4,0.7),new THREE.MeshBasicMaterial({map:lcd,toneMapped:false}),V(0,0.9,0.34)),toZ(cyl(0.45,0.45,0.15,null,V(0,-0.4,0.38),M('#333',0.3,0.5),24)));
+ meter.position.set(4.2,1.7,0.6);meter.rotation.y=-0.3;g.add(meter);
+ g.add(tube([V(3.9,0,0.9),V(2.6,-0.6,1.2),V(-0.5,3.8,0.8),V(-1.45,3.25,0)],0.06,M('#c0161c',0.1,0.5),false,50),tube([V(4.4,0,0.9),V(3.2,-0.4,1.0),V(2.2,3.9,0.6),V(1.45,3.25,0)],0.06,M('#222',0.1,0.5),false,50));
+ const brush=grp(box(0.3,2.2,0.35,V(0,1.1,0),DM.wood),box(0.6,0.35,0.45,V(0,0,0),M('#8a6a2a',0.7,0.9)));g.add(brush);brush.visible=m==='clean';
+ const T={rest:[['Positive (+)',V(-1.45,3.15,0)],['Upper level line',V(1.2,2.05,0.9)],['Lower level line',V(1.2,1.45,0.9)]],charge:[['Meter reading',V(4.2,2.6,0.9)],['Positive (+)',V(-1.45,3.15,0)]],clean:[['Corrosion',V(-1.45,3.2,0)],['Earth (−) to frame',V(1.45,3.15,0)]]};
+ return {cam:[2.5,4.5,10],tgt:[1.4,1.6,0],tags:T[m],up(t){
+  let h;
+  if(m==='rest'){val='6.32';h='Engine off: about 6.3 V means charged. Top up with distilled water between the lines.'}
+  else if(m==='charge'){const v=6.3+0.85*sw(t,6);val=v.toFixed(2);h=v>6.9?'Brisk revs: volts rise to about 7. The generator is charging.':'Idle: around 6.3 V. Raise the revs and watch: no rise means no charge.'}
+  else{const c=clamp01(t/5);crust.children.forEach((s,i)=>s.scale.setScalar(Math.max(0.01,1-c*1.2+i*0.01)));brush.position.set(-1.45+Math.sin(t*9)*0.25,3.2,Math.cos(t*7)*0.2);val=c<1?'5.9':'6.32';h=c<1?'Scrub the terminals and earth tag to bright metal.':'Clean metal: full voltage reaches the lights. Smear with petroleum jelly.'}
+  if(val!==lv){lv=val;lcd.userData.draw(lcd.userData.x,256,128);lcd.needsUpdate=true}
+  return h;
+ }};
+};
+
+DS.tap=(g,m)=>{
+ g.add(box(6,0.5,4,V(0,3.25,0),new THREE.MeshPhysicalMaterial({color:'#6a0f1c',roughness:0.35,clearcoat:1,transparent:true,opacity:0.55})));
+ const tp=grp(box(1.1,1.4,1.0,V(0,1.9,0),DM.alloy),at(hexNut(1.3,0.4,0.35),0,2.8,0),cyl(0.15,0.15,0.9,null,V(0,0.85,0),DM.alloy,16));
+ const lev=at(grp(box(0.25,1.4,0.15,V(0,0.45,0),DM.black),toZ(cyl(0.22,0.22,0.2,null,null,DM.alloy,20)),sph(0.17,V(0,1.15,0),null,DM.black)),0,1.9,0.6);tp.add(lev);
+ const flt=grp(mesh(new THREE.CylinderGeometry(0.34,0.34,2.0,20,8,true),new THREE.MeshStandardMaterial({color:'#c9a13b',metalness:1,roughness:0.4,wireframe:true}),V(0,4.0,0)),cyl(0.1,0.1,2.0,null,V(0,4.0,0),DM.brass,10),at(thr(0.3,0.5,0.08),0,3.1,0));tp.add(flt);
+ const deb=grp();for(let i=0;i<10;i++)deb.add(box(0.08,0.06,0.08,V((Math.random()-0.5)*0.6,3.2+Math.random()*1.6,(Math.random()-0.5)*0.6),M('#7a3d14',0,0.9)));tp.add(deb);
+ g.add(tp);
+ g.add(tube([V(0,0.4,0),V(0,-0.5,0.2),V(0.3,-1.3,0.3),V(0.3,-1.7,0.3)],0.14,DM.fuel,false,30));
+ g.add(mesh(new THREE.CylinderGeometry(0.9,0.9,2.0,32,1,true),DM.glass,V(0.3,-3.0,0.3)),cyl(0.9,0.9,0.05,null,V(0.3,-4.0,0.3),DM.glass));
+ const lvl=cyl(0.86,0.86,1,null,V(0.3,-3.95,0.3),DM.fuel,32);g.add(lvl);
+ const drip=drops(g,6,V(0.3,-1.8,0.3),2.0,DM.fuel,0.08);
+ const T={flow:[['Tap lever: ON',lev],['Steady stream, not drips',V(0.3,-2.3,0.3)]],clean:[['Gauze filter',V(0,4.6,0)],['Rust and dirt',V(0.3,3.4,0.3)]]};
+ return {cam:[5.5,2.5,8.5],tgt:[0,0.6,0],tags:T[m],up(t){
+  if(m==='flow'){const on=t>1;lev.rotation.z=on?0:PI/2*(1-t);drip(t,on,1.2);const f=clamp01((t-1)/12);lvl.scale.y=0.05+f*1.6;lvl.position.y=-3.97+lvl.scale.y*0.5;deb.visible=false;return on?'Tap ON: fuel should run in a steady stream. Drips mean a blocked filter or cap vent.':'Pipe off at the carb, into a jar. Turn the tap on.'}
+  const e=ease(clamp01(t/3));tp.position.y=-e*2.6;tp.rotation.y=-e*PI*3;lvl.scale.y=0.01;drip(t,false);
+  deb.children.forEach((d,i)=>{d.position.y-= t>3.5? 0.02*(1+i%3):0});
+  return t<3?'Drain the tank, then unscrew the tap.':'Wash the gauze in clean petrol until no rust or dirt remains.';
+ }};
+};
+
+DS.brake=(g,m)=>{
+ g.add(toZ(cyl(3,3,0.6,null,V(0,0,-0.3),DM.alloy,64)));for(let k=0;k<12;k++){const a=k/12*TAU;g.add(box(0.12,0.9,0.7,V(Math.cos(a)*2.6,Math.sin(a)*2.6,-0.3),DM.alloy))}
+ const PV=V(0,2.0,0.3);g.add(toZ(cyl(0.3,0.3,0.6,null,PV,DM.zinc,20)));
+ const arm=at(grp(box(0.45,2.4,0.3,V(0,1.2,0),DM.black),toZ(cyl(0.24,0.24,0.5,null,V(0,2.3,0.1),DM.zinc,20))),PV.x,PV.y,PV.z);g.add(arm);
+ g.add(toX(cyl(0.08,0.08,8,null,V(4.3,4.3,0.4),DM.steel,12)));
+ g.add(at(spring(0.22,1.6,10,0.04),1.3,4.3,0.4));g.children[g.children.length-1].rotation.z=-PI/2;
+ const wn=grp(toX(hexNut(0.5,0.45,0.1)),box(0.12,1.0,0.16,V(0,0.55,0),DM.zinc),box(0.12,1.0,0.16,V(0,-0.55,0),DM.zinc));wn.position.set(-0.6,4.3,0.4);g.add(wn);
+ g.add(at(toX(thr(0.08,0.9,0.06,DM.steel)),-0.8,4.3,0.4));
+ return {cam:[-3.5,4.5,9],tgt:[1.2,2.8,0],tags:[['Wing nut',wn],['Brake arm',V(0.2,3.2,0.3)],['Rod from the pedal',V(4,4.3,0.4)]],up(t){
+  const a=sw(t,4);wn.rotation.x=a*PI*3;wn.position.x=-0.6+a*0.25;arm.rotation.z=-a*0.12;
+  return 'Turn the wing nut in to take up slack: aim for about 20–25 mm of free play at the pedal. Then spin the wheel: no rubbing.';
+ }};
+};
+
+DS.drain=(g,m)=>{
+ g.add(box(6,2.4,4,V(0,1.2,0),DM.cast));for(let k=0;k<5;k++)g.add(box(6,0.14,0.18,V(0,0.1,-1.6+k*0.8),DM.cast));
+ g.add(cyl(0.6,0.6,0.3,null,V(0,-0.15,0),DM.cast,24));
+ const plug=grp(hexNut(0.9,0.5,0),at(thr(0.3,0.7,0.1),0,0.55,0),mesh(new THREE.TorusGeometry(0.42,0.05,8,24),DM.copper,V(0,0.27,0)));plug.children[2].rotation.x=PI/2;plug.position.y=-0.55;g.add(plug);
+ const lvl=at(toZ(hexNut(0.75,0.4,0)),1.6,1.6,2.25);g.add(lvl,toZ(cyl(0.35,0.35,0.05,null,V(1.6,1.6,2.02),DM.dark)));
+ g.add(toZ(cyl(0.4,0.4,0.05,null,V(-1.5,2.42,0.5),DM.dark)),cyl(0.45,0.45,0.4,null,V(-1.5,2.65,0.5),M('#2a2a2a',0.4,0.5)));
+ const fun=grp(mesh(new THREE.ConeGeometry(1.0,1.4,32,1,true),M('#ddd',0.1,0.4,{side:THREE.DoubleSide,transparent:true,opacity:0.8}),V(0,0.7,0)),cyl(0.12,0.12,0.8,null,V(0,-0.3,0),M('#ddd',0.1,0.4)));fun.rotation.x=PI;fun.position.set(-1.5,3.9,0.5);g.add(fun);
+ g.add(box(5,0.15,4,V(0,-3.1,0),DM.black));const pool=cyl(1.5,1.5,0.05,null,V(0,-3.0,0),DM.oil,32);g.add(pool);
+ const dropA=drops(g,8,V(0,-0.4,0),2.6,DM.oil,0.09),dropB=drops(g,6,V(-1.5,6.2,0.5),2.2,DM.oil,0.09),dropC=drops(g,4,V(1.6,1.6,2.35),1.4,DM.oil,0.07);
+ return {cam:[6,3.5,10],tgt:[0,0.5,0],tags:m==='drain'?[['Drain plug',V(0,-0.6,0)],['Sealing washer',V(0.42,-0.3,0)]]:[['Level plug (removed)',V(1.6,1.6,2.3)],['Filler',V(-1.5,2.65,0.5)]],up(t){
+  if(m==='drain'){const e=ease(clamp01(t/2.5));plug.position.set(e*2.2,-0.55-e*1.6,0);plug.rotation.y=e*PI*6;dropA(t,t>2.2,1.4);dropB(t,false);dropC(t,false);fun.visible=false;pool.scale.set(1,1,1);pool.scale.x=pool.scale.z=0.4+clamp01((t-2)/8)*0.8;return t<2.5?'Unscrew the drain plug (warm oil drains best).':'Let it drain fully. Clean the plug; renew the washer if flattened.'}
+  const p=t%9;lvl.position.z=2.25+0.9;lvl.position.y=1.6;dropA(t,false);dropB(t,p<6,1.2);dropC(t,p>5,1.4);fun.visible=true;
+  return p<5?'Pour in through the filler with the level plug out.':'Stop when oil just appears at the level hole, then refit the plug.';
+ }};
+};
+
+/* geometry helpers (all in world coords) */
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function mesh(g,m,p){const o=new THREE.Mesh(g,m);if(p)o.position.copy(p);return o}
+function cyl(r1,r2,h,axis,p,m,seg=24){const g=new THREE.CylinderGeometry(r1,r2,h,seg);if(axis==='x')g.rotateZ(Math.PI/2);if(axis==='z')g.rotateX(Math.PI/2);return mesh(g,m,p)}
+function box(w,h,d,p,m){return mesh(new THREE.BoxGeometry(w,h,d),m,p)}
+function sph(r,p,s,m){const o=mesh(new THREE.SphereGeometry(r,32,20),m,p);if(s)o.scale.set(...s);return o}
+function rod(a,b,r,m,seg=12){const d=b.clone().sub(a);const o=mesh(new THREE.CylinderGeometry(r,r,d.length(),seg),m,a.clone().add(b).multiplyScalar(0.5));o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return o}
+function tube(pts,r,m,closed=false,seg=80){const c=new THREE.CatmullRomCurve3(pts,closed);return mesh(new THREE.TubeGeometry(c,seg,r,10,closed),m)}
+
+/* part registry */
+const root=new THREE.Group();scene.add(root);
+const GR={};      // id -> group
+const pickables=[];
+function add(id,...objs){
+ let g=GR[id];
+ if(!g){g=new THREE.Group();g.userData.id=id;GR[id]=g;root.add(g)}
+ objs.forEach(o=>{g.add(o);o.traverse(m=>{if(m.isMesh){const pt=m.material===mat.paint;m.material=m.material.clone();m.userData.paint=pt;m.userData.part=id;m.userData.emi=m.material.emissive.clone();m.userData.ei=m.material.emissiveIntensity;m.userData.op=m.material.opacity;m.castShadow=true;m.receiveShadow=true;pickables.push(m)}})});
+ return g;
+}
+
+
+/* extrude a side profile (x,y points) into a rounded solid centred on z=0 */
+function slab(pts,w,bev,m,zc=0){const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));s.closePath();
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(0.001,w-2*bev),bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev,bevelSegments:6,curveSegments:24});g.translate(0,0,-(w-2*bev)/2+zc);return mesh(g,m)}
+function smooth(pts,n=12){const c=new THREE.CatmullRomCurve3(pts.map(p=>V(p[0],p[1],0)),true,'centripetal');return c.getPoints(pts.length*n).map(v=>[v.x,v.y])}
+
+/* ---- wheels ---- */
+function wheel(id,c,hubR){
+ const tyre=mesh(new THREE.TorusGeometry(0.288,0.045,18,72),mat.rubber,c);
+ const tread=[];for(let i=0;i<48;i++){const a=i/48*Math.PI*2;const b=box(0.012,0.03,0.07,V(c.x+Math.cos(a)*0.333,c.y+Math.sin(a)*0.333,c.z),mat.rubber);b.rotation.z=a;tread.push(b)}
+ const rim=mesh(new THREE.TorusGeometry(0.245,0.014,8,72),mat.chrome,c);
+ const hub=cyl(hubR,hubR,0.12,'z',c,mat.alloy,32),hc=cyl(hubR*0.45,hubR*0.45,0.15,'z',c,mat.chrome,20);
+ const sp=[];for(let i=0;i<36;i++){const a=i/36*Math.PI*2,s=i%2?1:-1;sp.push(rod(V(c.x+Math.cos(a)*hubR*0.8,c.y+Math.sin(a)*hubR*0.8,c.z+s*0.05),V(c.x+Math.cos(a+0.3)*0.24,c.y+Math.sin(a+0.3)*0.24,c.z),0.0025,mat.chrome,4))}
+ add(id,tyre,rim,hub,hc,...tread,...sp);
+}
+const FW=V(0.7,0.33,0),RW=V(-0.66,0.33,0);
+wheel('frontWheel',FW,0.095);wheel('rearWheel',RW,0.085);
+add('frontWheel',cyl(0.1,0.1,0.02,'z',V(FW.x,FW.y,0.07),mat.alloy,32));
+add('rearWheel',cyl(0.1,0.1,0.02,'z',V(RW.x,RW.y,-0.07),mat.alloy,32));
+// painted mudguards with chrome stays
+{const fg=mesh(new THREE.TorusGeometry(0.345,0.055,12,48,Math.PI*0.95),mat.paint,FW);fg.rotation.z=Math.PI*0.12;fg.scale.z=1.25;
+ add('fork',fg,...[-1,1].map(s=>rod(V(FW.x,FW.y,s*0.075),V(FW.x-0.25,FW.y+0.2,s*0.075),0.005,mat.chrome)),...[-1,1].map(s=>rod(V(FW.x,FW.y,s*0.075),V(FW.x+0.25,FW.y+0.2,s*0.075),0.005,mat.chrome)));
+ const rg=mesh(new THREE.TorusGeometry(0.35,0.06,12,48,Math.PI*0.72),mat.paint,RW);rg.rotation.z=Math.PI*0.3;rg.scale.z=1.35;
+ add('frame',rg,box(0.18,0.05,0.16,V(-0.95,0.62,0),mat.paint));}
+
+/* ---- frame ---- */
+const HS=V(0.44,0.98,0);
+add('frame',
+ tube([V(0.44,0.99,0),V(0.25,0.86,0),V(0.0,0.78,0),V(-0.22,0.76,0)],0.018,mat.black),
+ ...[-1,1].map(s=>tube([V(0.43,0.95,0),V(0.35,0.62,s*0.03),V(0.26,0.25,s*0.07),V(0.12,0.16,s*0.07),V(-0.15,0.16,s*0.07),V(-0.25,0.38,s*0.08),V(-0.22,0.74,s*0.09),V(-0.55,0.76,s*0.1),V(-0.86,0.76,s*0.1)],0.017,mat.black,false,120)),
+ cyl(0.03,0.03,0.16,null,HS,mat.black),rod(V(-0.4,0.56,-0.1),V(-0.4,0.56,0.1),0.01,mat.black));
+// centre stand + footrests
+add('frame',...[-1,1].map(s=>rod(V(-0.1,0.17,s*0.07),V(-0.02,0.01,s*0.12),0.012,mat.black)),rod(V(-0.02,0.01,-0.13),V(-0.02,0.01,0.13),0.012,mat.black),
+ rod(V(-0.12,0.24,-0.27),V(-0.12,0.24,0.27),0.012,mat.black),cyl(0.02,0.02,0.09,'z',V(-0.12,0.24,0.25),mat.rubber),cyl(0.02,0.02,0.09,'z',V(-0.12,0.24,-0.25),mat.rubber));
+
+/* ---- fork & handlebar ---- */
+add('fork',...[-1,1].map(s=>rod(V(0.505,0.82,s*0.085),V(0.462,0.99,s*0.085),0.034,mat.paint,20)),
+ ...[-1,1].map(s=>rod(V(0.6,0.6,s*0.085),V(0.505,0.82,s*0.085),0.019,mat.chrome)),
+ ...[-1,1].map(s=>rod(V(FW.x+0.005,FW.y,s*0.085),V(0.6,0.6,s*0.085),0.027,mat.alloy)),
+ box(0.07,0.025,0.22,V(0.47,1.0,0),mat.black));
+add('handlebar',tube([V(0.3,1.14,-0.36),V(0.37,1.13,-0.28),V(0.43,1.08,-0.15),V(0.45,1.06,0),V(0.43,1.08,0.15),V(0.37,1.13,0.28),V(0.3,1.14,0.36)],0.011,mat.chrome),
+ cyl(0.018,0.018,0.11,'z',V(0.31,1.14,-0.33),mat.rubber),box(0.03,0.025,0.04,V(0.36,1.135,-0.26),mat.black),
+ rod(V(0.4,1.11,-0.22),V(0.36,1.32,-0.27),0.005,mat.chrome),sph(0.045,V(0.36,1.34,-0.28),[1,1,0.3],mat.chrome));
+add('throttle',cyl(0.018,0.018,0.11,'z',V(0.31,1.14,0.33),mat.rubber));
+add('throttleCable',tube([V(0.34,1.14,0.26),V(0.45,1.02,0.2),V(0.3,0.8,0.12),V(0.05,0.66,0.06),V(-0.06,0.58,0.02)],0.005,mat.black));
+add('clutchLever',tube([V(0.38,1.13,-0.24),V(0.35,1.14,-0.3),V(0.31,1.13,-0.37)],0.006,mat.chrome),cyl(0.01,0.01,0.03,null,V(0.38,1.13,-0.24),mat.alloy));
+add('frontBrake',tube([V(0.38,1.13,0.24),V(0.35,1.14,0.3),V(0.31,1.13,0.37)],0.006,mat.chrome),cyl(0.01,0.01,0.03,null,V(0.38,1.13,0.24),mat.alloy));
+add('clutchCable',tube([V(0.38,1.13,-0.24),V(0.48,1.02,-0.18),V(0.38,0.72,-0.12),V(0.2,0.45,-0.15),V(0.06,0.4,-0.15)],0.005,mat.black));
+
+/* ---- headlight: chrome bowl, painted nacelle, speedo on top ---- */
+const HL=V(0.565,0.93,0);
+{const bowl=sph(0.1,V(0.55,0.93,0),[0.75,1,1],mat.chrome);
+ add('headShell',bowl,cyl(0.1,0.1,0.06,'x',V(0.6,0.93,0),mat.chrome,40),
+  slab(smooth([[0.44,0.96],[0.5,1.06],[0.62,1.05],[0.63,0.99],[0.56,0.95]],8),0.2,0.03,mat.paint));}
+{const rim=mesh(new THREE.TorusGeometry(0.1,0.013,12,48),mat.chrome,V(0.633,0.93,0));rim.rotation.y=Math.PI/2;
+ const gl=mesh(new THREE.CircleGeometry(0.096,48),mat.glass,V(0.637,0.93,0));gl.rotation.y=Math.PI/2;
+ const ribs=[];for(let i=-3;i<=3;i++)ribs.push(box(0.002,0.17,0.006,V(0.639,0.93,i*0.024),mat.glass));
+ add('headRim',rim,gl,...ribs);
+ const pts=[];for(let i=0;i<=12;i++){const r=i/12*0.092;pts.push(new THREE.Vector2(r,r*r*5.5))}
+ const lg=new THREE.LatheGeometry(pts,40);lg.rotateZ(-Math.PI/2);
+ add('reflector',mesh(lg,M('#f4f6f8',1,0.06,{side:THREE.DoubleSide}),V(0.578,0.93,0)));
+ add('bulb',sph(0.016,V(0.6,0.93,0),null,mat.bulb),cyl(0.011,0.011,0.03,'x',V(0.576,0.93,0),mat.alloy),sph(0.006,V(0.595,0.895,0),null,mat.bulb));}
+add('speedo',cyl(0.04,0.04,0.03,null,V(0.56,1.08,0),mat.chrome,32),cyl(0.034,0.034,0.004,null,V(0.56,1.097,0),mat.dial,32),box(0.003,0.002,0.028,V(0.56,1.1,0.006),mat.red));
+add('ignSwitch',cyl(0.014,0.014,0.02,null,V(0.5,1.075,0),mat.chrome),box(0.004,0.012,0.016,V(0.5,1.09,0),mat.black));
+add('horn',cyl(0.042,0.035,0.03,'x',V(0.5,0.78,0),mat.chrome,32),cyl(0.015,0.015,0.02,'x',V(0.48,0.78,0),mat.black));
+
+/* ---- tank: painted top, chrome side panels, ribbed knee pads, badge ---- */
+{const prof=smooth([[-0.12,0.76],[-0.13,0.9],[-0.05,0.95],[0.2,0.975],[0.38,0.97],[0.44,0.92],[0.42,0.83],[0.3,0.8],[0.05,0.77]],10);
+ const T=[slab(prof,0.31,0.06,mat.paint)];
+ const pan=smooth([[-0.1,0.78],[-0.105,0.89],[0.2,0.92],[0.37,0.905],[0.4,0.85],[0.3,0.815],[0.05,0.79]],10);
+ [-1,1].forEach(s=>{const p=slab(pan,0.012,0.004,mat.chrome,0);p.position.z=s*0.152;T.push(p);
+  T.push(box(0.15,0.1,0.01,V(-0.03,0.845,s*0.16),mat.rubber));for(let i=0;i<7;i++)T.push(box(0.14,0.006,0.008,V(-0.03,0.802+i*0.014,s*0.166),mat.rubber));
+  T.push(sph(0.034,V(0.25,0.885,s*0.159),[1.25,0.75,0.18],M('#c8962c',1,0.25)),sph(0.026,V(0.25,0.885,s*0.162),[1.2,0.68,0.12],M('#c2451c',0.4,0.3)));});
+ T.push(cyl(0.038,0.04,0.018,null,V(0.2,0.985,0),mat.chrome,32),cyl(0.03,0.03,0.008,null,V(0.2,0.997,0),mat.chrome,6));
+ add('tank',...T);}
+add('fuelTap',cyl(0.012,0.012,0.05,null,V(0.0,0.75,-0.05),mat.alloy),box(0.03,0.01,0.012,V(0.0,0.74,-0.07),mat.black),
+ tube([V(0.0,0.73,-0.05),V(-0.02,0.66,-0.04),V(-0.06,0.6,-0.02)],0.006,M('#c9b27a',0,0.5,{transparent:true,opacity:0.8})));
+
+/* ---- seat: long flat dual seat with piping and strap ---- */
+add('seat',slab(smooth([[-0.1,0.78],[-0.13,0.85],[-0.2,0.875],[-0.55,0.875],[-0.8,0.86],[-0.86,0.82],[-0.8,0.79]],10),0.3,0.045,mat.seat),
+ ...[-1,1].map(s=>tube([V(-0.12,0.84,s*0.15),V(-0.3,0.858,s*0.152),V(-0.6,0.856,s*0.152),V(-0.83,0.83,s*0.15)],0.004,mat.seat)),
+ box(0.012,0.012,0.3,V(-0.45,0.881,0),mat.seat),box(0.6,0.02,0.22,V(-0.46,0.785,0),mat.black));
+
+/* ---- side boxes (painted, gold pinstripe), battery, electrics ---- */
+{const sb=[[-0.1,0.755],[-0.5,0.755],[-0.5,0.56],[-0.32,0.45],[-0.13,0.47]];
+ const S=[];[-1,1].forEach(s=>{const b=slab(sb,0.06,0.014,mat.paint);b.position.z=s*0.13;S.push(b);
+  const ins=[[-0.13,0.735],[-0.47,0.735],[-0.47,0.57],[-0.315,0.475],[-0.15,0.49],[-0.13,0.735]].map(p=>V(p[0],p[1],s*0.162));
+  S.push(tube(ins,0.0025,M('#d4a53c',1,0.3),false,60));
+  S.push(box(0.16,0.012,0.004,V(-0.3,0.63,s*0.163),M('#d4a53c',1,0.3)));});
+ add('sideCover',...S);}
+add('battery',box(0.12,0.1,0.07,V(-0.3,0.63,0.07),mat.battery),cyl(0.008,0.008,0.015,null,V(-0.34,0.687,0.07),mat.red),cyl(0.008,0.008,0.015,null,V(-0.26,0.687,0.07),mat.black));
+add('regulator',box(0.06,0.05,0.03,V(-0.15,0.66,0.08),M('#5b5f63',0.5,0.4)));
+add('coil',cyl(0.025,0.025,0.1,'x',V(0.2,0.75,0),M('#20262b',0.4,0.4)));
+add('airFilter',box(0.15,0.13,0.14,V(-0.28,0.62,-0.02),mat.black),tube([V(-0.2,0.6,0),V(-0.15,0.55,0),V(-0.1,0.52,0)],0.022,mat.rubber));
+add('tail',box(0.05,0.045,0.11,V(-0.92,0.7,0),mat.red),box(0.03,0.05,0.115,V(-0.895,0.7,0),mat.chrome),box(0.012,0.1,0.18,V(-0.94,0.6,0),mat.white));
+
+/* ---- engine: polished cases, wide square fins ---- */
+add('crankcase',slab(smooth([[-0.22,0.2],[-0.24,0.33],[-0.1,0.42],[0.12,0.43],[0.2,0.36],[0.18,0.2],[0.0,0.16]],8),0.24,0.04,mat.alloy));
+{const rc=slab(smooth([[-0.2,0.22],[-0.21,0.34],[-0.08,0.41],[0.08,0.39],[0.12,0.3],[0.04,0.21]],10),0.04,0.02,M('#e3e6e9',1,0.1));rc.position.z=0.13;
+ const fl=[];for(let i=0;i<5;i++)fl.push(box(0.2,0.004,0.006,V(-0.07,0.26+i*0.03,0.172),M('#b9bdc1',1,0.3)));
+ add('clutchCover',rc,...fl,cyl(0.03,0.03,0.01,'z',V(-0.12,0.3,0.172),mat.chrome,24));}
+add('dynamoCover',cyl(0.1,0.1,0.05,'z',V(0.06,0.33,-0.14),M('#e3e6e9',1,0.1),40),sph(0.1,V(0.06,0.33,-0.165),[1,1,0.25],M('#e3e6e9',1,0.1)),
+ slab(smooth([[-0.2,0.22],[-0.21,0.34],[-0.05,0.38],[0.0,0.3],[-0.05,0.22]],8),0.035,0.015,M('#e3e6e9',1,0.1),-0.135));
+add('clutchPack',...[0,1,2,3,4,5,6,7,8,9].map(i=>cyl(0.085,0.085,0.006,'z',V(-0.06,0.31,0.05+i*0.008),i%2?mat.cork:mat.iron)),cyl(0.03,0.03,0.09,'z',V(-0.06,0.31,0.085),mat.alloy));
+add('dynamo',cyl(0.07,0.07,0.04,'z',V(0.06,0.33,-0.08),mat.copper),cyl(0.03,0.03,0.05,'z',V(0.06,0.33,-0.09),mat.iron),box(0.03,0.012,0.01,V(0.1,0.37,-0.106),mat.chrome),box(0.02,0.02,0.01,V(0.02,0.38,-0.106),mat.black));
+{
+ const finM=M('#c4c8cc',0.8,0.32),gap=M('#2a2c2f',0.5,0.6);
+ const fins=[];for(let i=0;i<8;i++){fins.push(box(0.22,0.011,0.2,V(0.08,0.445+i*0.021,0),finM))}
+ add('cylinder',cyl(0.062,0.062,0.18,null,V(0.08,0.52,0),gap),...fins,...[-1,1].map(s=>cyl(0.026,0.026,0.05,'x',V(0.2,0.49,s*0.05),mat.alloy)));
+ const hf=[];for(let i=0;i<4;i++)hf.push(box(0.21-i*0.012,0.011,0.19-i*0.012,V(0.08,0.628+i*0.02,0),finM));
+ add('cylinderHead',cyl(0.07,0.072,0.06,null,V(0.08,0.64,0),gap),...hf,sph(0.05,V(0.08,0.695,0),[1,0.35,1],finM));
+ add('piston',cyl(0.058,0.058,0.06,null,V(0.08,0.55,0),M('#c9ccd0',0.8,0.3)),rod(V(0.08,0.54,0),V(0.05,0.36,0),0.012,mat.iron));
+ add('sparkPlug',cyl(0.009,0.009,0.035,null,V(0.08,0.733,0),mat.white),cyl(0.012,0.012,0.012,null,V(0.08,0.712,0),mat.chrome,6),cyl(0.015,0.013,0.035,null,V(0.08,0.766,0),mat.rubber));
+}
+add('carb',cyl(0.028,0.028,0.075,'x',V(-0.04,0.52,0),mat.alloy),cyl(0.024,0.024,0.06,null,V(-0.05,0.57,0),mat.alloy),cyl(0.012,0.012,0.012,null,V(-0.05,0.606,0),mat.chrome),
+ cyl(0.026,0.026,0.04,null,V(-0.055,0.47,0.03),mat.alloy),cyl(0.008,0.008,0.02,null,V(-0.055,0.5,0.03),mat.chrome),cyl(0.005,0.005,0.03,'z',V(-0.02,0.5,-0.035),mat.chrome));
+/* ---- twin exhaust: down in front of the engine, then long low silencers ---- */
+{
+ add('exhaust',...[-1,1].map(s=>tube([V(0.21,0.49,s*0.05),V(0.29,0.45,s*0.08),V(0.31,0.32,s*0.12),V(0.25,0.2,s*0.155),V(0.08,0.16,s*0.17),V(-0.12,0.17,s*0.175)],0.022,mat.chrome,false,60)),
+  ...[-1,1].map(s=>cyl(0.032,0.032,0.025,'x',V(0.215,0.49,s*0.05),mat.chrome)));
+ const sil=[];[-1,1].forEach(s=>{const a=V(-0.11,0.17,s*0.175),b=V(-0.86,0.235,s*0.175);sil.push(rod(a,b,0.042,mat.chrome,32));const d=b.clone().sub(a).normalize();
+  const tip=mesh(new THREE.CylinderGeometry(0.018,0.042,0.1,32),mat.chrome,b.clone().add(d.clone().multiplyScalar(0.05)));tip.quaternion.setFromUnitVectors(V(0,1,0),d);sil.push(tip);
+  const cl=mesh(new THREE.CylinderGeometry(0.046,0.046,0.02,32),mat.chrome,a.clone().add(d.clone().multiplyScalar(0.06)));cl.quaternion.setFromUnitVectors(V(0,1,0),d);sil.push(cl)});
+ add('silencer',...sil);
+}
+add('kickGear',rod(V(-0.04,0.34,-0.185),V(0.13,0.24,-0.21),0.011,mat.chrome),cyl(0.018,0.018,0.06,'z',V(0.13,0.24,-0.24),mat.rubber),cyl(0.02,0.02,0.03,'z',V(-0.04,0.34,-0.18),mat.chrome));
+add('rearBrake',rod(V(-0.08,0.25,0.2),V(0.12,0.22,0.21),0.01,mat.black),box(0.04,0.01,0.04,V(0.13,0.225,0.21),mat.rubber),rod(V(-0.08,0.25,0.2),V(-0.62,0.3,0.2),0.005,mat.black));
+
+/* ---- drive ---- */
+const CZ=0.13, FS=V(-0.03,0.27,CZ), RS=V(RW.x,RW.y,CZ), rF=0.045, rR=0.1;
+add('sprocketF',cyl(rF,rF,0.012,'z',FS,mat.iron,16));
+add('sprocketR',cyl(rR,rR,0.012,'z',RS,mat.iron,32));
+{
+ const pts=[];
+ for(let i=0;i<=10;i++){const a=Math.PI/2+i/10*Math.PI;pts.push(V(RS.x+Math.cos(a)*rR,RS.y+Math.sin(a)*rR,CZ))}
+ for(let i=1;i<6;i++){const t=i/6;pts.push(V(RS.x+(FS.x-RS.x)*t,(RS.y-rR)+((FS.y-rF)-(RS.y-rR))*t-Math.sin(t*Math.PI)*0.012,CZ))}
+ for(let i=0;i<=8;i++){const a=-Math.PI/2+i/8*Math.PI;pts.push(V(FS.x+Math.cos(a)*rF,FS.y+Math.sin(a)*rF,CZ))}
+ for(let i=1;i<6;i++){const t=i/6;pts.push(V(FS.x+(RS.x-FS.x)*t,(FS.y+rF)+((RS.y+rR)-(FS.y+rF))*t,CZ))}
+ add('chain',tube(pts,0.0085,M('#4a4d50',0.85,0.45),true,200));
+}
+add('chainAdj',...[-1,1].map(s=>box(0.05,0.03,0.02,V(RW.x-0.03,RW.y,s*0.15),mat.chrome)),...[-1,1].map(s=>rod(V(RW.x-0.06,RW.y,s*0.15),V(RW.x-0.11,RW.y,s*0.15),0.005,mat.chrome)));
+add('swingarm',...[-1,1].map(s=>rod(V(-0.25,0.38,s*0.11),V(RW.x,RW.y,s*0.11),0.016,mat.black)),rod(V(-0.25,0.38,-0.11),V(-0.25,0.38,0.11),0.02,mat.black));
+{
+ const sh=[];[-1,1].forEach(s=>{const a=V(-0.6,0.36,s*0.135),b=V(-0.5,0.77,s*0.135);sh.push(rod(a,b,0.012,mat.chrome));
+  const d=b.clone().sub(a);const coil=[];for(let i=0;i<=140;i++){const t=0.12+i/140*0.6;const p=a.clone().add(d.clone().multiplyScalar(t));const ang=i/140*Math.PI*2*10;coil.push(V(p.x+Math.cos(ang)*0.027,p.y,p.z+Math.sin(ang)*0.027))}
+  sh.push(tube(coil,0.0045,mat.chrome,false,280));sh.push(rod(a.clone().add(d.clone().multiplyScalar(0.74)),b,0.031,mat.black,24));sh.push(cyl(0.02,0.02,0.03,'z',a,mat.chrome))});
+ add('shocks',...sh);
+}
+
+/* ---- wiring ---- */
+const WM=c=>M(c,0.1,0.45,{emissive:c,emissiveIntensity:0.35});
+const WIRES={
+ 'w-ign':[[V(0.06,0.37,-0.11),V(0.2,0.45,-0.08),V(0.34,0.6,-0.04),V(0.28,0.73,-0.02),V(0.25,0.75,0)]],
+ 'w-ht':[[V(0.15,0.75,0),V(0.12,0.8,0.02),V(0.08,0.8,0.0),V(0.08,0.784,0)]],
+ 'w-chg':[[V(0.06,0.37,-0.11),V(-0.05,0.46,-0.07),V(-0.13,0.6,0.04),V(-0.15,0.66,0.065)],[V(-0.18,0.66,0.08),V(-0.24,0.69,0.07),V(-0.26,0.69,0.07)]],
+ 'w-light':[[V(-0.34,0.69,0.07),V(-0.2,0.77,0.05),V(0.1,0.79,0.05),V(0.4,0.97,0.03),V(0.5,1.075,0.0)],[V(0.51,1.075,0),V(0.53,0.99,0),V(0.58,0.94,0)],[V(-0.34,0.69,0.07),V(-0.6,0.74,0.06),V(-0.9,0.7,0)]],
+ 'w-horn':[[V(-0.34,0.69,0.05),V(0.1,0.78,-0.05),V(0.42,0.9,-0.05),V(0.48,0.8,0),V(0.5,0.78,0)],[V(0.5,0.79,-0.01),V(0.47,0.97,-0.08),V(0.4,1.1,-0.2),V(0.36,1.135,-0.26)]],
+ 'w-earth':[[V(-0.26,0.69,0.07),V(-0.24,0.6,0.07),V(-0.24,0.5,0.08)]]
+};
+const colOf={'w-ht':'#f2f2f2'};CIRC.forEach(c=>colOf[c.id]=c.c);
+Object.entries(WIRES).forEach(([id,list])=>{add(id,...list.map(p=>tube(p,id==='w-ht'?0.006:0.0055,WM(colOf[id]),false,60)));GR[id].visible=false});
+
+
+/* ================= views, state ================= */
+const EX={
+ headlight:{headRim:[0.24,0,0],reflector:[0.13,0,0],bulb:[0.07,0,0]},
+ engine:{cylinderHead:[0,0.26,0],sparkPlug:[0,0.38,0],cylinder:[0,0.12,0],piston:[0,0.04,0],carb:[-0.1,0.04,0.14],clutchCover:[0,0,0.26],dynamoCover:[0,0,-0.24],tank:[0,0.2,0]}
+};
+const VIEWS={whole:{p:[2.0,1.1,2.25],t:[0,0.52,0]},headlight:{p:[1.55,1.12,0.95],t:[0.62,0.93,0]},engine:{p:[0.85,0.95,1.45],t:[0.03,0.48,0]},wiring:{p:[0.7,1.75,1.9],t:[-0.05,0.65,0]}};
+Object.values(GR).forEach(g=>{const u=g.userData;u.tgt=V(0,0,0);u.ep=V(0,0,0);u.ap=V(0,0,0);u.ar=new THREE.Euler();u.pv=null;u.c=new THREE.Box3().setFromObject(g).getCenter(V(0,0,0))});
+let mode='whole', focus=null, hl=new Set(), camGoal=null, anim=null, animT=0;
+const center=id=>GR[id].userData.c.clone().add(GR[id].userData.ep);
+const restCenter=id=>GR[id].userData.c.clone().add(GR[id].userData.tgt);
+function viewGoal(m){const v=VIEWS[m],t=V(...v.t),p=V(...v.p);const a=host.clientWidth/host.clientHeight;const f=a<1?1.75:a<1.4?1.3:1.08;return{p:t.clone().add(p.sub(t).multiplyScalar(f)),t}}
+function setMode(m,keepCam){
+ mode=m;stage.classList.toggle('wiring',m==='wiring');
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+ const ex=EX[m]||{};
+ Object.entries(GR).forEach(([id,g])=>{g.userData.tgt.set(...(ex[id]||[0,0,0]));if(id.startsWith('w-'))g.visible=m==='wiring'});
+ if(!keepCam)camGoal=viewGoal(m);
+ buildTags();
+}
+function flyTo(id,dist){const c=restCenter(id);const dir=cam.position.clone().sub(ctl.target).normalize();const d=dist||Math.max(0.7,Math.min(1.2,cam.position.distanceTo(ctl.target)));camGoal={p:c.clone().add(dir.multiplyScalar(d*(host.clientWidth/host.clientHeight<1?1.5:1))),t:c}}
+function setFocus(id){focus=id;hl=id?new Set(CIRCOF[id]||[id]):new Set();if(id==='w-ht')hl=new Set(['w-ht','coil','sparkPlug']);stage.classList.toggle('focus',!!id);if(!id)leadSvg.innerHTML=''}
+
+/* bike animations: A(id, pos offset, euler rotation, pivot) */
+function A(id,p,r,pv){const u=GR[id].userData;if(p)u.ap.set(...p);if(r)u.ar.set(...r);if(pv)u.pv=pv}
+const ANIM={
+ throttle:t=>A('throttle',null,[0,0,-0.9*sw(t,2.4)],V(0.31,1.14,0.33)),
+ plugOut:t=>{const e=ease(Math.min(1,(t%4)/3));A('sparkPlug',[0,0.09*e,0],[0,-e*12,0])},
+ clutchPull:t=>A('clutchLever',null,[0,0.45*sw(t,2.4),0],V(0.38,1.13,-0.24)),
+ frontLever:t=>A('frontBrake',null,[0,-0.45*sw(t,2.4),0],V(0.38,1.13,0.24)),
+ kick:t=>A('kickGear',null,[0,0,0.7*sw(t,1.8)],V(-0.04,0.34,-0.185)),
+ pedal:t=>A('rearBrake',null,[0,0,-0.12*sw(t,2)],V(-0.08,0.25,0.2)),
+ wheelSpin:t=>A('rearWheel',null,[0,0,-t*1.4],RW.clone()),
+ frontSpin:t=>A('frontWheel',null,[0,0,-t*2],FW.clone()),
+ wheelBack:t=>{const d=-0.025*sw(t,3);['rearWheel','chainAdj','sprocketR'].forEach(id=>A(id,[d,0,0]))},
+ coverOff:t=>A('sideCover',[0,0.16*ease(Math.min(1,t/1.2)),0]),
+ silencerOut:t=>A('silencer',[-0.07*sw(t,3),0,0]),
+ tapTurn:t=>A('fuelTap',null,[0,0.9*sw(t,2.5),0],V(0,0.75,-0.05)),
+ dynamoSpin:t=>A('dynamo',null,[0,0,t*3],V(0.06,0.33,-0.08)),
+ filterOut:t=>{const s=sw(t,3);A('sideCover',[0,0.16*Math.min(1,s*3),0]);A('airFilter',[0,0,-0.22*s])}
+};
+
+/* tags on the bike */
+const tagsEl=$('#tags');let tagEls=[];
+function buildTags(){tagsEl.innerHTML=(TAGS[mode]||[]).map(id=>`<button class="tag" data-part="${id}">${P[id].n}</button>`).join('');tagEls=[...tagsEl.children];tagEls.forEach(e=>{e.dataset.w=e.offsetWidth||120})}
+function placeTags(els,W,H,proj,ofs,topPad){const placed=[];els.forEach(el=>{const [x,y,z]=proj(el._pos());const w=+el.dataset.w||110,bx=[x-w/2-3,y-ofs-26,w+6,30];let ok=!(z>1||x<0||x>W||y<topPad||y>H);if(ok&&placed.some(q=>bx[0]<q[0]+q[2]&&q[0]<bx[0]+bx[2]&&bx[1]<q[1]+q[3]&&q[1]<bx[1]+bx[3]))ok=false;if(ok)placed.push(bx);el.style.transform=`translate(${x}px,${y}px) translate(-50%,calc(-100% - ${ofs}px))`;el.style.visibility=ok?'visible':'hidden'})}
+
+/* ================= panel ================= */
+const leadSvg=$('#lead');
+let tab='guide', cur={g:'carb',i:4}, playing=false, playT=0;
+function showTab(t){tab=t;['guide','part','sym'].forEach(k=>{$('#p-'+k).hidden=k!==t;$('#tab-'+k).setAttribute('aria-selected',k===t)});
+ if(t!=='guide'){anim=null;loadDetail(null);setPlay(false)} if(t==='guide')openStep(cur.g,cur.i,true);if(t==='sym'&&!focus)setFocus(null)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('#gsel').innerHTML=G.map(g=>`<option value="${g.id}">${g.t}</option>`).join('');
+$('#gsel').addEventListener('change',e=>openStep(e.target.value,0));
+function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
+function openStep(gid,i,quiet){
+ const g=gById[gid];if(!g)return;i=Math.max(0,Math.min(g.steps.length-1,i));
+ const changedGuide=cur.g!==gid;cur={g:gid,i};const s=g.steps[i];
+ if(tab!=='guide'){tab='guide';['guide','part','sym'].forEach(k=>{$('#p-'+k).hidden=k!=='guide';$('#tab-'+k).setAttribute('aria-selected',k==='guide')})}
+ $('#gsel').value=gid;
+ $('#gmeta').innerHTML=`<span>${g.time}</span><span>${g.lvl}</span><span>${g.tools}</span>`;
+ $('#scount').textContent=`Step ${i+1} of ${g.steps.length}`;
+ $('#sprog').innerHTML=g.steps.map((_,k)=>`<button aria-label="Step ${k+1}" data-step="${k}" class="${k<i?'done':k===i?'on':''}"></button>`).join('');
+ $('#stext').innerHTML=s.x;
+ $('#sextra').innerHTML=s.yt?`<a class="linkbtn" href="https://www.youtube.com/watch?v=${s.yt}&t=${s.t||0}s">Watch this step</a>`:'';
+ $('#gspec').innerHTML=g.spec;$('#gwarn').innerHTML=g.warn;
+ $('#gvid').innerHTML=`Video: ${g.v?`<a href="https://www.youtube.com/watch?v=${g.v}">${g.vt}</a> · `:''}<a href="${YT(g.q)}">search YouTube for “${esc(g.q)}”</a>`;
+ $('#slist').innerHTML=g.steps.map((st,k)=>`<li><button data-step="${k}" class="${k===i?'on':''}">${st.x.replace(/<[^>]+>/g,'')}</button></li>`).join('');
+ $('#sprev').disabled=i===0;$('#snext').disabled=i===g.steps.length-1;
+ const want=s.v||P[s.p].m||(EX.engine[s.p]&&s.p!=='tank'?'engine':'whole');
+ if(want!==mode)setMode(want,true);
+ setFocus(s.p);flyTo(s.p,/chain|Wheel|chainAdj|silencer|exhaust/.test(s.p)?1.25:0.85);
+ anim=s.a||null;animT=0;playT=0;
+ loadDetail(s.d||null);
+ $('#nodetail').hidden=!!s.d;
+ if(!quiet)setHash(`guide-${gid}-${i+1}`);
+}
+$('#sprev').addEventListener('click',()=>openStep(cur.g,cur.i-1));
+$('#snext').addEventListener('click',()=>openStep(cur.g,cur.i+1));
+function setPlay(on){playing=on;playT=0;$('#splay').textContent=on?'Pause':'Play';$('#splay').setAttribute('aria-pressed',on)}
+$('#splay').addEventListener('click',()=>{if(!playing&&cur.i===gById[cur.g].steps.length-1)openStep(cur.g,0);setPlay(!playing)});
+$('#p-guide').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)openStep(cur.g,+b.dataset.step)});
+
+function showPart(id){
+ const p=P[id];if(!p)return;
+ tab='part';['guide','part','sym'].forEach(k=>{$('#p-'+k).hidden=k!=='part';$('#tab-'+k).setAttribute('aria-selected',k==='part')});
+ anim=null;loadDetail(null);setPlay(false);
+ const g=p.g&&gById[p.g];
+ $('#p-part').innerHTML=`<div class="phd"><div class="sys">${p.s}</div><h3>${p.n}</h3></div><p style="margin:0">${p.w}</p>${p.a?`<div class="an"><b>Think of it as:</b> ${p.a}</div>`:''}
+ ${p.f&&p.f.length?`<h4>When it goes wrong</h4><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${p.c?`<h4>Quick check</h4><p style="margin:4px 0 0">${p.c}</p>`:''}
+ ${g?`<button class="pbtn" data-guide="${g.id}">Start the fix: ${g.t}</button>`:''}`;
+ setFocus(id);flyTo(id);setHash('part-'+id);
+}
+function partIntro(){$('#p-part').innerHTML=`<p style="margin:0 0 8px">Tap any part of the bike, or choose one here, to label it.</p><div class="chips">${['carb','sparkPlug','cylinderHead','clutchPack','chain','dynamo','battery','bulb','kickGear','tank'].map(id=>`<button data-pick="${id}">${P[id].n}</button>`).join('')}</div>`}
+partIntro();
+$('#p-part').addEventListener('click',e=>{const gb=e.target.closest('[data-guide]');if(gb){openStep(gb.dataset.guide,0);return}const pk=e.target.closest('[data-pick]');if(pk)jump(pk.dataset.pick)});
+function jump(id){const want=P[id].m||(EX.engine[id]&&id!=='tank'?'engine':null);if(want&&want!==mode)setMode(want,true);if(!want&&mode==='wiring'&&!ELEC.has(id))setMode('whole',true);showPart(id)}
+
+let symSel=0;
+function drawSym(){
+ $('#symchips').innerHTML=S.map((s,i)=>`<button data-sym="${i}" aria-pressed="${i===symSel}">${s.n}</button>`).join('');
+ $('#diag').innerHTML=S[symSel].c.map((c,i)=>`<div class="cause"><b>${i+1}</b><div><div>${c[0]}</div><div class="meter"><i style="width:${c[2]}%"></i></div><button class="linkbtn" data-openg="${c[1]}">Fix: ${gById[c[1]].t}</button></div></div>`).join('');
+}
+drawSym();
+$('#p-sym').addEventListener('click',e=>{const b=e.target.closest('[data-sym]');if(b){symSel=+b.dataset.sym;drawSym();return}const o=e.target.closest('[data-openg]');if(o)openStep(o.dataset.openg,0)});
+
+/* ================= close-up renderer ================= */
+const inset=$('#inset'),dHost=$('#dgl'),dTags=$('#dtags'),hud=$('#hud');
+const dR=mkRenderer(dHost,false);
+const dScene=new THREE.Scene();dScene.environment=mkEnv(dR);
+dScene.add(new THREE.HemisphereLight('#e6eef5','#3a332e',0.7));
+const dl=new THREE.DirectionalLight('#fff4e8',1.4);dl.position.set(4,8,6);dScene.add(dl);
+const dl2=new THREE.DirectionalLight('#cfe0ff',0.5);dl2.position.set(-6,2,-4);dScene.add(dl2);
+const dCam=new THREE.PerspectiveCamera(32,1,0.05,200);
+const dCtl=new THREE.OrbitControls(dCam,dR.domElement);dCtl.enableDamping=true;dCtl.enablePan=false;dCtl.minDistance=1;dCtl.maxDistance=40;
+let D=null,lastHud='';
+function resizeD(){const w=dHost.clientWidth||300,h=dHost.clientHeight||240;dR.setSize(w,h,false);dCam.aspect=w/h;dCam.updateProjectionMatrix()}
+function loadDetail(spec){
+ if(D){dScene.remove(D.g);D.g.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+ D=null;dTags.innerHTML='';hud.textContent='';lastHud='';
+ if(!spec||!DS[spec[0]]){inset.hidden=true;return}
+ inset.hidden=false;resizeD();
+ const g=new THREE.Group();const r=DS[spec[0]](g,spec[1]);dScene.add(g);r.up(0);g.updateMatrixWorld(true);
+ const f=dCam.aspect<1.2?1.25:1;dCam.position.set(...r.cam).sub(V(...r.tgt)).multiplyScalar(f).add(V(...r.tgt));dCtl.target.set(...r.tgt);dCtl.update();
+ const tmp=V(0,0,0);
+ D={g,up:r.up,t:0,tags:(r.tags||[]).map(([txt,o])=>{const el=document.createElement('span');el.className='dtag';el.textContent=txt;dTags.appendChild(el);el.dataset.w=el.offsetWidth||100;const fx=o.isObject3D?o.getWorldPosition(V(0,0,0)):o.clone();el._pos=()=>fx;return el})};
+}
+const ro2=new ResizeObserver(resizeD);ro2.observe(dHost);
+
+/* ================= picking & events ================= */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+renderer.domElement.addEventListener('pointerup',e=>{
+ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;down=null;
+ const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ ray.setFromCamera(ndc,cam);
+ const hits=ray.intersectObjects(pickables.filter(m=>{let o=m;while(o){if(!o.visible)return false;o=o.parent}return m.material.opacity>0.3}),false);
+ if(hits.length)showPart(hits[0].object.userData.part);else if(tab==='part'){setFocus(null);partIntro()}
+});
+ctl.addEventListener('start',()=>{camGoal=null});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);if(tab==='part'){setFocus(null);partIntro()}}));
+$('#t-tags').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);stage.classList.toggle('notags',!on)});
+$('#t-reset').addEventListener('click',()=>{setFocus(null);anim=null;setMode('whole');if(tab==='part')partIntro()});
+tagsEl.addEventListener('click',e=>{const b=e.target.closest('[data-part]');if(b)showPart(b.dataset.part)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tab==='part'){setFocus(null);partIntro()}
+ if(tab==='guide'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight')openStep(cur.g,cur.i+1);if(e.key==='ArrowLeft')openStep(cur.g,cur.i-1)}});
+$('#circuits').innerHTML=CIRC.map(c=>`<button data-circ="${c.id}"><i style="background:${c.c}"></i>${c.n}</button>`).join('');
+$('#circuits').addEventListener('click',e=>{const b=e.target.closest('[data-circ]');if(b)showPart(b.dataset.circ)});
+// paint
+const PAINT={black:'#0f1012',red:'#9e111c',silver:'#a9adb2'};
+$('#paint').addEventListener('click',e=>{const b=e.target.closest('[data-paint]');if(!b)return;
+ document.querySelectorAll('[data-paint]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const c=new THREE.Color(PAINT[b.dataset.paint]);pickables.forEach(m=>{if(m.userData.paint){m.material.color.copy(c);m.material.metalness=b.dataset.paint==='silver'?0.7:0.15}})});
+
+function guardWheel(el,c){el.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;e.stopImmediatePropagation();showToast('Hold Ctrl (⌘ on Mac) and scroll to zoom')},{capture:true,passive:true})}
+let toastT=0,toastAt=-1e9;function showToast(s){if(performance.now()-toastAt<8000)return;toastAt=performance.now();const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1400)}
+guardWheel(host,ctl);guardWheel(dHost,dCtl);
+renderer.domElement.style.touchAction='pan-y';dR.domElement.style.touchAction='pan-y';
+function zoomBy(f){camGoal=null;const off=cam.position.clone().sub(ctl.target);const d=Math.max(ctl.minDistance,Math.min(ctl.maxDistance,off.length()*f));cam.position.copy(ctl.target).add(off.setLength(d))}
+$('#z-in').addEventListener('click',()=>zoomBy(0.8));$('#z-out').addEventListener('click',()=>zoomBy(1.25));
+/* resize */
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<640?46:36;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(resize);ro.observe(host);resize();
+let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe($('#work'));
+
+const proj=(v,c,el)=>{const p=v.clone().project(c);return[(p.x+1)/2*el.clientWidth,(1-p.y)/2*el.clientHeight,p.z]};
+function drawLead(){
+ if(!focus){return}
+ const W=host.clientWidth,H=host.clientHeight;const [ax,ay,az]=proj(center(focus),cam,host);
+ if(az>1){leadSvg.innerHTML='';return}
+ const narrow=matchMedia('(max-width:900px)').matches;let ex,ey;
+ if(narrow){ex=W/2;ey=H}else{ex=W;const ref=(tab==='guide'?$('#stext'):$('#p-part .phd'))||$('#panel');const r=ref.getBoundingClientRect(),sr=stage.getBoundingClientRect();ey=Math.min(Math.max(r.top-sr.top+Math.min(r.height,60)/2,40),H-20)}
+ leadSvg.innerHTML=`<polyline points="${ax},${ay} ${narrow?ax:(ax+ex)/2},${narrow?(ay+ey)/2:ay} ${narrow?ex:(ax+ex)/2},${ey} ${ex},${ey}" fill="none" stroke="#ffc928" stroke-width="2"/><circle cx="${ax}" cy="${ay}" r="13" fill="none" stroke="#ffc928" stroke-width="2"/><circle cx="${ax}" cy="${ay}" r="4" fill="#ffc928"/><circle cx="${ex}" cy="${ey}" r="5" fill="#ffc928"/>`;
+}
+
+/* ================= loop ================= */
+const clock=new THREE.Clock();const q=new THREE.Quaternion(),tmpV=V(0,0,0);
+function frame(){
+ requestAnimationFrame(frame);
+ const dt=Math.min(clock.getDelta(),0.05);if(!vis)return;
+ const k=reduce?1:1-Math.exp(-dt*7),t=clock.elapsedTime;
+ if(camGoal){cam.position.lerp(camGoal.p,k);ctl.target.lerp(camGoal.t,k);if(cam.position.distanceTo(camGoal.p)<0.003&&ctl.target.distanceTo(camGoal.t)<0.003)camGoal=null}
+ ctl.update();
+ animT+=reduce?0:dt;
+ Object.values(GR).forEach(g=>{const u=g.userData;u.ap.set(0,0,0);u.ar.set(0,0,0);u.pv=null});
+ if(anim&&ANIM[anim])ANIM[anim](animT);
+ Object.values(GR).forEach(g=>{const u=g.userData;u.ep.lerp(u.tgt,k);q.setFromEuler(u.ar);const pv=u.pv||u.c;tmpV.copy(pv).applyQuaternion(q);g.position.copy(u.ep).add(u.ap).add(pv).sub(tmpV);g.quaternion.copy(q)});
+ const pulse=0.35+0.25*Math.sin(t*4);
+ pickables.forEach(m=>{
+  const id=m.userData.part;let o=m.userData.op;
+  if(mode==='wiring'&&!ELEC.has(id))o=Math.min(o,id==='frame'?0.22:0.09);
+  if(focus&&!hl.has(id))o=Math.min(o,0.12);
+  const mt=m.material;mt.opacity+=(o-mt.opacity)*k;
+  const tr=mt.opacity<0.98;if(mt.transparent!==tr){mt.transparent=tr;mt.needsUpdate=true}
+  mt.depthWrite=mt.opacity>0.5;m.castShadow=mt.opacity>0.5;
+  if(focus&&hl.has(id)){mt.emissive.set('#ffc928');mt.emissiveIntensity=id.startsWith('w-')?0.9:pulse*0.45}
+  else{mt.emissive.copy(m.userData.emi);mt.emissiveIntensity=m.userData.ei}
+ });
+ if(ENG_STATE.on&&!reduce){const f=(ENG_STATE.rpm+ENG_STATE.blip*3800)/60;root.position.y=Math.sin(t*f*TAU)*(f<40?0.0016:0.0008);root.rotation.x=Math.sin(t*f*Math.PI)*0.0014}else{root.position.y=0;root.rotation.x=0}
+ renderer.render(scene,cam);
+ tagEls.forEach(el=>{el._pos=el._pos||(()=>center(el.dataset.part))});
+ placeTags(tagEls,host.clientWidth,host.clientHeight,v=>proj(v,cam,host),22,70);
+ drawLead();
+ if(D&&!inset.hidden){D.t+=reduce?0:dt;const h=D.up(D.t);if(h&&h!==lastHud){lastHud=h;hud.textContent=h}dCtl.update();dR.render(dScene,dCam);placeTags(D.tags,dHost.clientWidth,dHost.clientHeight,v=>proj(v,dCam,dHost),12,4)}
+ if(playing&&tab==='guide'){playT+=dt;if(playT>9){const g=gById[cur.g];if(cur.i<g.steps.length-1){openStep(cur.g,cur.i+1);}else setPlay(false);playT=0}}
+}
+setMode('whole');
+{const g=viewGoal('whole');cam.position.copy(g.p);ctl.target.copy(g.t);camGoal=null}
+$('#loading').remove();
+{
+ const h=location.hash.slice(1);let m;
+ if((m=h.match(/^guide-([a-z]+)-(\d+)$/))&&gById[m[1]])openStep(m[1],+m[2]-1,true);
+ else if((m=h.match(/^part-([\w-]+)$/))&&P[m[1]])jump(m[1]);
+ else openStep('carb',4,true);
+}
+frame();
+}
+}
+
+</script>
+</body>
+</html>

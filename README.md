@@ -11,6 +11,7 @@ The studio's home page plus three sample client websites, all served by one tiny
 | `/mindcare/` | Sample site: Sahana Mind Care (fictional clinic, "calm premium" style) |
 | `/campus/` | Demo portal: Kaveri Valley College campus portal for students, teachers and leaders (see `public/campus/README.md`) |
 | `/team/` | Demo portal: Manasa Mitra Trust team portal for a mental-health NGO's field team, programme lead and data desk (see `public/team/README.md`) |
+| `/yezdi/` | Interactive 3D Yezdi D250 workshop: fix guides with animated close-ups, labelled parts, wiring, symptom finder, engine sound |
 
 Every sample site shows a "fictional business" ribbon at the top.
 
