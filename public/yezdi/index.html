@@ -164,6 +164,29 @@ header nav .navbtn{flex:none;background:var(--sign);color:#1a1a1a;border:0;borde
 #community .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 #community .cta button,#community .cta a{min-height:46px;border-radius:10px;border:0;background:var(--wine);color:#fff;font-weight:600;padding:0 18px;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
 #community .cta .alt{background:transparent;color:var(--wine2);border:1.5px solid var(--wine2)}
+
+.dirbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:14px 0}
+.dirbar label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.dirbar input[type=search],.dirbar select{min-height:44px;border-radius:9px;border:1.5px solid var(--line);padding:0 10px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+.dirbar .ck,#dird .ck{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}
+.dirbar .go{min-height:44px;border-radius:10px;border:0;background:var(--wine);color:#fff;font-weight:600;padding:0 16px;font-size:15px}
+.dirlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.dcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;background:var(--bg)}
+.dcard h3{margin:0;font-size:17px}.dcard .meta{font-size:13.5px;color:var(--mute)}.dcard p{margin:0;font-size:14.5px}
+.dcard .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.dcard .acts a,.dcard .acts button{min-height:36px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none}
+.dcard .acts button[aria-pressed=true]{border-color:var(--wine2);color:var(--wine2);font-weight:600}
+.badge{display:inline-block;background:#fff4cf;color:#2a2210;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:600;margin-left:4px}
+.dir-empty{grid-column:1/-1;color:var(--mute);margin:0}
+#dird{border:0;border-radius:14px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0008}
+#dird::backdrop{background:#000a}
+#dird form,#dird .done{padding:18px 20px;display:grid;gap:10px}#dird h3{margin:0;font-size:20px}#dird .ctx{font-size:14px;color:var(--mute);margin:-4px 0 0}
+#dird label{display:grid;gap:4px;font-size:14px;font-weight:600}
+#dird input:not([type=checkbox]),#dird select,#dird textarea{font:16px Inter,sans-serif;border:1.5px solid var(--line);border-radius:9px;padding:9px 10px;background:var(--bg);color:var(--ink)}
+#dird textarea{min-height:80px;resize:vertical}#dird .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){#dird .row{grid-template-columns:1fr}}
+#dird .act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#dird .act button,#dird .act a{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
+#dird .act .go{background:var(--wine);border-color:var(--wine);color:#fff}#dird small{color:var(--mute);font-size:13px;font-weight:400}#dird .hp{position:absolute;left:-9999px}
 header .home{display:inline-block;font-size:13px;color:inherit;opacity:.7;text-decoration:none;margin-bottom:4px}header .home:hover{opacity:1;text-decoration:underline}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -178,7 +201,7 @@ header .home{display:inline-block;font-size:13px;color:inherit;opacity:.7;text-d
     <label for="bpos">Recording</label><input id="bpos" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the recording"><output id="bposv" for="bpos">0:00</output>
     <small>A real Yezdi D250 Classic idling and revving, with and without the dB killers in the long silencers. Audio from the YouTube video “Yezdi D250 Classic Pure Sound”. <a href="https://www.youtube.com/results?search_query=Yezdi+D250+Classic+Pure+Sound+long+flutes+mufflers">Watch it</a></small>
   </div>
-  <nav aria-label="Sections"><a href="#work">Workshop</a><a href="#specs">Specs</a><a href="#videos">Videos</a><a href="#sources">Sources</a><a href="#community">Community</a><button class="navbtn" data-fb-open data-ctx="general">Give feedback</button></nav>
+  <nav aria-label="Sections"><a href="#work">Workshop</a><a href="#specs">Specs</a><a href="#videos">Videos</a><a href="#sources">Sources</a><a href="#directory">Parts &amp; mechanics</a><a href="#community">Community</a><button class="navbtn" data-fb-open data-ctx="general">Give feedback</button></nav>
 </header>
 
 <div id="work">
@@ -272,6 +295,32 @@ header .home{display:inline-block;font-size:13px;color:inherit;opacity:.7;text-d
   </div>
 </section>
 
+<section id="directory" class="band"><div class="wrap">
+  <h2>Parts &amp; mechanics</h2>
+  <p>Mechanics, parts shops and machine shops that riders recommend for Yezdis. Every listing comes from the community and is checked before it appears. Always confirm prices and stock on the phone first.</p>
+  <div class="dirbar">
+    <label>City or area<input id="dir-q" type="search" placeholder="e.g. Mysuru, Bengaluru, Pune"></label>
+    <label>Type<select id="dir-t"><option value="">All</option><option>Mechanic</option><option>Parts shop</option><option>Online seller</option><option>Machine shop (boring, rewinding)</option><option>Club or meet-up</option></select></label>
+    <label class="ck"><input id="dir-y" type="checkbox"> Knows Yezdi/Jawa well</label>
+    <button id="dir-add" class="go">Add a mechanic or shop</button>
+  </div>
+  <div id="dir-list" class="dirlist"><p class="dir-empty">Loading…</p></div>
+</div></section>
+<dialog id="dird" aria-labelledby="dird-h">
+  <form id="dirform">
+    <h3 id="dird-h">Add a mechanic or shop</h3>
+    <p class="ctx">Recommend somewhere you have used yourself. We check each one before it is listed.</p>
+    <div class="row"><label>Name<input name="name" required maxlength="80" placeholder="Shop or mechanic's name"></label><label>Type<select name="type"><option>Mechanic</option><option>Parts shop</option><option>Online seller</option><option>Machine shop (boring, rewinding)</option><option>Club or meet-up</option></select></label></div>
+    <div class="row"><label>City<input name="city" required maxlength="60"></label><label>Area or landmark <small>(optional)</small><input name="area" maxlength="80"></label></div>
+    <div class="row"><label>Phone or WhatsApp <small>(optional)</small><input name="phone" maxlength="30" inputmode="tel"></label><label>Map or website link <small>(optional)</small><input name="link" maxlength="200" inputmode="url" placeholder="https://"></label></div>
+    <label>What are they good at? <small>(optional)</small><textarea name="notes" maxlength="400" placeholder="e.g. Rebores and fits pistons; stocks Jawa/Yezdi clutch corks; fair prices."></textarea></label>
+    <label class="ck"><input name="yezdi" type="checkbox"> Knows Yezdi/Jawa bikes well</label>
+    <label>Your name <small>(optional)</small><input name="who" maxlength="60"></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="act"><button type="button" id="dird-x">Cancel</button><button class="go" type="submit">Send for checking</button></div>
+  </form>
+  <div class="done" id="dird-done" hidden></div>
+</dialog>
 <section id="community" class="band"><div class="wrap">
   <h2>Help make this better</h2>
   <p>This guide is built for Yezdi owners, and it gets better with your experience. Spotted a wrong figure, a step that doesn't match your bike, a better trick, or a fix that's missing? Tell us. Every step and every part also has its own <b>Helpful</b> and <b>Suggest a correction</b> buttons, and figures marked <span class="chk">check</span> are the ones we most want confirmed against a manual.</p>
@@ -1618,7 +1667,7 @@ function drawLead(){
 const SITE='https://studio-portfolio.up.railway.app/yezdi/';
 const offsite=/claude|anthropic/.test(location.hostname)||location.origin==='null'||location.protocol==='file:';
 const pageBase=()=>offsite?SITE:location.origin+location.pathname;
-const ctxLabel=c=>{if(c==='general')return 'The whole page';let m=c.match(/^guide-([a-z]+)-(\d+)$/);if(m&&gById[m[1]])return `${gById[m[1]].t}, step ${m[2]}`;m=c.match(/^part-(.+)$/);if(m&&P[m[1]])return 'Part: '+P[m[1]].n;return c};
+const ctxLabel=c=>{if(c==='general')return 'The whole page';let m=c.match(/^guide-([a-z]+)-(\d+)$/);if(m&&gById[m[1]])return `${gById[m[1]].t}, step ${m[2]}`;m=c.match(/^part-(.+)$/);if(m&&P[m[1]])return 'Part: '+P[m[1]].n;m=c.match(/^dir-(.+)$/);if(m){const d=(typeof DIR!=='undefined'?DIR:[]).find(x=>x.id===m[1]);return 'Directory: '+(d?d.name+', '+d.city:m[1])}return c};
 function fbRow(ctx,label){const v=localStorage.getItem('fbv:'+ctx);
  return `<div class="fbrow" data-ctx="${ctx}"><span>Was this right for your bike?</span><button data-fb-vote="up" aria-pressed="${v==='up'}">Helpful</button><button data-fb-open data-ctx="${ctx}">Not quite: suggest a correction</button><button data-share="${ctx}">Share</button></div>`}
 async function sendFb(o){if(offsite)throw new Error('offsite');const r=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});if(!r.ok)throw new Error('HTTP '+r.status)}
@@ -1649,6 +1698,40 @@ document.addEventListener('click',e=>{
   try{localStorage.setItem('fbv:'+ctx,'up')}catch(_){}v.setAttribute('aria-pressed','true');flash('Thanks! Noted as helpful');sendFb({kind:'vote',ctx,about:ctxLabel(ctx),vote:'up'}).catch(()=>{});return}
  const ck=e.target.closest('.chk');if(ck){const ctx=tab==='guide'?`guide-${cur.g}-${cur.i+1}`:'general';openFb(ctx,'Correction: something is wrong','The figure marked "check" here: on my bike / in my manual it is ');}
 });
+
+
+/* ================= parts & mechanic directory ================= */
+let DIR=[];
+const telOf=p=>p.replace(/[^\d+]/g,''),waOf=p=>{let d=p.replace(/\D/g,'');if(d.length===10)d='91'+d;return d};
+function drawDir(){
+ const q=$('#dir-q').value.trim().toLowerCase(),t=$('#dir-t').value,y=$('#dir-y').checked,el=$('#dir-list');
+ if(offsite){el.innerHTML=`<p class="dir-empty">The directory lives on the community copy of this page. <a href="${SITE}#directory" target="_blank" rel="noopener">Open it there</a>.</p>`;return}
+ const list=DIR.filter(d=>(!q||(d.city+' '+d.area).toLowerCase().includes(q))&&(!t||d.type===t)&&(!y||d.yezdi)).sort((a,b)=>b.rec-a.rec||a.city.localeCompare(b.city));
+ el.innerHTML=list.length?list.map(d=>{const v=localStorage.getItem('fbv:dir-'+d.id);
+  return `<div class="dcard"><h3>${esc(d.name)}${d.yezdi?'<span class="badge">Yezdi/Jawa</span>':''}</h3><div class="meta">${esc(d.type)} · ${esc(d.city)}${d.area?', '+esc(d.area):''}${d.rec?` · recommended by ${d.rec}`:''}</div>${d.notes?`<p>${esc(d.notes)}</p>`:''}
+  <div class="acts">${d.phone?`<a href="tel:${esc(telOf(d.phone))}">Call</a><a href="https://wa.me/${esc(waOf(d.phone))}" target="_blank" rel="noopener">WhatsApp</a>`:''}${d.link?`<a href="${esc(d.link)}" target="_blank" rel="noopener nofollow">Map or site</a>`:''}
+  <button data-dir-rec="${esc(d.id)}" aria-pressed="${!!v}">I recommend them</button><button data-fb-open data-ctx="dir-${esc(d.id)}" data-type="Correction: something is wrong">Closed or wrong?</button></div></div>`}).join('')
+  :`<p class="dir-empty">${DIR.length?'No listings match. Try another city, or':'No listings yet.'} Know a good Yezdi mechanic or parts shop? <button class="linkbtn" data-dir-add>Add the first one</button>.</p>`;
+}
+async function loadDir(){if(offsite){drawDir();return}try{const r=await fetch('/api/directory');DIR=r.ok?await r.json():[]}catch(e){DIR=[]}drawDir()}
+['#dir-q','#dir-t','#dir-y'].forEach(s=>$(s).addEventListener('input',drawDir));
+const dird=$('#dird'),dirf=$('#dirform'),dirDone=$('#dird-done');
+function openDir(){if(offsite){window.open(SITE+'#directory','_blank','noopener');return}dirf.hidden=false;dirDone.hidden=true;dirf.reset();dird.showModal?dird.showModal():dird.setAttribute('open','');setTimeout(()=>dirf.name.focus(),50)}
+$('#dir-add').addEventListener('click',openDir);$('#dird-x').addEventListener('click',()=>dird.close());
+dirf.addEventListener('submit',async e=>{e.preventDefault();if(dirf.website.value)return dird.close();
+ const L={name:dirf.elements.name.value.trim(),type:dirf.type.value,city:dirf.city.value.trim(),area:dirf.area.value.trim(),phone:dirf.phone.value.trim(),link:dirf.link.value.trim(),notes:dirf.notes.value.trim(),yezdi:dirf.yezdi.checked};
+ const b=dirf.querySelector('.go');b.disabled=true;b.textContent='Sending…';
+ try{await sendFb({kind:'listing',ctx:'directory',about:'Directory: '+L.name+', '+L.city,type:'Directory listing',name:dirf.who.value.trim(),listing:L});
+  dirDone.innerHTML=`<h3>Thank you!</h3><p style="margin:0"><b>${esc(L.name)}</b> in ${esc(L.city)} will appear once it has been checked.</p><div class="act"><button type="button" class="go" onclick="this.closest('dialog').close()">Close</button></div>`}
+ catch(err){dirDone.innerHTML=`<h3>Couldn't send it</h3><p style="margin:0">Please try again in a moment.</p><div class="act"><button type="button" onclick="this.closest('dialog').close()">Close</button></div>`}
+ b.disabled=false;b.textContent='Send for checking';dirf.hidden=true;dirDone.hidden=false});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-dir-add]')){openDir();return}
+ const r=e.target.closest('[data-dir-rec]');if(r){const id=r.dataset.dirRec,k='fbv:dir-'+id;if(localStorage.getItem(k)){flash('Already noted, thanks');return}
+  try{localStorage.setItem(k,'up')}catch(_){}r.setAttribute('aria-pressed','true');const d=DIR.find(x=>x.id===id);if(d)d.rec++;
+  sendFb({kind:'vote',ctx:'dir-'+id,about:'Directory: '+(d?d.name:id),vote:'up'}).catch(()=>{});flash('Thanks! Recommendation added');setTimeout(drawDir,600)}
+});
+loadDir();
 
 /* ================= loop ================= */
 const clock=new THREE.Clock();const q=new THREE.Quaternion(),tmpV=V(0,0,0);

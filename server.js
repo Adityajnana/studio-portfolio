@@ -96,10 +96,59 @@ function feedback(req, res) {
       msg: clip(o.msg, 2000), bike: clip(o.bike, 80), name: clip(o.name, 60), contact: clip(o.contact, 100),
       vote: o.vote === 'up' ? 'up' : undefined,
     };
+    if (o.kind === 'listing') {
+      row.kind = 'listing';
+      row.listing = {
+        name: clip(o.listing && o.listing.name, 80), type: clip(o.listing && o.listing.type, 40),
+        city: clip(o.listing && o.listing.city, 60), area: clip(o.listing && o.listing.area, 80),
+        phone: clip(o.listing && o.listing.phone, 30), link: clip(o.listing && o.listing.link, 200),
+        notes: clip(o.listing && o.listing.notes, 400), yezdi: !!(o.listing && o.listing.yezdi),
+      };
+      if (!row.listing.name || !row.listing.city) return send(res, 400, 'Name and city needed');
+    }
     if (row.kind === 'note' && !row.msg) return send(res, 400, 'Empty');
     fs.mkdir(FEEDBACK_DIR, { recursive: true }, () =>
       fs.appendFile(FEEDBACK_FILE, JSON.stringify(row) + '\n', err => (err ? send(res, 500, 'Could not save') : send(res, 201, 'Saved')))
     );
+  });
+}
+
+
+// ---- Parts and mechanic directory for /yezdi/ ----
+// GET  /api/directory            public: approved listings with "recommended" counts
+// POST /api/directory (key)      {action:'approve', listing} or {action:'remove', id}
+const DIR_FILE = path.join(FEEDBACK_DIR, 'yezdi-directory.json');
+const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
+function directory(req, res) {
+  if (req.method === 'GET') {
+    const list = readJSON(DIR_FILE, []);
+    const rec = {};
+    try {
+      fs.readFileSync(FEEDBACK_FILE, 'utf8').split('\n').forEach(l => {
+        if (!l.includes('"dir-')) return;
+        try { const r = JSON.parse(l); if (r.kind === 'vote' && r.ctx.startsWith('dir-')) rec[r.ctx.slice(4)] = (rec[r.ctx.slice(4)] || 0) + 1; } catch {}
+      });
+    } catch {}
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    return res.end(JSON.stringify(list.map(x => ({ ...x, rec: rec[x.id] || 0 }))));
+  }
+  if (req.method !== 'POST') return send(res, 405, 'Method not allowed');
+  if (!FEEDBACK_KEY || req.headers['x-feedback-key'] !== FEEDBACK_KEY) return send(res, 403, 'Forbidden');
+  let body = '';
+  req.on('data', c => { body += c; if (body.length > 10000) req.destroy(); });
+  req.on('end', () => {
+    let o; try { o = JSON.parse(body); } catch { return send(res, 400, 'Bad JSON'); }
+    let list = readJSON(DIR_FILE, []);
+    if (o.action === 'remove') list = list.filter(x => x.id !== o.id);
+    else if (o.action === 'approve' && o.listing) {
+      const L = o.listing;
+      const item = { id: clip(L.id, 40) || Date.now().toString(36), name: clip(L.name, 80), type: clip(L.type, 40), city: clip(L.city, 60), area: clip(L.area, 80),
+        phone: clip(L.phone, 30), link: /^https?:\/\//.test(L.link || '') ? clip(L.link, 200) : '', notes: clip(L.notes, 400), yezdi: !!L.yezdi, added: new Date().toISOString().slice(0, 10) };
+      if (!item.name || !item.city) return send(res, 400, 'Name and city needed');
+      list = list.filter(x => x.id !== item.id).concat(item);
+    } else return send(res, 400, 'Unknown action');
+    fs.mkdir(FEEDBACK_DIR, { recursive: true }, () =>
+      fs.writeFile(DIR_FILE, JSON.stringify(list, null, 1), err => (err ? send(res, 500, 'Could not save') : send(res, 200, 'OK'))));
   });
 }
 
@@ -113,6 +162,7 @@ http
     }
 
     if (urlPath === '/api/feedback') return feedback(req, res);
+    if (urlPath === '/api/directory') return directory(req, res);
 
     // Subdomain routing: clinic.yourdomain.in -> /clinic
     // campus.example.com or campus-portal.up.railway.app both serve /campus/.

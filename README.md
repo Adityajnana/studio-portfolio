@@ -39,6 +39,7 @@ Visitors' notes and "Helpful" votes are saved by the server to `yezdi-feedback.j
 1. In Railway, open the service, then **+ New → Volume** (or right-click the service → Attach volume) and mount it at `/data`.
 2. Under **Variables**, add `FEEDBACK_DIR` = `/data` and `FEEDBACK_KEY` = a long password only you know.
 3. Read the feedback at `/yezdi/feedback.html` with that key. It can also be downloaded as CSV.
+4. The same page lists mechanics and parts shops that riders suggest for the directory. Nothing appears publicly until you press **Approve and publish**; **Remove** takes a listing down.
 
 Without the volume, feedback is still accepted but is wiped on every redeploy.
 
