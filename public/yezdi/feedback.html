@@ -21,7 +21,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;b
 </style>
 </head>
 <body>
-<header><h1>Community feedback</h1><p>Notes, directory suggestions and "Helpful" votes from the Yezdi D250 workshop page. Private: needs the key set as FEEDBACK_KEY on Railway.</p></header>
+<header><h1>Community feedback</h1><p>Notes, directory suggestions and "Helpful" votes from the Yezdi D250 and Roadking workshop pages. Private: needs the key set as FEEDBACK_KEY on Railway.</p></header>
 <main>
 <form id="f"><input id="k" type="password" placeholder="Feedback key" required autocomplete="current-password"><button>Show feedback</button></form>
 <p id="err"></p>
@@ -40,7 +40,7 @@ async function load(key){
 function draw(){
   const notes=rows.filter(r=>r.kind==='note').reverse(),votes=rows.filter(r=>r.kind==='vote'),lists=rows.filter(r=>r.kind==='listing').reverse();
   const types=[...new Set(notes.map(n=>n.type))];
-  const per={};votes.forEach(v=>{per[v.about||v.ctx]=(per[v.about||v.ctx]||0)+1});
+  const per={};votes.forEach(v=>{const k=(v.page==='roadking'?'Roadking: ':'D250: ')+(v.about||v.ctx);per[k]=(per[k]||0)+1});
   const tf=$('#tf')?$('#tf').value:'';
   $('#out').innerHTML=`<div class="stats"><div><b>${notes.length}</b>notes</div><div><b>${votes.length}</b>helpful votes</div><div><b>${new Set(notes.map(n=>n.ctx)).size}</b>steps or parts commented on</div></div>
   <div class="bar"><select id="tf"><option value="">All kinds</option>${types.map(t=>`<option ${t===tf?'selected':''}>${esc(t)}</option>`).join('')}</select><button id="csv" type="button">Download CSV</button></div>
@@ -49,14 +49,14 @@ function draw(){
    <div class="grid">${['name','type','city','area','phone','link'].map(k=>`<label>${k}<input data-k="${k}" value="${esc(L[k])}"></label>`).join('')}<label class="w">notes<input data-k="notes" value="${esc(L.notes)}"></label><label><input type="checkbox" data-k="yezdi" ${L.yezdi?'checked':''}> Yezdi/Jawa</label></div>
    <button type="button" data-approve="${i}">Approve and publish</button></div>`}).join('')||'<p>No suggestions yet.</p>'}</div>
   <h3>Published (${approved.length})</h3><table><tr><th>Name</th><th>Type</th><th>City</th><th>Recommended</th><th></th></tr>${approved.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.type)}</td><td>${esc(a.city)}</td><td>${a.rec}</td><td><button type="button" data-remove="${esc(a.id)}">Remove</button></td></tr>`).join('')||'<tr><td colspan="5">None yet.</td></tr>'}</table>
-  <h2>Notes</h2>${notes.filter(n=>!tf||n.type===tf).map(n=>`<div class="note"><div class="meta">${esc(new Date(n.at).toLocaleString())} · ${esc(n.type)}${n.bike?' · '+esc(n.bike):''}${n.name?' · '+esc(n.name):''}${n.contact?' · '+esc(n.contact):''}</div><div class="about"><a href="./#${esc(n.ctx==='general'?'work':n.ctx)}" target="_blank">${esc(n.about)}</a></div><div class="msg">${esc(n.msg)}</div></div>`).join('')||'<p>No notes yet.</p>'}
+  <h2>Notes</h2>${notes.filter(n=>!tf||n.type===tf).map(n=>`<div class="note"><div class="meta">${esc(new Date(n.at).toLocaleString())} · <b>${n.page==='roadking'?'Roadking':'D250'}</b> · ${esc(n.type)}${n.bike?' · '+esc(n.bike):''}${n.name?' · '+esc(n.name):''}${n.contact?' · '+esc(n.contact):''}</div><div class="about"><a href="./#${esc(n.ctx==='general'?'work':n.ctx)}" target="_blank">${esc(n.about)}</a></div><div class="msg">${esc(n.msg)}</div></div>`).join('')||'<p>No notes yet.</p>'}
   <h2>Most helpful</h2><table><tr><th>Step or part</th><th>Votes</th></tr>${Object.entries(per).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('')||'<tr><td colspan="2">No votes yet.</td></tr>'}</table>`;
   $('#tf').onchange=draw;
   document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=async()=>{const box=b.closest('.note'),L={};box.querySelectorAll('[data-k]').forEach(i=>L[i.dataset.k]=i.type==='checkbox'?i.checked:i.value);
     const r=await fetch('/api/directory',{method:'POST',headers:{'Content-Type':'application/json','X-Feedback-Key':key()},body:JSON.stringify({action:'approve',listing:L})});b.textContent=r.ok?'Published ✓':'Failed ('+r.status+')';if(r.ok)refresh()});
   document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=async()=>{if(!confirm('Remove this listing from the public directory?'))return;
     const r=await fetch('/api/directory',{method:'POST',headers:{'Content-Type':'application/json','X-Feedback-Key':key()},body:JSON.stringify({action:'remove',id:b.dataset.remove})});if(r.ok)refresh()});
-  $('#csv').onclick=()=>{const cols=['at','kind','about','type','msg','bike','name','contact','ctx'];
+  $('#csv').onclick=()=>{const cols=['at','page','kind','about','type','msg','bike','name','contact','ctx'];
     const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';
     const csv=[cols.join(',')].concat(rows.map(r=>cols.map(c=>q(r[c])).join(','))).join('\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='yezdi-feedback.csv';a.click()};

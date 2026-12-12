@@ -12,7 +12,8 @@ The studio's home page plus three sample client websites, all served by one tiny
 | `/campus/` | Demo portal: Kaveri Valley College campus portal for students, teachers and leaders (see `public/campus/README.md`) |
 | `/team/` | Demo portal: Manasa Mitra Trust team portal for a mental-health NGO's field team, programme lead and data desk (see `public/team/README.md`) |
 | `/yezdi/` | Interactive 3D Yezdi D250 workshop: fix guides with animated close-ups, labelled parts, wiring, symptom finder, engine sound, community feedback |
-| `/yezdi/feedback.html` | Private reader for the workshop's community feedback (needs `FEEDBACK_KEY`) |
+| `/roadking/` | The same workshop for the Yezdi Roadking, with figures from the Roadking/Oilking owner's manual |
+| `/yezdi/feedback.html` | Private reader for the workshop's community feedback (needs `FEEDBACK_KEY`); covers both workshop pages |
 
 Every sample site shows a "fictional business" ribbon at the top.
 

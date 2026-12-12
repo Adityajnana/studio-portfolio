@@ -13,7 +13,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = path.join(__dirname, 'public');
-const SITES = ['clinic', 'cafe', 'coaching', 'mindcare', 'campus', 'team', 'skp', 'yezdi'];
+const SITES = ['clinic', 'cafe', 'coaching', 'mindcare', 'campus', 'team', 'skp', 'yezdi', 'roadking'];
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -95,6 +95,7 @@ function feedback(req, res) {
       ctx: clip(o.ctx, 80), about: clip(o.about, 160), type: clip(o.type, 60),
       msg: clip(o.msg, 2000), bike: clip(o.bike, 80), name: clip(o.name, 60), contact: clip(o.contact, 100),
       vote: o.vote === 'up' ? 'up' : undefined,
+      page: o.page === 'roadking' ? 'roadking' : 'd250',
     };
     if (o.kind === 'listing') {
       row.kind = 'listing';

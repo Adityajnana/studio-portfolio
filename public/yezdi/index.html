@@ -187,7 +187,8 @@ header nav .navbtn{flex:none;background:var(--sign);color:#1a1a1a;border:0;borde
 #dird .act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 #dird .act button,#dird .act a{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
 #dird .act .go{background:var(--wine);border-color:var(--wine);color:#fff}#dird small{color:var(--mute);font-size:13px;font-weight:400}#dird .hp{position:absolute;left:-9999px}
-header .home{display:inline-block;font-size:13px;color:inherit;opacity:.7;text-decoration:none;margin-bottom:4px}header .home:hover{opacity:1;text-decoration:underline}
+header p a{color:#fff;text-decoration:underline;font-weight:600;white-space:nowrap}
+header .home{display:inline-block;font-size:13px;color:inherit;opacity:.7;text-decoration:none;margin-bottom:4px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -195,13 +196,12 @@ header .home{display:inline-block;font-size:13px;color:inherit;opacity:.7;text-d
 
 <header>
   <div><a class="home" href="/">← Studio home</a><h1>Yezdi D250 workshop</h1>
-  <p>Pick a fix and step through it beside the bike, or tap any part to label it. 248.5 cc two-stroke single, 4-speed, one lever for kick and gears, auto-clutch.</p></div>
+  <p>Pick a fix and step through it beside the bike, or tap any part to label it. 248.5 cc two-stroke single, 4-speed, one lever for kick and gears, auto-clutch. <a href="/roadking/">Roadking version</a></p></div>
   <div class="beat" role="group" aria-label="Engine sound">
     <button id="beat" aria-pressed="false">Hear the beat</button>
     <label for="bpos">Recording</label><input id="bpos" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the recording"><output id="bposv" for="bpos">0:00</output>
-    <small>A real Yezdi D250 Classic idling and revving, with and without the dB killers in the long silencers. Audio from the YouTube video “Yezdi D250 Classic Pure Sound”. <a href="https://www.youtube.com/results?search_query=Yezdi+D250+Classic+Pure+Sound+long+flutes+mufflers">Watch it</a></small>
   </div>
-  <nav aria-label="Sections"><a href="#work">Workshop</a><a href="#specs">Specs</a><a href="#videos">Videos</a><a href="#sources">Sources</a><a href="#directory">Parts &amp; mechanics</a><a href="#community">Community</a><button class="navbtn" data-fb-open data-ctx="general">Give feedback</button></nav>
+  <nav aria-label="Sections"><a href="#work">Workshop</a><a href="#specs">Specs</a><a href="#directory">Parts &amp; mechanics</a><a href="#community">Community</a><button class="navbtn" data-fb-open data-ctx="general">Give feedback</button></nav>
 </header>
 
 <div id="work">
@@ -270,31 +270,6 @@ header .home{display:inline-block;font-size:13px;color:inherit;opacity:.7;text-d
   </div>
 </section>
 
-<section class="band" id="videos" style="background:var(--zone)">
-  <div class="wrap two">
-    <div>
-      <h2>Videos, and how they join the model</h2>
-      <p>The model shows where things are and how they move; a video shows real hands doing it. Confirmed so far: a video of a <a href="https://www.youtube.com/watch?v=KHfZMjzFlgY">new Pacco 47 carburettor being fitted to a 1984 D250 Classic</a>. Each guide links to a YouTube search for its job.</p>
-    </div>
-    <div>
-      <h3>To pin a clip to a step</h3>
-      <ul class="vidsteps">
-        <li><b>Find the moment.</b> Note the second where the hands do the step, for example the air screw turned at 2:15.</li>
-        <li><b>Tie it to a step.</b> In this page's source each guide step is one line of data. Add <code>yt:"VIDEO_ID", t:135</code> to it and the step gets a “Watch this step” link that opens at 2:15.</li>
-        <li><b>Prefer D250 clips.</b> Roadking and Jawa 250/350 clips help with shared parts (clutch, chain, points); carburettors and electrics differ by model and year.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="sources">
-  <div class="wrap">
-    <h2>Sources</h2>
-    <p class="lead">The Old Rare Motorcycles blog manual, its Scribd copy and the xBhp D250 article could not be opened from the environment that built this page, so none of their figures are quoted here.</p>
-    <ul id="srclist" style="margin-top:12px"></ul>
-  </div>
-</section>
-
 <section id="directory" class="band"><div class="wrap">
   <h2>Parts &amp; mechanics</h2>
   <p>Mechanics, parts shops and machine shops that riders recommend for Yezdis. Every listing comes from the community and is checked before it appears. Always confirm prices and stock on the phone first.</p>
@@ -346,6 +321,7 @@ header .home{display:inline-block;font-size:13px;color:inherit;opacity:.7;text-d
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
+
 const ENG='Engine', FUEL='Fuel system', IGN='Ignition', ELE='Electrics', DRV='Drive', CHS='Chassis', CTL='Controls', LGT='Headlight';
 const P={
  tank:{n:'Fuel tank',s:FUEL,w:'Holds the petrol-oil premix. The cap is vented so fuel can flow out as the level drops.',a:'Like a water bottle with a sealed lid: block the vent and the flow stops, just as fuel stops when the cap vent clogs.',f:['Rust flakes block the tap filter','Blocked cap vent: bike dies after a few km, restarts after opening the cap'],c:'Ride with the cap loosened. If the dying stops, the vent is blocked.',g:'fuel'},
@@ -427,6 +403,7 @@ const TAGS={
  engine:['cylinderHead','sparkPlug','cylinder','piston','carb','clutchPack','gearbox','dynamo','crankcase','sprocketF'],
  wiring:['battery','coil','regulator','dynamo','ignSwitch','bulb','horn','tail','sparkPlug']
 };
+
 
 /* guides: each step {x text, p part, v view, a bike animation, d close-up [scene, mode], yt video id, t seconds} */
 const CK=' <span class="chk">check</span>';
@@ -594,6 +571,7 @@ const G=[
   q:'Yezdi brake shoe replacement'}
 ];
 const gById=Object.fromEntries(G.map(g=>[g.id,g]));
+
 const S=[
  {n:'Won\'t start',c:[['Fouled or wet plug','plug',90],['Flooded from over-tickling','nostart',75],['No fuel flow: tap, vent or filter','fuel',60],['Weak or no spark: points, coil, cap','points',50],['Low compression or air leak','nostart',30]]},
  {n:'Starts, then dies',c:[['Blocked cap vent or tap filter','fuel',80],['Pilot jet blocked','carb',70],['Idle set too low or air screw wrong','carb',55],['Water in the float bowl','fuel',40]]},
@@ -640,11 +618,12 @@ const SRC=[
  ['xBhp: Yezdi D250 Classic, forever bike','https://www.xbhp.com/machines/bike-98-yezdi-d-250-classic-forever-bike-forever-value/']
 ];
 
+
 /* ================= static lower sections ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('#spectable tbody').innerHTML=SPECS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
-$('#srclist').innerHTML=SRC.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+
 
 
 /* ================= "Hear the beat": real recording of a Yezdi D250 Classic, looped ================= */
@@ -742,6 +721,7 @@ const mat={
  white:M('#f4f1ea',0,0.4),red:M('#b3121a',0.1,0.3,{emissive:'#5a0006'}),bulb:M('#fff6d8',0,0.2,{emissive:'#ffd27a',emissiveIntensity:0.9}),
  cork:M('#a8763f',0,0.85),copper:M('#b87333',0.9,0.3),battery:M('#2b2b2b',0,0.6),dial:M('#f5f5f0',0,0.5)
 };
+
 
 /* ================= close-up (detail) library ================= */
 const PI=Math.PI, TAU=PI*2;
@@ -1288,6 +1268,7 @@ DS.drum=(g,m)=>{
   return ap>0.1?'Brake on: the cam turns and pushes the shoe tops apart, pressing the liners on the spinning drum. Friction slows the wheel.':'Brake off: springs pull the shoes in, leaving a small gap to the drum.';
  }};
 };
+
 /* geometry helpers (all in world coords) */
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 function mesh(g,m,p){const o=new THREE.Mesh(g,m);if(p)o.position.copy(p);return o}
@@ -1484,6 +1465,7 @@ const WIRES={
 };
 const colOf={'w-ht':'#f2f2f2'};CIRC.forEach(c=>colOf[c.id]=c.c);
 Object.entries(WIRES).forEach(([id,list])=>{add(id,...list.map(p=>tube(p,id==='w-ht'?0.006:0.0055,WM(colOf[id]),false,60)));GR[id].visible=false});
+
 
 /* ================= views, state ================= */
 const EX={
@@ -1778,4 +1760,5 @@ route(true);addEventListener('hashchange',()=>route(false));
 frame();
 }
 }
+
 </script></body></html>
