@@ -13,6 +13,7 @@ The studio's home page plus three sample client websites, all served by one tiny
 | `/team/` | Demo portal: Manasa Mitra Trust team portal for a mental-health NGO's field team, programme lead and data desk (see `public/team/README.md`) |
 | `/yezdi/` | Interactive 3D Yezdi D250 workshop: fix guides with animated close-ups, labelled parts, wiring, symptom finder, engine sound, community feedback |
 | `/roadking/` | The same workshop for the Yezdi Roadking, with figures from the Roadking/Oilking owner's manual |
+| `/house/` | 3D model of a client's ground-floor house plan on its site, with orbit controls, room jumps and a suggestions form (not linked from the home page; hidden from search engines) |
 | `/yezdi/feedback.html` | Private reader for the workshop's community feedback (needs `FEEDBACK_KEY`); covers both workshop pages |
 
 Every sample site shows a "fictional business" ribbon at the top.
@@ -54,6 +55,10 @@ Once you own a domain, add these in Railway under **Settings → Networking → 
 - `team.yourstudio.in`, or a host such as `team-portal.up.railway.app` → the NGO team portal (first label `team` or starting with `team-`)
 
 The server routes each subdomain to the right sample automatically.
+
+### Suggestions for the house model
+
+Suggestions sent from `/house/` are saved to `house-suggestions.jsonl` in the same folder as the Yezdi feedback (`FEEDBACK_DIR`), so the same volume keeps them. To read them, open `/house/`, scroll to Suggestions, open **Owner: read all suggestions** and enter your `FEEDBACK_KEY`. Each one has a **Show this view** button that moves the camera to where the sender was looking.
 
 ## Things to change before showing clients
 

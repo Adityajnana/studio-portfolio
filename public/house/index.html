@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mundadi house 3D model</title>
+<meta name="claude:search" content="An interactive 3D model of a single-storey house built from a 37 by 36 foot ground floor plan, set on a cleared plot with palms and trees. Rotate, zoom, cut the walls down, hide the roof and jump to each room. Below are the room, door and window schedule read from the plan and a suggestions board where reviewers leave comments tied to a camera view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#17120f);--ink:light-dark(#22180f,#f3ebe3);--mut:light-dark(#6d5f52,#b9a999);--line:light-dark(#e6dbcf,#3a2f27);--card:light-dark(#fff,#211a15);--lat:#a8432a;--lat2:light-dark(#f4e1d6,#3b2219);--acc:#e9a23b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:0 14px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--lat);color:#fff7f0}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;padding-top:18px;padding-bottom:14px}
+header h1{font-size:clamp(28px,4.4vw,46px)}
+header p{margin:4px 0 0;opacity:.9;max-width:70ch}
+header nav{display:flex;gap:14px;flex-wrap:wrap}header nav a{color:#fff7f0;font-weight:600}
+</style>
+<header><div class="wrap">
+<div><h1>Ground floor house, Mundadi</h1><p>3BHK-style plan · 37′ × 36′ plinth (1,332 sft) · sitout and car porch 343 sft · total 1,780 sft</p></div>
+<nav><a href="#model">Model</a><a href="#plan">Plan read-out</a><a href="#site">Site</a><a href="#suggest">Suggestions</a></nav>
+</div></header>
+
+<style>
+#model{position:relative;height:min(74vh,760px);min-height:440px;background:#cfe0ea}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#2b3a44;font-weight:600}
+.bar{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar button,.bar label{background:rgba(255,255,255,.92);color:#22180f;border:0;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.bar button.on{background:#22180f;color:#fff}
+.bar label{display:flex;align-items:center;gap:8px;border-radius:10px;padding:0 12px;min-height:44px;font-size:14px}
+.bar input[type=range]{width:110px}
+.rooms{position:absolute;left:10px;bottom:10px;right:10px;display:flex;gap:6px;overflow-x:auto;pointer-events:auto;padding-bottom:4px}
+.rooms button{flex:none;background:rgba(34,24,15,.82);color:#fff;border:0;font-size:14px}
+.hint{position:absolute;right:12px;top:64px;background:rgba(255,255,255,.88);color:#22180f;font-size:13px;padding:6px 10px;border-radius:8px;max-width:250px}
+.compass{position:absolute;right:12px;bottom:66px;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font:800 14px Archivo,sans-serif;color:#a8432a}
+.compass span{display:block;transform-origin:center}
+</style>
+<section id="model">
+<canvas id="cv"></canvas>
+<div id="load">Loading 3D model…</div>
+<div class="bar">
+<button id="vOver" class="on">Overview</button><button id="vFront">Front</button><button id="vTop">Plan view</button>
+<button id="tRoof">Roof: off</button><button id="tLab" class="on">Labels</button><button id="tSite" class="on">Site</button>
+<label>Wall height <input id="wh" type="range" min="1" max="10" step="0.5" value="10"><b id="whv">10′</b></label>
+</div>
+<div class="hint" id="hint">Drag to rotate · right-drag or two fingers to pan · scroll or pinch to zoom. Pick a room below to stand inside it.</div>
+<div class="compass" title="North"><span id="needle">N ▲</span></div>
+<div class="rooms" id="rooms"></div>
+</section>
+
+<style>
+section.band{padding:40px 0}
+.lead{color:var(--mut);max-width:75ch;margin:0 0 18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;align-items:start}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.fig{background:var(--lat2);border-radius:14px;padding:14px}
+.fig b{display:block;font:800 30px/1 Archivo,sans-serif;color:var(--lat)}
+.fig span{font-size:14px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+h3{font-size:20px;margin:22px 0 8px}
+</style>
+<section class="band" id="plan"><div class="wrap">
+<h2>The plan reads true to scale: 37′ × 36′</h2>
+<p class="lead">I measured the walls from the PDF's own drawing lines, not from the picture. The drawn 37′ and 36′ overall lengths match the written room sizes plus wall thicknesses to within an inch, so the model follows the drawing. On an A4 sheet the drawing comes out at about 1:86, which is not a standard print scale. Treat it as "not to scale" for printing, and go by the written dimensions.</p>
+<div class="figs">
+<div class="fig"><b>37′ × 36′</b><span>plinth, east–west × south–north</span></div>
+<div class="fig"><b>9″</b><span>outer and main walls (0.75′)</span></div>
+<div class="fig"><b>4½″</b><span>toilet, store and pooja partitions (≈6″ plastered)</span></div>
+<div class="fig"><b>North</b><span>the front and sitout face north. The plan's north arrow points down, so its left side is east.</span></div>
+</div>
+<p class="note">Check: along the north wall, 0.75 + 22.75 (living) + 0.75 + 12 (bedroom) + 0.75 = 37.0′. Along the east wall, 0.75 + 11 (master bedroom) + 0.75 + 6.25 (stair) + 0.75 + 4.5 (common toilet) + 0.75 + 10.5 (bedroom) + 0.75 = 36.0′.</p>
+
+<div class="grid2">
+<div>
+<h3>Rooms</h3>
+<table class="stack"><thead><tr><th>Room</th><th>Size (written)</th><th>Area</th><th>Position</th></tr></thead><tbody id="roomT"></tbody></table>
+</div>
+<div>
+<h3>Doors, windows and ventilators</h3>
+<table class="stack"><thead><tr><th>Mark</th><th>Where</th><th>Width</th><th>Height used</th></tr></thead><tbody id="openT"></tbody></table>
+<p class="note">The plan gives widths only. For heights I used common Karnataka practice: doors 7′, windows 4′ high on a 3′ sill, ventilators 2′ × 1½′ at 7′. Floor-to-roof height is 10′ and the plinth 1½′. These are assumptions, so change them if the architect specifies otherwise.</p>
+</div>
+</div>
+
+<h3>Walls</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Wall</th><th>Length</th><th>Thickness</th><th>Openings in it</th></tr></thead><tbody id="wallT"></tbody></table></div>
+<h3>Things I had to interpret</h3>
+<ul class="note">
+<li>The dashed band between kitchen and dining (about 6′ wide) is shown as an open arch with a lintel at 7′. It could instead be a serving counter. Tell me which.</li>
+<li>The store (5′ × 4′6″) opens into the utility through a 2′6″ gap in its top wall. The pooja opens onto the dining through a 3′6″ opening.</li>
+<li>The kitchen's L-shaped platform is 2′ deep along the south and west walls. The utility has a wash counter.</li>
+<li>The staircase is a dog-leg, 6′3″ wide. It rises west from the lobby, turns at a landing by the west wall and comes back east. The 105 sft head room on the terrace covers it.</li>
+<li>The utility has an outside door on the east wall, beside the car porch, with a landing and a step.</li>
+</ul>
+</div></section>
+
+<style>
+#site{background:var(--lat2)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip figure{flex:none;width:min(80vw,340px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;border-radius:12px;display:block;aspect-ratio:16/9;object-fit:cover}
+.strip figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+</style>
+<section class="band" id="site"><div class="wrap">
+<h2>The site: a flat, cleared laterite plot</h2>
+<p class="lead">From the video: level red laterite soil with dry grass, already marked out with string lines and laterite blocks at the corners. A concrete lane with a gate post runs along one edge, and the plot is ringed by tall broadleaf trees, coconut palms and areca palms. The model uses these. The video doesn't show the plot size or which edge the lane is on, so I've assumed a 64′ × 72′ plot with the lane on the north (entrance) side.</p>
+<div class="strip" id="strip"></div>
+</div></section>
+
+<style>
+.sform{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sform input,.sform select,.sform textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sform textarea{min-height:120px;resize:vertical}
+.sform .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.sform .chk{display:flex;gap:8px;align-items:center;font-size:15px}
+.sform .chk input{width:22px;height:22px}
+.go{background:var(--lat);color:#fff;border:0;font-weight:600}
+#slist{display:grid;gap:12px}
+.sug{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.sug .m{font-size:13px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sug p{margin:6px 0;white-space:pre-wrap}
+.sug .tag{background:var(--lat2);color:var(--lat);border-radius:99px;padding:2px 10px;font-weight:600}
+.sug .done{opacity:.55}
+#smsg{font-size:14px;color:var(--mut);min-height:1.4em}
+</style>
+<section class="band" id="suggest"><div class="wrap">
+<h2>Suggestions</h2>
+<p class="lead">Walk around the model, then write what you'd change. Tick "attach my current view" so the camera angle is saved with your note, and the designer can jump straight to what you were looking at. Notes go privately to the designer; you can see the ones you sent from this device.</p>
+<div class="grid2">
+<form class="sform" id="sf">
+<div class="row">
+<label>Your name<input id="sn" maxlength="60" required autocomplete="name"></label>
+<label>About<select id="sr"></select></label>
+</div>
+<label>Suggestion<textarea id="st" maxlength="2000" required placeholder="e.g. Make the master bedroom window wider, or move the pooja to the north-east corner."></textarea></label>
+<label class="chk"><input type="checkbox" id="sv" checked> Attach my current 3D view</label>
+<button class="go" type="submit">Send suggestion</button>
+<div id="smsg"></div>
+</form>
+<div><div id="slist"><p class="note">Loading suggestions…</p></div></div>
+</div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const STILLS=[1,2,3,4,5].map(i=>`img/site-${i}.jpg`);
+const CAPS=["Lane and gate post on the right edge, marking stones in place","String lines and laterite blocks at the corners","Looking across the plot towards the trees","Palm-fringed boundary, coconut and areca","Marking out the setting-out lines"];
+document.getElementById('strip').innerHTML=STILLS.map((s,i)=>`<figure><img src="${s}" alt="Site video still ${i+1}"><figcaption>${CAPS[i]}</figcaption></figure>`).join('');
+
+/* ---------- PLAN DATA (feet; x east, y north from the plan's south-west outer corner) ---------- */
+const H=10, PL=1.5;
+const ROOMS=[
+ {n:"Living",s:"22′9″ × 13′0″",a:295.8,r:[0.75,22.25,23.5,35.24],c:"#d9c7a8",p:"North-east, behind the sitout"},
+ {n:"Dining",s:"12′3″ × 9′0″",a:110.3,r:[6.25,12.5,18.5,21.5],c:"#d9c7a8",p:"Centre"},
+ {n:"Kitchen",s:"11′0″ × 11′0″",a:121,r:[7,0.75,18,11.76],c:"#cfd6d2",p:"South, centre"},
+ {n:"Utility",s:"5′6″ × 11′0″",a:60.5,r:[0.75,0.75,6.25,11.76],c:"#c6ccd0",p:"South-east corner"},
+ {n:"Store",s:"5′0″ × 4′6″",a:22.5,r:[0.75,12.5,5.75,17],c:"#c6ccd0",p:"East, off the utility"},
+ {n:"Pooja",s:"5′0″ × 4′0″",a:20,r:[0.75,17.5,5.75,21.5],c:"#e8d79a",p:"East (north-east of centre), opens to dining"},
+ {n:"Master bedroom",s:"12′0″ × 11′0″",a:132,r:[24.25,0.75,36.25,11.76],c:"#c9b79b",p:"South-west corner"},
+ {n:"Attached toilet",s:"5′0″ × 7′0″",a:35,r:[18.49,0.75,23.5,7.75],c:"#bcd3dc",p:"Off the master bedroom"},
+ {n:"Bedroom",s:"12′0″ × 10′6″",a:126,r:[24.25,24.75,36.25,35.24],c:"#c9b79b",p:"North-west corner"},
+ {n:"Common toilet",s:"7′6″ × 4′6″",a:33.8,r:[28.74,19.5,36.25,24],c:"#bcd3dc",p:"West, off the lobby"},
+ {n:"Staircase",s:"6′3″ wide",a:null,r:[27.42,12.5,36.25,18.74],c:"#d7d2cb",p:"West, dog-leg to terrace"},
+ {n:"Lobby",s:"about 4′ × 11′",a:null,r:[24.25,12.5,28.24,24],c:"#d9c7a8",p:"Links dining to bedrooms"},
+ {n:"Sitout",s:"16′0″ × 8′0″",a:128,r:[0,36,16,44],c:"#b9a58a",p:"North front, outside"},
+ {n:"Car porch",s:"10′0″ × 20′0″",a:215,r:[-10.75,24,0,44],c:"#a9a59e",p:"East side, outside"},
+];
+// openings: t type, w wall id, a from, b to (along wall), sill, head
+const OP={D1:{sill:0,head:7},D2:{sill:0,head:7},MD:{sill:0,head:7},W:{sill:3,head:7},V:{sill:7,head:8.5},A:{sill:0,head:7},P:{sill:0,head:6.5}};
+const WALLS=[
+ {id:"S",n:"South outer wall",r:[0,0,37,0.75],o:[["W",10.25,14.25,"Kitchen"],["V",20,22,"Attached toilet"],["W",28.24,32.25,"Master bedroom"]]},
+ {id:"N",n:"North outer wall (front)",r:[0,35.24,37,36],o:[["MD",1,5,"Living (main door)"],["W",10.25,15.24,"Living"],["W",27.75,32.75,"Bedroom"]]},
+ {id:"Ea",n:"East outer wall",r:[0,0,0.75,36],o:[["D1",8.76,11.76,"Utility (outside door)"],["W",26.75,30.75,"Living, onto car porch"]]},
+ {id:"We",n:"West outer wall",r:[36.25,0,37,36],o:[["W",3.75,8.76,"Master bedroom"],["W",13.63,17.62,"Staircase"],["V",20.75,22.75,"Common toilet"],["W",27.5,32.5,"Bedroom"]]},
+ {id:"i1",n:"Utility | kitchen",r:[6.25,0.75,7,11.76],o:[["D1",8.76,11.76,"Utility to kitchen"]]},
+ {id:"i2",n:"Store top (utility side)",r:[0.75,11.76,6.25,12.5],o:[["A",3.25,5.75,"Store entry from utility"]]},
+ {id:"i3",n:"Kitchen | dining",r:[6.25,11.76,18.49,12.5],o:[["A",11.5,17.74,"Arch, kitchen to dining"]]},
+ {id:"i4",n:"Store and pooja | dining",r:[5.75,12.5,6.25,21.5],t:.5,o:[["P",17.75,21.25,"Pooja opening"]]},
+ {id:"i5",n:"Store | pooja",r:[0.75,17,5.75,17.5],t:.5,o:[]},
+ {id:"i6",n:"Dining and pooja | living",r:[0.75,21.5,15.5,22.25],o:[]},
+ {id:"i7",n:"Kitchen | attached toilet",r:[18,0.75,18.49,8.26],t:.5,o:[]},
+ {id:"i8",n:"Attached toilet | passage",r:[18,7.75,23.5,8.26],t:.5,o:[]},
+ {id:"i9",n:"Attached toilet and passage | master bedroom",r:[23.5,0.75,24.25,12.5],o:[["D2",5.25,7.75,"Master bedroom to attached toilet"]]},
+ {id:"i10",n:"Master bedroom | stair and lobby",r:[24.25,11.76,36.25,12.5],o:[["D1",24.25,27.25,"Master bedroom door"]]},
+ {id:"i11",n:"Living | lobby and bedroom",r:[23.5,21.5,24.25,35.24],o:[]},
+ {id:"i12",n:"Common toilet | bedroom",r:[24.25,24,36.25,24.75],o:[["D1",24.25,27.25,"Bedroom door"]]},
+ {id:"i13",n:"Stair | common toilet",r:[28.24,18.74,36.25,19.5],o:[]},
+ {id:"i14",n:"Lobby | common toilet",r:[28.24,19.5,28.74,24],t:.5,o:[["D2",21.5,24,"Common toilet door"]]},
+];
+const LIVE=["Living","Dining","Kitchen","Master bedroom","Bedroom","Sitout"];
+const ft=v=>{const f=Math.floor(v+1e-6),i=Math.round((v-f)*12);return i===12?`${f+1}′`:i?`${f}′${i}″`:`${f}′`};
+
+// tables
+document.getElementById('roomT').innerHTML=ROOMS.map(r=>`<tr><td>${r.n}</td><td>${r.s}</td><td>${r.a?Math.round(r.a)+' sft':'—'}</td><td>${r.p}</td></tr>`).join('');
+const opRows=[];WALLS.forEach(w=>w.o.forEach(o=>opRows.push([o[0]==="MD"?"M.D":o[0]==="A"?"Opening":o[0]==="P"?"Opening":o[0],o[3],ft(o[2]-o[1]),o[0]==="W"?"4′ on 3′ sill":o[0]==="V"?"1′6″ at 7′":o[0]==="P"?"6′6″":"7′"])));
+document.getElementById('openT').innerHTML=opRows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+document.getElementById('wallT').innerHTML=WALLS.map(w=>{const[x1,y1,x2,y2]=w.r,L=Math.max(x2-x1,y2-y1),T=Math.min(x2-x1,y2-y1);return`<tr><td>${w.n}</td><td>${ft(L)}</td><td>${T<0.6?'4½″':'9″'}</td><td>${w.o.length?w.o.map(o=>`${o[0]==="MD"?"M.D":o[0]==="A"||o[0]==="P"?"Opening":o[0]} ${ft(o[2]-o[1])}`).join(', '):'—'}</td></tr>`}).join('');
+
+/* ---------- SUGGESTIONS (saved by the studio server, /api/house) ---------- */
+const sr=document.getElementById('sr');
+sr.innerHTML=['Whole house','Site and outside',...ROOMS.map(r=>r.n)].map(n=>`<option>${n}</option>`).join('');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slist=document.getElementById('slist'),smsg=document.getElementById('smsg');
+const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let items=[],mode='mine';
+const nm=ls.get('houseName','');if(nm)document.getElementById('sn').value=nm;
+function renderS(){
+ const head=mode==='all'?`<p class="note">All suggestions (owner view). <button id="sMine">Show only mine</button></p>`:`<p class="note">Your suggestions from this device.</p>`;
+ const body=items.length?items.map((s,i)=>`<article class="sug"><div class="m"><b>${esc(s.name)}</b><span class="tag">${esc(s.room)}</span><span>${new Date(s.at||0).toLocaleString()}</span></div><p>${esc(s.text)}</p>${Array.isArray(s.cam)?`<button data-i="${i}">Show this view</button>`:''}</article>`).join(''):'<p class="note">Nothing here yet.</p>';
+ slist.innerHTML=head+body+(mode==='mine'?`<details class="sug"><summary>Owner: read all suggestions</summary><form id="kf" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input id="kk" type="password" placeholder="Feedback key" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--line)" autocomplete="current-password"><button>Open</button></form><p id="km" class="note"></p></details>`:'');
+}
+function showMine(){mode='mine';items=ls.get('houseMine',[]).slice().reverse();renderS()}
+showMine();
+slist.addEventListener('click',e=>{
+ if(e.target.id==='sMine'){showMine();return}
+ const b=e.target.closest('button[data-i]');if(!b)return;const s=items[+b.dataset.i];if(window.flyTo&&s)flyTo(s.cam,s.tgt);document.getElementById('model').scrollIntoView({behavior:'smooth'})});
+slist.addEventListener('submit',async e=>{
+ if(e.target.id!=='kf')return;e.preventDefault();
+ const key=document.getElementById('kk').value,km=document.getElementById('km');km.textContent='Loading…';
+ try{const r=await fetch('/api/house',{headers:{'X-Feedback-Key':key}});if(!r.ok)throw new Error(r.status===403?'Wrong key.':'Could not load ('+r.status+').');
+  items=(await r.json()).sort((a,b)=>(b.at||0)-(a.at||0));mode='all';renderS()}catch(err){km.textContent=err.message}
+});
+document.getElementById('sf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=document.getElementById('sn').value.trim(),text=document.getElementById('st').value.trim();
+ if(!name||!text)return;
+ const doc={name,room:sr.value,text};
+ if(document.getElementById('sv').checked&&window.camState){const c=camState();doc.cam=c.cam;doc.tgt=c.tgt}
+ smsg.textContent='Sending…';
+ try{const r=await fetch('/api/house',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(doc)});
+  if(!r.ok)throw new Error(r.status===429?'Too many in a short time. Try again later.':'Could not send ('+r.status+').');
+  const mine=ls.get('houseMine',[]);mine.push({...doc,at:Date.now()});ls.set('houseMine',mine.slice(-100));ls.set('houseName',name);
+  smsg.textContent='Sent. Thank you!';document.getElementById('st').value='';if(mode==='mine')showMine();
+ }catch(err){smsg.textContent=err.message}
+});
+
+/* ---------- 3D ---------- */
+if(!window.THREE){document.getElementById('load').textContent='The 3D library did not load. Check your connection and reload.';}
+else{
+const cv=document.getElementById('cv'),host=document.getElementById('model');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();S.background=new THREE.Color('#cfe0ea');S.fog=new THREE.Fog('#cfe0ea',160,420);
+const C=new THREE.PerspectiveCamera(45,1,0.3,1200);
+const CTL=new THREE.OrbitControls(C,cv);CTL.enableDamping=true;CTL.maxPolarAngle=Math.PI*0.495;CTL.minDistance=2;CTL.maxDistance=320;
+// centre of house in world: plan (x,y) -> world (x-18.5, z: y-18) ; north = +z
+const X=x=>x-18.5,Z=y=>y-22;
+S.add(new THREE.HemisphereLight('#eaf4ff','#8a5a3c',0.75));
+const sun=new THREE.DirectionalLight('#fff3dd',0.9);sun.position.set(-60,110,-40);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-70,right:70,top:70,bottom:-70,far:300});S.add(sun);
+
+const M=c=>new THREE.MeshLambertMaterial({color:c});
+const mWall=M('#f2ebe1'),mWallOut=M('#efe6d8'),mPlinth=M('#8b3a24'),mSlab=M('#dcd6cc'),mWood=M('#7a4a28'),mFrame=M('#5b3a22'),mGranite=M('#3c3a38'),mStep=M('#c9c1b5');
+const mGlass=new THREE.MeshLambertMaterial({color:'#9ec9e0',transparent:true,opacity:0.45});
+const box=(x1,y1,x2,y2,z1,z2,m,grp,shadow=true)=>{const g=new THREE.BoxGeometry(Math.abs(x2-x1),z2-z1,Math.abs(y2-y1));const o=new THREE.Mesh(g,m);o.position.set(X((x1+x2)/2),(z1+z2)/2,Z((y1+y2)/2));o.castShadow=shadow;o.receiveShadow=true;(grp||S).add(o);return o};
+
+const G={walls:new THREE.Group(),roof:new THREE.Group(),labels:new THREE.Group(),site:new THREE.Group(),fixed:new THREE.Group()};
+Object.values(G).forEach(g=>S.add(g));
+
+// plinth + floors
+box(0,0,37,36,0,PL-0.05,mPlinth,G.fixed,false);
+ROOMS.forEach(r=>{const[x1,y1,x2,y2]=r.r;const out=r.n==="Sitout"||r.n==="Car porch";const top=r.n==="Car porch"?0.3:PL;
+ if(r.n==="Sitout")box(x1,y1,x2,y2,0,top-0.05,mPlinth,G.fixed,false);
+ box(x1,y1,x2,y2,top-0.05,top,M(r.c),G.fixed,false)});
+// passage floor between kitchen and lobby
+box(18,8.26,23.5,12.5,PL-0.05,PL,M('#cfd6d2'),G.fixed,false);box(18.5,12.5,24.25,21.5,PL-0.05,PL,M('#d9c7a8'),G.fixed,false);box(15.5,21.5,24.25,22.25,PL-0.05,PL,M('#d9c7a8'),G.fixed,false);
+// steps
+box(0,44,6.75,44.99,0,1.0,mStep,G.fixed);box(0,44.99,6.75,46,0,0.5,mStep,G.fixed);
+box(-3,8.76,0,12.58,0,1.0,mStep,G.fixed);box(-3,12.58,0,13.42,0,0.5,mStep,G.fixed);
+
+// walls with openings; store wall meshes to scale by cut height
+const wallMeshes=[];
+function wallPiece(x1,y1,x2,y2,z1,z2){if(z2-z1<0.01)return;const o=box(x1,y1,x2,y2,PL+z1,PL+z2,mWall,G.walls);o.userData={z1,z2};wallMeshes.push(o)}
+function openingFill(t,x1,y1,x2,y2,horiz,s,h){
+ const fr=0.18;
+ if(t==="W"||t==="V"){ // frame + glass
+  const mid=horiz?[(y1+y2)/2-0.06,(y1+y2)/2+0.06]:[(x1+x2)/2-0.06,(x1+x2)/2+0.06];
+  const g=horiz?[x1,mid[0],x2,mid[1]]:[mid[0],y1,mid[1],y2];
+  const o=box(g[0],g[1],g[2],g[3],PL+s+fr,PL+h-fr,mGlass,G.walls,false);o.userData={z1:s,z2:h,glass:1};wallMeshes.push(o);
+  [[s,s+fr],[h-fr,h]].forEach(([a,b])=>{const f=box(g[0],g[1],g[2],g[3],PL+a,PL+b,mFrame,G.walls);f.userData={z1:a,z2:b};wallMeshes.push(f)});
+  // mullion
+  if(t==="W"){const c=horiz?(x1+x2)/2:(y1+y2)/2;const mm=horiz?[c-0.06,g[1],c+0.06,g[3]]:[g[0],c-0.06,g[2],c+0.06];const f=box(...mm,PL+s,PL+h,mFrame,G.walls);f.userData={z1:s,z2:h};wallMeshes.push(f)}
+ } else if(t!=="A"&&t!=="P"){ // door leaf, opened ~70°
+  const L=horiz?x2-x1:y2-y1,th=0.15,pv=new THREE.Group();
+  const leaf=new THREE.Mesh(new THREE.BoxGeometry(L-0.1,h-0.05,th),t==="MD"?M('#5a3216'):mWood);leaf.castShadow=true;
+  leaf.position.set((L-0.1)/2,(h-0.05)/2,0);pv.add(leaf);
+  pv.position.set(X(horiz?x1+0.05:(x1+x2)/2),PL,Z(horiz?(y1+y2)/2:y1+0.05));
+  pv.rotation.y=horiz?-1.2:(-Math.PI/2+1.2);G.walls.add(pv);
+ }
+}
+WALLS.forEach(w=>{
+ const[x1,y1,x2,y2]=w.r,horiz=(x2-x1)>=(y2-y1),a0=horiz?x1:y1,a1=horiz?x2:y2;
+ const ops=w.o.map(o=>({t:o[0],a:o[1],b:o[2],...OP[o[0]]})).sort((p,q)=>p.a-q.a);
+ let cur=a0;const seg=(a,b,z1,z2)=>horiz?wallPiece(a,y1,b,y2,z1,z2):wallPiece(x1,a,x2,b,z1,z2);
+ ops.forEach(o=>{if(o.a>cur)seg(cur,o.a,0,H);seg(o.a,o.b,0,o.sill);seg(o.a,o.b,o.head,H);
+  openingFill(o.t,horiz?o.a:x1,horiz?y1:o.a,horiz?o.b:x2,horiz?y2:o.b,horiz,o.sill,o.head);cur=o.b});
+ if(cur<a1)seg(cur,a1,0,H);
+});
+// low wall between stair flights
+wallPiece(27.42,15.5,33.25,15.75,0,3.5);
+// kitchen platforms and wash counter
+[[7,0.75,18,2.75],[7,2.75,9,8.76],[2.25,0.75,6.25,2.26]].forEach(r=>{box(...r,PL,PL+2.65,M('#e9e2d6'),G.fixed);box(...r,PL+2.65,PL+2.8,mGranite,G.fixed)});
+// stairs: 16 risers of 0.625'
+const rz=H/16,mTread=M('#bfb6aa');
+for(let i=0;i<7;i++){const xa=27.42+i*(5.83/7);box(xa,12.5,xa+5.83/7,15.5,PL,PL+rz*(i+1),mTread,G.fixed)}
+box(33.25,12.5,36.25,18.74,PL,PL+rz*8,mTread,G.fixed);
+for(let i=0;i<7;i++){const xb=33.25-(i+1)*(5.83/7);box(xb,15.75,xb+5.83/7,18.74,PL+rz*(8+i),PL+rz*(9+i),mTread,G.fixed)}
+
+// roof slab with stair hole, parapet, head room, porch slabs, columns
+const RT=PL+H;
+box(0,0,37,12.5,RT,RT+0.5,mSlab,G.roof);box(0,12.5,27.42,36,RT,RT+0.5,mSlab,G.roof);box(27.42,18.74,37,36,RT,RT+0.5,mSlab,G.roof);box(33.25,12.5,37,18.74,RT,RT+0.5,mSlab,G.roof);box(27.42,12.5,33.25,15.5,RT,RT+0.5,mSlab,G.roof);
+[[0,0,37,0.5],[0,35.5,37,36],[0,0,0.5,36],[36.5,0,37,36]].forEach(r=>box(...r,RT+0.5,RT+3.5,mWallOut,G.roof));
+const hr=[27,12.25,37,22.75];
+[[27,12.25,37,12.75],[27,22.25,37,22.75],[36.5,12.25,37,22.75]].forEach(r=>box(...r,RT+0.5,RT+8.5,mWallOut,G.roof));
+box(27,12.75,27.5,15.25,RT+0.5,RT+8.5,mWallOut,G.roof);box(27,18.25,27.5,22.25,RT+0.5,RT+8.5,mWallOut,G.roof);box(27,15.25,27.5,18.25,RT+7.5,RT+8.5,mWallOut,G.roof);
+box(26.75,12,37.25,23,RT+8.5,RT+9,mSlab,G.roof);
+box(-10.75,24,16,44,RT-0.5,RT,mSlab,G.roof);box(-10.75,24,16,24.4,RT-1,RT-0.5,mSlab,G.roof);
+const mCol=M('#e9e0d2');
+[[-10.75,24],[-10.75,33.38],[-10.75,43.25],[0,43.25],[15.25,43.25]].forEach(([x,y])=>box(x,y,x+0.75,y+0.75,0,RT-0.5,mCol,G.walls));
+// sitout low wall on east side
+box(15.5,36,16,43.25,PL,PL+2.5,mWallOut,G.walls);
+
+// labels
+function label(txt,sub){const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');
+ x.fillStyle='rgba(34,24,15,.82)';const w=Math.max(x.measureText?0:0,0);x.font='700 56px Archivo, sans-serif';const tw=Math.max(x.measureText(txt).width,(x.font='400 40px Inter, sans-serif',x.measureText(sub).width))+60;
+ const L=(512-Math.min(tw,512))/2;x.beginPath();x.roundRect?x.roundRect(L,8,Math.min(tw,512),144,28):x.rect(L,8,Math.min(tw,512),144);x.fill();
+ x.fillStyle='#fff';x.textAlign='center';x.font='700 56px Archivo, sans-serif';x.fillText(txt,256,74);x.font='400 40px Inter, sans-serif';x.fillStyle='#f3d9b8';x.fillText(sub,256,128);
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true,sizeAttenuation:false}));s.renderOrder=10;return s}
+ROOMS.forEach(r=>{const[x1,y1,x2,y2]=r.r;const s=label(r.n,r.s);const sc=r.a&&r.a<40?0.11:0.14;s.scale.set(sc,sc*160/512,1);s.position.set(X((x1+x2)/2),PL+4,Z((y1+y2)/2));s.userData.lab=1;G.labels.add(s)});
+
+/* site */
+function tex(f,size,rep){const c=document.createElement('canvas');c.width=c.height=size;f(c.getContext('2d'),size);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);t.encoding=THREE.sRGBEncoding;return t}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const soil=tex((x,n)=>{x.fillStyle='#93603e';x.fillRect(0,0,n,n);for(let i=0;i<5000;i++){const h=rnd();x.fillStyle=h<.35?`rgba(${150+rnd()*40|0},${80+rnd()*30|0},${50+rnd()*20|0},.6)`:h<.7?`rgba(${150+rnd()*50|0},${140+rnd()*30|0},${80+rnd()*30|0},.55)`:`rgba(110,120,60,.5)`;const r=1+rnd()*4;x.fillRect(rnd()*n,rnd()*n,r,r*(1+rnd()*3))}},512,30);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshLambertMaterial({map:soil}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;G.site.add(ground);
+// plot (assumed 64 x 86) and lane on north
+const plot=[-18.5,-22,45.5,64];
+const grass=new THREE.Mesh(new THREE.PlaneGeometry(260,260),new THREE.MeshLambertMaterial({color:'#7f7a42'}));grass.rotation.x=-Math.PI/2;grass.position.y=-0.02;
+const lane=box(-60,64,90,74,0,0.15,M('#8f8a82'),G.site,false);
+// string lines + marking stones at house corners and porch
+const mStone=M('#b4502f');const strL=new THREE.LineBasicMaterial({color:'#f5f5f5'});
+const corners=[[-10.75,0],[37,0],[37,46],[-10.75,46]];
+corners.forEach(([x,y])=>{const o=box(x-0.6,y-0.4,x+0.6,y+0.4,0,0.7,mStone,G.site);});
+const pts=[...corners,corners[0]].map(([x,y])=>new THREE.Vector3(X(x),0.25,Z(y)));G.site.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),strL));
+// plot boundary marker line
+const bp=[[-24,-8],[40,-8],[40,64],[-24,64],[-24,-8]].map(([x,y])=>new THREE.Vector3(X(x),0.05,Z(y)));G.site.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(bp),new THREE.LineBasicMaterial({color:'#e4c48a'})));
+// gate post
+box(-26,63,-25,64,0,6,M('#2f2f2f'),G.site);
+// trees
+const mTrunk=M('#6b4c35'),mPalmT=M('#8a7a63'),mLeaf=M('#3f6b2e'),mLeaf2=M('#4f7f34'),mFrond=M('#5c8a36');
+function broad(x,z,s){const g=new THREE.Group();const t=new THREE.Mesh(new THREE.CylinderGeometry(.5*s,.8*s,14*s,6),mTrunk);t.position.y=7*s;g.add(t);
+ for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.IcosahedronGeometry((5+rnd()*3)*s,0),rnd()<.5?mLeaf:mLeaf2);b.position.set((rnd()-.5)*8*s,(16+rnd()*10)*s,(rnd()-.5)*8*s);b.castShadow=true;g.add(b)}
+ g.position.set(x,0,z);G.site.add(g)}
+function palm(x,z,s,areca){const g=new THREE.Group();const h=(areca?32:26)*s,lean=areca?0:(rnd()-.5)*0.25;
+ const t=new THREE.Mesh(new THREE.CylinderGeometry(areca?.25:.45,areca?.35:.6,h,6),mPalmT);t.position.y=h/2;g.add(t);t.castShadow=true;
+ const top=new THREE.Group();top.position.y=h;
+ const fg=new THREE.PlaneGeometry(areca?7:11,1.4);fg.translate((areca?3.5:5.5),0,0);
+ const fm=new THREE.MeshLambertMaterial({color:mFrond.color,side:THREE.DoubleSide});
+ for(let i=0;i<(areca?7:11);i++){const f=new THREE.Mesh(fg,fm);f.rotation.set(Math.PI/2,0,0);const p=new THREE.Group();p.add(f);p.rotation.y=i/(areca?7:11)*Math.PI*2;p.rotation.z=-(0.35+rnd()*0.4);f.castShadow=true;top.add(p)}
+ g.add(top);g.rotation.z=lean;g.position.set(x,0,z);G.site.add(g)}
+for(let i=0;i<95;i++){const a=rnd()*Math.PI*2,d=75+rnd()*120;const x=Math.cos(a)*d+5,z=Math.sin(a)*d+10;if(z>40&&z<60&&Math.abs(x)<100)continue;const k=rnd();k<.35?broad(x,z,1+rnd()*.7):palm(x,z,.9+rnd()*.4,k>.7)}
+// a young coconut sapling seen in video
+palm(-20,-30,0.18,false);palm(30,-34,0.2,false);
+
+/* camera helpers */
+const CENTER=new THREE.Vector3(X(13),4,Z(22));
+let anim=null;
+function flyTo(cam,tgt){const c0=C.position.clone(),t0=CTL.target.clone(),c1=new THREE.Vector3(...cam),t1=new THREE.Vector3(...tgt);const st=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:900;anim=t=>{const k=Math.min(1,(t-st)/D),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;C.position.lerpVectors(c0,c1,e);CTL.target.lerpVectors(t0,t1,e);if(k>=1)anim=null}}
+window.flyTo=flyTo;
+window.camState=()=>({cam:C.position.toArray().map(v=>+v.toFixed(2)),tgt:CTL.target.toArray().map(v=>+v.toFixed(2))});
+const VIEWS={vOver:[[X(-45),62,Z(95)],CENTER.toArray()],vFront:[[X(10),9,Z(92)],[X(12),7,Z(30)]],vTop:[[X(13),95,Z(22.3)],[X(13),0,Z(22)]]};
+C.position.set(...VIEWS.vOver[0]);CTL.target.copy(CENTER);
+const vb=Object.keys(VIEWS).map(k=>document.getElementById(k));
+vb.forEach(b=>b.addEventListener('click',()=>{vb.forEach(o=>o.classList.toggle('on',o===b));flyTo(...VIEWS[b.id])}));
+// room jump buttons
+const rb=document.getElementById('rooms');
+rb.innerHTML=ROOMS.map((r,i)=>`<button data-r="${i}">${r.n}</button>`).join('');
+rb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=ROOMS[+b.dataset.r].r;const cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2;const w=r[2]-r[0],d=r[3]-r[1];
+ vb.forEach(o=>o.classList.remove('on'));
+ // stand near one corner at eye level looking at the far corner
+ const sx=r[0]+w*0.22,sy=r[1]+d*0.78;flyTo([X(sx),PL+5.2,Z(sy)],[X(cx+w*0.2),PL+4.5,Z(cy-d*0.2)]);
+ if(roofOn){}});
+// toggles
+let roofOn=false;G.roof.visible=false;
+const tR=document.getElementById('tRoof');tR.onclick=()=>{roofOn=!roofOn;G.roof.visible=roofOn;tR.textContent='Roof: '+(roofOn?'on':'off');tR.classList.toggle('on',roofOn)};
+const tL=document.getElementById('tLab');tL.onclick=()=>{G.labels.visible=!G.labels.visible;tL.classList.toggle('on',G.labels.visible)};
+const tS=document.getElementById('tSite');tS.onclick=()=>{G.site.visible=!G.site.visible;tS.classList.toggle('on',G.site.visible)};
+const wh=document.getElementById('wh'),whv=document.getElementById('whv');
+wh.addEventListener('input',()=>{const cut=+wh.value;whv.textContent=cut+'′';
+ wallMeshes.forEach(m=>{const{z1,z2}=m.userData;if(cut<=z1){m.visible=false;return}m.visible=true;const top=Math.min(z2,cut),hgt=top-z1;m.scale.y=hgt/(z2-z1);m.position.y=PL+z1+hgt/2});
+ G.walls.children.forEach(c=>{if(c.isGroup)c.visible=cut>=7});
+ if(cut<10&&roofOn)tR.click()});
+
+const needle=document.getElementById('needle');
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+new ResizeObserver(size).observe(host);size();
+document.getElementById('load').remove();
+let hintT=setTimeout(()=>{document.getElementById('hint').style.display='none'},9000);
+cv.addEventListener('pointerdown',()=>{clearTimeout(hintT);document.getElementById('hint').style.display='none'},{once:true});
+function loop(t){requestAnimationFrame(loop);if(anim)anim(t);CTL.update();
+ const az=Math.atan2(C.position.x-CTL.target.x,C.position.z-CTL.target.z);needle.style.transform=`rotate(${(az*180/Math.PI)+180}deg)`;
+ R.render(S,C)}
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
