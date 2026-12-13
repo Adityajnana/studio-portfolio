@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The coffee year · Kaadu Mane</title>
+<meta name="description" content="What happens on a Coorg coffee estate in each month of the year, and the best time for your visit.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body data-page="estate">
+<header class="trail"><div class="wrap">
+<a class="brand" href="../">Kaadu Mane<small>Coffee-estate homestay · Coorg</small></a>
+<nav aria-label="The trail"><ol class="stops"><li><a href="../" class="done"><i></i>Gate</a></li><li><a href="../rooms/" class="done"><i></i>Rooms</a></li><li><a href="../estate/" aria-current="page"><i></i>Estate</a></li><li><a href="../food/"><i></i>Kitchen</a></li><li><a href="../around/"><i></i>Around</a></li><li><a href="../stay/"><i></i>Plan</a></li></ol></nav>
+</div></header>
+<main>
+
+<style>
+.year { display: grid; grid-template-columns: 440px 1fr; gap: 40px; align-items: center; }
+.wheel { width: 100%; max-width: 440px; }
+.wheel path { cursor: pointer; transition: transform .25s, opacity .25s; transform-origin: 220px 220px; stroke: #f7f3ea; stroke-width: 3; }
+.wheel path:hover { opacity: .85; }
+.wheel path:focus { outline: none; }
+.wheel path:focus-visible { stroke: #1b1f1c; }
+.wheel path.on { transform: scale(1.05); }
+.wheel text { font: 600 13px 'Work Sans', sans-serif; fill: #fff; pointer-events: none; }
+.wheel .hub { font-family: 'Fraunces', serif; font-size: 30px; fill: var(--forest); }
+.wheel .hub2 { font-size: 13px; fill: var(--muted); font-weight: 500; }
+.month h2 { margin-bottom: 6px; }
+.month .season { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; color: #fff; margin-bottom: 12px; }
+.month p { font-size: 17px; margin: 0 0 12px; }
+.month .good { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; font-size: 15px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); margin-top: 18px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 860px) { .year { grid-template-columns: 1fr; } .wheel { margin: 0 auto; display: block; } }
+</style>
+<section class="hero-sm"><div class="wrap">
+  <div class="kicker">Stop 3 · The estate</div>
+  <h1>The coffee year</h1>
+  <p class="lede">A coffee estate looks different every month. Turn the wheel to the month you plan to visit and see what you'll find.</p>
+</div></section>
+<section style="padding-top:10px"><div class="wrap">
+  <div class="year">
+    <svg class="wheel" id="wheel" viewBox="0 0 440 440" role="group" aria-label="Months of the year"></svg>
+    <div class="month" id="month" aria-live="polite"></div>
+  </div>
+  <div class="legend"><span><i style="background:#b43a2b"></i>Picking</span><span><i style="background:#c9a227"></i>Blossom</span><span><i style="background:#3f6b4f"></i>Growing</span><span><i style="background:#3d6e8c"></i>Monsoon</span></div>
+</div></section>
+
+</main>
+<aside class="next"><div class="wrap"><a href="../food/"><small>Next stop on the trail</small><span class="go">Follow the smell to the kitchen →</span></a><a class="back" href="../rooms/">← Back to rooms</a></div></aside>
+<footer><div class="wrap"><span>Kaadu Mane is a fictional homestay: a sample multi-page website.</span><a href="../../">Made by Websites &amp; Portals. See more of our work →</a></div></footer>
+<script>
+(function () {
+  var C = { pick: '#b43a2b', bloom: '#c9a227', grow: '#3f6b4f', rain: '#3d6e8c' };
+  var N = { pick: 'Picking season', bloom: 'Blossom season', grow: 'Growing season', rain: 'Monsoon' };
+  var M = [
+    ['January', 'pick', 'Picking continues. Ripe red cherries are spread on the drying yard and turned by hand through the day.', 'Clear, cool days and a busy estate. Join the pickers for a morning.'],
+    ['February', 'pick', 'The last of the picking. Dried coffee is cleaned, sorted and bagged for the curing works.', 'Pleasant weather and the smell of drying coffee.'],
+    ['March', 'bloom', 'After the first good rain, the whole estate flowers white for a few days and smells like jasmine.', 'Lucky visitors catch the blossom. It depends on the rain, so we can\'t promise a date.'],
+    ['April', 'bloom', 'Flowers set into tiny green berries. Shade trees are pruned so light reaches the bushes.', 'Warm afternoons, cool nights. Good for long walks in the morning.'],
+    ['May', 'grow', 'Berries swell. The estate prepares drains and paths for the coming rain.', 'Quiet and green, before the monsoon crowds.'],
+    ['June', 'rain', 'The monsoon arrives. Rain most days, streams in full flow, mist all day.', 'For rain lovers. We lend umbrellas and leech socks.'],
+    ['July', 'rain', 'Heaviest rain of the year. Waterfalls nearby are at their fullest.', 'Cosy evenings by the fire. Some roads can be slow.'],
+    ['August', 'rain', 'Steady rain and thick mist. The berries keep growing, green and hard.', 'Monsoon at its most dramatic.'],
+    ['September', 'rain', 'Rain eases. Everything is the deepest green you will ever see.', 'Fewer crowds, full waterfalls.'],
+    ['October', 'grow', 'Bright days return. Berries start to turn from green to yellow.', 'One of the best months to visit: fresh, green and dry.'],
+    ['November', 'pick', 'Arabica ripens first. Picking begins on the higher slopes.', 'Cool and clear. The estate wakes up to harvest.'],
+    ['December', 'pick', 'Full harvest. Pepper vines are also ready, so the estate is at its busiest.', 'Our favourite month. Book early: it is also holiday season.']
+  ];
+  var svg = document.getElementById('wheel'), out = document.getElementById('month'), NS = 'http://www.w3.org/2000/svg';
+  var cx = 220, cy = 220, R = 200, r = 92, h = '';
+  var pt = function (rad, a) { return [cx + rad * Math.sin(a), cy - rad * Math.cos(a)]; };
+  M.forEach(function (m, i) {
+    var a0 = i * Math.PI / 6 + 0.01, a1 = (i + 1) * Math.PI / 6 - 0.01, p = [pt(R, a0), pt(R, a1), pt(r, a1), pt(r, a0)];
+    var d = 'M' + p[0] + 'A' + R + ' ' + R + ' 0 0 1 ' + p[1] + 'L' + p[2] + 'A' + r + ' ' + r + ' 0 0 0 ' + p[3] + 'Z';
+    var mid = pt((R + r) / 2, (a0 + a1) / 2);
+    h += '<path d="' + d + '" fill="' + C[m[1]] + '" data-i="' + i + '" tabindex="0" role="button" aria-label="' + m[0] + '"></path>';
+    h += '<text x="' + mid[0] + '" y="' + (mid[1] + 4) + '" text-anchor="middle">' + m[0].slice(0, 3) + '</text>';
+  });
+  h += '<text class="hub" x="220" y="222" text-anchor="middle" id="hub"></text><text class="hub hub2" x="220" y="246" text-anchor="middle">tap a month</text>';
+  svg.innerHTML = h;
+  var show = function (i) {
+    var m = M[i];
+    svg.querySelectorAll('path').forEach(function (p) { p.classList.toggle('on', +p.dataset.i === i); });
+    document.getElementById('hub').textContent = m[0].slice(0, 3);
+    out.innerHTML = '<span class="season" style="background:' + C[m[1]] + '">' + N[m[1]] + '</span><h2>' + m[0] + '</h2><p>' + m[2] + '</p><div class="good"><b>For your visit:</b> ' + m[3] + '</div>';
+  };
+  svg.addEventListener('click', function (e) { var p = e.target.closest('path'); if (p) show(+p.dataset.i); });
+  svg.addEventListener('keydown', function (e) { var p = e.target.closest('path'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(+p.dataset.i); } });
+  show(new Date().getMonth());
+})();
+</script>
+</body>
+</html>

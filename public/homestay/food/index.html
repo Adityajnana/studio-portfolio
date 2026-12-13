@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food · Kaadu Mane</title>
+<meta name="description" content="Home-cooked Kodava dinners at Kaadu Mane, vegetarian and non-vegetarian, for every night of the week.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body data-page="food">
+<header class="trail"><div class="wrap">
+<a class="brand" href="../">Kaadu Mane<small>Coffee-estate homestay · Coorg</small></a>
+<nav aria-label="The trail"><ol class="stops"><li><a href="../" class="done"><i></i>Gate</a></li><li><a href="../rooms/" class="done"><i></i>Rooms</a></li><li><a href="../estate/" class="done"><i></i>Estate</a></li><li><a href="../food/" aria-current="page"><i></i>Kitchen</a></li><li><a href="../around/"><i></i>Around</a></li><li><a href="../stay/"><i></i>Plan</a></li></ol></nav>
+</div></header>
+<main>
+
+<style>
+.kitchen { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+.bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.diet { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--paper); }
+.diet button { border: 0; background: none; font: 600 14px 'Work Sans', sans-serif; padding: 7px 14px; border-radius: 999px; cursor: pointer; color: var(--muted); }
+.diet button.on { background: var(--forest); color: #fff; }
+.plate { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1; margin: 0 auto; }
+.plate .rim { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #fffdf7 58%, #e9e1cf 59%, #f6f0e2 70%, #e3dac6 71%); box-shadow: 0 20px 40px rgba(90,56,37,.18); }
+.plate .dish { position: absolute; border-radius: 50%; display: grid; place-items: center; text-align: center; font: 600 13px 'Work Sans', sans-serif; color: #fff; padding: 8px; transition: transform .45s cubic-bezier(.3,1.4,.5,1), background .3s; transform: scale(0); }
+.plate.ready .dish { transform: scale(1); }
+.plate .d1 { left: 18%; top: 20%; width: 34%; height: 34%; }
+.plate .d2 { left: 50%; top: 30%; width: 30%; height: 30%; transition-delay: .08s; }
+.plate .d3 { left: 28%; top: 55%; width: 28%; height: 28%; transition-delay: .16s; }
+.menu-txt h2 { margin-bottom: 4px; }
+.menu-txt ul { list-style: none; padding: 0; margin: 14px 0; }
+.menu-txt li { padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 17px; }
+.menu-txt li small { display: block; color: var(--muted); font-size: 14px; }
+.note { font-size: 14px; color: var(--muted); }
+.breakfast { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.breakfast div { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px; font-size: 15px; }
+.breakfast b { display: block; font-family: 'Fraunces', serif; font-size: 19px; font-weight: 500; }
+@media (max-width: 860px) { .kitchen, .breakfast { grid-template-columns: 1fr; } }
+</style>
+<section class="hero-sm"><div class="wrap">
+  <div class="kicker">Stop 4 · The kitchen</div>
+  <h1>What's cooking tonight?</h1>
+  <p class="lede">Dinner is cooked at home by Saraswathi, who has run this kitchen for years. Pick a night to see the menu.</p>
+</div></section>
+<section style="padding-top:10px"><div class="wrap">
+  <div class="bar"><div class="chips" id="days"></div><div class="diet" role="group" aria-label="Diet"><button type="button" class="on" data-d="nv">Non-veg</button><button type="button" data-d="v">Vegetarian</button></div></div>
+  <div class="kitchen">
+    <div class="plate" id="plate" aria-hidden="true"><div class="rim"></div><div class="dish d1"></div><div class="dish d2"></div><div class="dish d3"></div></div>
+    <div class="menu-txt" id="menu" aria-live="polite"></div>
+  </div>
+  <div class="breakfast">
+    <div><b>Every morning</b>Akki otti or idli, fruit from the estate, and filter coffee from our own beans.</div>
+    <div><b>Allergies and diets</b>Tell us when you book. Jain, vegan and no-spice meals are easy to arrange.</div>
+    <div><b>Eat together</b>Dinner is served at 8 pm at one long table. Guests often stay talking till late.</div>
+  </div>
+</div></section>
+
+</main>
+<aside class="next"><div class="wrap"><a href="../around/"><small>Next stop on the trail</small><span class="go">Climb to the viewpoint: things to do →</span></a><a class="back" href="../estate/">← Back to estate</a></div></aside>
+<footer><div class="wrap"><span>Kaadu Mane is a fictional homestay: a sample multi-page website.</span><a href="../../">Made by Websites &amp; Portals. See more of our work →</a></div></footer>
+<script>
+(function () {
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var MENU = {
+    nv: [
+      [['Pandi curry', 'Coorg pork curry with kachampuli vinegar', '#5a3825'], ['Kadambuttu', 'steamed rice balls', '#d9c9a3'], ['Bimbale salad', 'or a seasonal salad', '#6f9479']],
+      [['Koli curry', 'Kodava chicken curry', '#9b4a26'], ['Akki otti', 'thin rice rotis', '#e3cf9f'], ['Cucumber pachadi', 'with curd', '#8fb38a']],
+      [['Fish fry', 'from the Mangaluru market', '#c46a2b'], ['Red rice and saaru', 'with ghee', '#a0522d'], ['Beans palya', 'from the garden', '#5f8f4e']],
+      [['Pandi curry', 'the house favourite, again', '#5a3825'], ['Noolputtu', 'rice noodles', '#efe3c4'], ['Coconut chutney', '', '#e8e2d0']],
+      [['Mutton curry', 'slow-cooked', '#7a3b22'], ['Paaputtu', 'steamed rice cake', '#e5d6ae'], ['Kachampuli onion salad', '', '#b56576']],
+      [['Barbecue by the fire', 'chicken and pork skewers', '#8a3b2a'], ['Roasted corn', 'with lime and chilli', '#d9a441'], ['Jaggery payasa', 'dessert', '#b07d48']],
+      [['Chicken biryani', 'Sunday special', '#b5651d'], ['Raita', '', '#ece7d8'], ['Banana from the estate', '', '#e3c34f']]
+    ],
+    v: [
+      [['Kumme curry', 'wild mushroom curry, in season', '#6b5640'], ['Kadambuttu', 'steamed rice balls', '#d9c9a3'], ['Bimbale salad', 'or a seasonal salad', '#6f9479']],
+      [['Chekke curry', 'raw jackfruit curry', '#a68a3c'], ['Akki otti', 'thin rice rotis', '#e3cf9f'], ['Cucumber pachadi', 'with curd', '#8fb38a']],
+      [['Kaad maange curry', 'wild mango curry', '#d1a43a'], ['Red rice and saaru', 'with ghee', '#a0522d'], ['Beans palya', 'from the garden', '#5f8f4e']],
+      [['Bamboo shoot curry', 'monsoon only; otherwise a vegetable kurma', '#8c7a3a'], ['Noolputtu', 'rice noodles', '#efe3c4'], ['Coconut chutney', '', '#e8e2d0']],
+      [['Paneer pepper fry', 'with estate pepper', '#c79a5a'], ['Paaputtu', 'steamed rice cake', '#e5d6ae'], ['Kachampuli onion salad', '', '#b56576']],
+      [['Barbecue by the fire', 'paneer and vegetable skewers', '#c0703a'], ['Roasted corn', 'with lime and chilli', '#d9a441'], ['Jaggery payasa', 'dessert', '#b07d48']],
+      [['Vegetable pulao', 'Sunday special', '#c9a24b'], ['Raita', '', '#ece7d8'], ['Banana from the estate', '', '#e3c34f']]
+    ]
+  };
+  var day = (new Date().getDay() + 6) % 7, diet = 'nv';
+  var days = document.getElementById('days'), plate = document.getElementById('plate'), menu = document.getElementById('menu');
+  days.innerHTML = DAYS.map(function (d, i) { return '<button type="button" class="chip" data-i="' + i + '">' + d + '</button>'; }).join('');
+  var draw = function () {
+    var m = MENU[diet][day];
+    days.querySelectorAll('.chip').forEach(function (b) { b.classList.toggle('on', +b.dataset.i === day); });
+    plate.classList.remove('ready'); void plate.offsetWidth;
+    plate.querySelectorAll('.dish').forEach(function (el, i) { el.style.background = m[i][2]; el.style.color = /#(e|f|d)/i.test(m[i][2]) ? '#3a2a1c' : '#fff'; el.textContent = m[i][0]; });
+    requestAnimationFrame(function () { plate.classList.add('ready'); });
+    menu.innerHTML = '<h2>' + ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][day] + ' dinner</h2><ul>' +
+      m.map(function (x) { return '<li>' + x[0] + (x[1] ? '<small>' + x[1] + '</small>' : '') + '</li>'; }).join('') +
+      '</ul><p class="note">Menus change with the season and the market. This is a typical week.</p>';
+  };
+  days.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) { day = +b.dataset.i; draw(); } });
+  document.querySelectorAll('.diet button').forEach(function (b) { b.addEventListener('click', function () { diet = b.dataset.d; document.querySelectorAll('.diet button').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }); });
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaadu Mane, a coffee-estate homestay in Coorg</title>
+<meta name="description" content="A coffee-estate homestay above Madikeri, Coorg. Three rooms, one kitchen and forty acres of shade-grown coffee.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body data-page="home">
+<header class="trail"><div class="wrap">
+<a class="brand" href="./">Kaadu Mane<small>Coffee-estate homestay · Coorg</small></a>
+<nav aria-label="The trail"><ol class="stops"><li><a href="./" aria-current="page"><i></i>Gate</a></li><li><a href="rooms/"><i></i>Rooms</a></li><li><a href="estate/"><i></i>Estate</a></li><li><a href="food/"><i></i>Kitchen</a></li><li><a href="around/"><i></i>Around</a></li><li><a href="stay/"><i></i>Plan</a></li></ol></nav>
+</div></header>
+<main>
+
+<style>
+.home-hero { padding: 52px 0 10px; }
+.home-hero .lede b { color: var(--forest); font-weight: 600; }
+.map { position: relative; margin-top: 26px; border-radius: 24px; overflow: hidden; background: #cfe0d2; border: 1px solid var(--line); }
+.map svg { display: block; width: 100%; height: auto; }
+.map .mist { animation: drift 26s ease-in-out infinite alternate; }
+.map .mist.b { animation-duration: 34s; animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(80px); } }
+.map a.stop { cursor: pointer; }
+.map a.stop circle.dot { transition: r .2s; }
+.map a.stop:hover circle.dot, .map a.stop:focus circle.dot { r: 15; }
+.map a.stop .lbl { font: 600 17px 'Work Sans', sans-serif; fill: #1b1f1c; paint-order: stroke; stroke: #f7f3ea; stroke-width: 5px; stroke-linejoin: round; }
+.peek { position: absolute; right: 18px; top: 18px; max-width: 360px; background: rgba(255,253,247,.95); border-radius: 16px; padding: 14px 18px; box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+.peek b { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 500; display: block; }
+.peek p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+.how div { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px; font-size: 15px; }
+.how b { display: block; font-family: 'Fraunces', serif; font-size: 20px; font-weight: 500; margin-bottom: 4px; }
+.stoplist { display: none; }
+@media (max-width: 760px) { .peek { display: none; } .how { grid-template-columns: 1fr; } .stoplist { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: s; } .stoplist a { display: flex; justify-content: space-between; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; text-decoration: none; font-weight: 600; } .stoplist a span { color: var(--muted); font-weight: 400; font-size: 14px; } }
+</style>
+<section class="home-hero"><div class="wrap">
+  <div class="kicker">Above Madikeri, Coorg</div>
+  <h1>Three rooms in forty acres of coffee.</h1>
+  <p class="lede">This website is laid out like our estate. <b>Every page is a stop on a walking trail</b>, from the gate up to the house, through the coffee, into the kitchen and out to the hills. Tap any stop on the map, or walk it in order.</p>
+  <div class="map">
+    <svg viewBox="0 0 1000 560" role="img" aria-labelledby="mapT">
+      <title id="mapT">Illustrated map of the Kaadu Mane estate trail with six stops</title>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9e0"/><stop offset="1" stop-color="#c3d8c7"/></linearGradient>
+        <pattern id="bush" width="34" height="30" patternUnits="userSpaceOnUse"><circle cx="9" cy="12" r="7" fill="#4f7d5b"/><circle cx="26" cy="22" r="6" fill="#5c8a66"/></pattern>
+      </defs>
+      <rect width="1000" height="560" fill="url(#sky)"/>
+      <path d="M0 210 Q150 120 300 180 T620 150 T1000 120 V560 H0Z" fill="#a9c6ae"/>
+      <path d="M0 300 Q200 220 420 280 T820 240 T1000 250 V560 H0Z" fill="#8db495"/>
+      <path d="M0 380 Q260 320 520 370 T1000 340 V560 H0Z" fill="#79a583"/>
+      <rect x="0" y="380" width="1000" height="180" fill="url(#bush)" opacity=".55"/>
+      <ellipse class="mist" cx="360" cy="230" rx="300" ry="26" fill="#fff" opacity=".55"/>
+      <ellipse class="mist b" cx="760" cy="300" rx="260" ry="22" fill="#fff" opacity=".45"/>
+      <path d="M95 492 C180 470 230 400 300 372 S470 450 530 430 S600 300 650 268 S790 200 845 182 S960 300 905 420" fill="none" stroke="#6b4a33" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <!-- the house -->
+      <g transform="translate(270 300)"><rect x="0" y="24" width="64" height="40" fill="#f3ead8"/><path d="M-8 26 L32 0 L72 26Z" fill="#8a3b2a"/><rect x="26" y="40" width="12" height="24" fill="#5a3825"/></g>
+      <!-- kitchen chimney -->
+      <g transform="translate(618 196)"><rect x="0" y="20" width="56" height="34" fill="#f3ead8"/><path d="M-6 22 L28 2 L62 22Z" fill="#8a3b2a"/><rect x="40" y="0" width="8" height="16" fill="#6b4a33"/><circle cx="46" cy="-8" r="6" fill="#fff" opacity=".7"/><circle cx="54" cy="-20" r="8" fill="#fff" opacity=".5"/></g>
+      <!-- gate -->
+      <g transform="translate(70 470)"><rect x="0" y="0" width="6" height="34" fill="#5a3825"/><rect x="40" y="0" width="6" height="34" fill="#5a3825"/><rect x="0" y="6" width="46" height="4" fill="#5a3825"/></g>
+
+      <a class="stop" href="./" data-k="home"><circle class="dot" cx="95" cy="492" r="11" fill="#b43a2b" stroke="#fff" stroke-width="3"/><text class="lbl" x="118" y="530">1 · The gate</text></a>
+      <a class="stop" href="rooms/" data-k="rooms"><circle class="dot" cx="300" cy="372" r="11" fill="#1e3b2f" stroke="#fff" stroke-width="3"/><text class="lbl" x="230" y="412">2 · Rooms</text></a>
+      <a class="stop" href="estate/" data-k="estate"><circle class="dot" cx="530" cy="430" r="11" fill="#1e3b2f" stroke="#fff" stroke-width="3"/><text class="lbl" x="470" y="470">3 · The estate</text></a>
+      <a class="stop" href="food/" data-k="food"><circle class="dot" cx="650" cy="268" r="11" fill="#1e3b2f" stroke="#fff" stroke-width="3"/><text class="lbl" x="678" y="290">4 · Kitchen</text></a>
+      <a class="stop" href="around/" data-k="around"><circle class="dot" cx="845" cy="182" r="11" fill="#1e3b2f" stroke="#fff" stroke-width="3"/><text class="lbl" x="700" y="160">5 · The viewpoint</text></a>
+      <a class="stop" href="stay/" data-k="stay"><circle class="dot" cx="905" cy="420" r="11" fill="#d9a441" stroke="#fff" stroke-width="3"/><text class="lbl" x="770" y="462">6 · Plan your trip</text></a>
+    </svg>
+    <div class="peek" id="peek" aria-live="polite"><b>Start at the gate</b><p>Point at a stop to see what's there. Each one is its own page.</p></div>
+  </div>
+  <ol class="stoplist"><li><a href="rooms/">2 · Rooms <span>3 rooms →</span></a></li><li><a href="estate/">3 · The estate <span>coffee year →</span></a></li><li><a href="food/">4 · Kitchen <span>tonight's dinner →</span></a></li><li><a href="around/">5 · The viewpoint <span>things to do →</span></a></li><li><a href="stay/">6 · Plan your trip <span>route and booking →</span></a></li></ol>
+  <div class="how">
+    <div><b>Three rooms</b>Mist, birdsong or coffee: choose by what you want to wake up to.</div>
+    <div><b>One kitchen</b>Kodava dinners cooked at home, a different one every night.</div>
+    <div><b>Forty acres</b>Shade-grown arabica and robusta, pepper vines and a stream.</div>
+  </div>
+</div></section>
+
+</main>
+<aside class="next"><div class="wrap"><a href="rooms/"><small>Next stop on the trail</small><span class="go">Walk up to the house and see the rooms →</span></a></div></aside>
+<footer><div class="wrap"><span>Kaadu Mane is a fictional homestay: a sample multi-page website.</span><a href="../">Made by Websites &amp; Portals. See more of our work →</a></div></footer>
+<script>
+(function () {
+  var INFO = {
+    home: ['The gate', 'You are here. The trail starts at the gate.'],
+    rooms: ['The house: rooms', 'Three rooms. Pick by what you want to wake up to.'],
+    estate: ['The estate: the coffee year', 'Turn the wheel to see what the estate is doing in the month you visit.'],
+    food: ['The kitchen', 'This week\'s dinners, vegetarian or not.'],
+    around: ['The viewpoint: things to do', 'Waterfalls, elephants and the lazy option, filtered for your mood.'],
+    stay: ['The road: plan your trip', 'How to get here, and a booking enquiry in under a minute.']
+  };
+  var peek = document.getElementById('peek');
+  document.querySelectorAll('.map a.stop').forEach(function (a) {
+    var show = function () { var d = INFO[a.dataset.k]; peek.innerHTML = '<b>' + d[0] + '</b><p>' + d[1] + '</p>'; };
+    a.addEventListener('mouseenter', show); a.addEventListener('focus', show);
+  });
+})();
+</script>
+</body>
+</html>
