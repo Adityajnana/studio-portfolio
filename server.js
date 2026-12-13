@@ -6,7 +6,7 @@
 //   /coaching/   -> sample coaching centre site
 //   /mindcare/   -> sample psychiatry clinic + day-care centre
 //   /yezdi/      -> interactive 3D Yezdi D250 workshop guide (+ /api/feedback for its community notes)
-//   /house/      -> 3D model of a client's house plan (+ /api/house for the client's suggestions)
+//   /house/      -> 3D model of a client's house plan 
 // With a custom domain, subdomains also work: clinic.example.in -> /clinic/
 const http = require('http');
 const fs = require('fs');
@@ -154,36 +154,6 @@ function directory(req, res) {
   });
 }
 
-// ---- Client suggestions for /house/ ----
-// POST /api/house saves one suggestion per line; GET (header X-Feedback-Key) returns them all.
-const HOUSE_FILE = path.join(FEEDBACK_DIR, 'house-suggestions.jsonl');
-function house(req, res) {
-  if (req.method === 'GET') {
-    if (!FEEDBACK_KEY || req.headers['x-feedback-key'] !== FEEDBACK_KEY) return send(res, 403, 'Forbidden');
-    return fs.readFile(HOUSE_FILE, 'utf8', (err, txt) => {
-      const rows = err ? [] : txt.split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
-      res.end(JSON.stringify(rows));
-    });
-  }
-  if (req.method !== 'POST') return send(res, 405, 'Method not allowed');
-  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
-  const now = Date.now();
-  const recent = (hits.get(ip) || []).filter(t => now - t < 3600e3);
-  if (recent.length >= 30) return send(res, 429, 'Too many');
-  recent.push(now); hits.set(ip, recent);
-  let body = '';
-  req.on('data', c => { body += c; if (body.length > 10000) req.destroy(); });
-  req.on('end', () => {
-    let o; try { o = JSON.parse(body); } catch { return send(res, 400, 'Bad JSON'); }
-    const vec = v => (Array.isArray(v) && v.length === 3 && v.every(n => Number.isFinite(n) && Math.abs(n) < 2000) ? v : undefined);
-    const row = { at: Date.now(), name: clip(o.name, 60), room: clip(o.room, 60), text: clip(o.text, 2000), cam: vec(o.cam), tgt: vec(o.tgt) };
-    if (!row.text || !row.name) return send(res, 400, 'Name and suggestion needed');
-    fs.mkdir(FEEDBACK_DIR, { recursive: true }, () =>
-      fs.appendFile(HOUSE_FILE, JSON.stringify(row) + '\n', err => (err ? send(res, 500, 'Could not save') : send(res, 201, 'Saved'))));
-  });
-}
-
 http
   .createServer((req, res) => {
     let urlPath;
@@ -195,7 +165,6 @@ http
 
     if (urlPath === '/api/feedback') return feedback(req, res);
     if (urlPath === '/api/directory') return directory(req, res);
-    if (urlPath === '/api/house') return house(req, res);
 
     // Subdomain routing: clinic.yourdomain.in -> /clinic
     // campus.example.com or campus-portal.up.railway.app both serve /campus/.

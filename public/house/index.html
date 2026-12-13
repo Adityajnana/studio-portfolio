@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Mundadi house 3D model</title>
-<meta name="claude:search" content="An interactive 3D model of a single-storey house built from a 37 by 36 foot ground floor plan, set on a cleared plot with palms and trees. Rotate, zoom, cut the walls down, hide the roof and jump to each room. Furniture can be switched on. Below are the room, door and window schedule read from the plan and a suggestions board where reviewers leave comments tied to a camera view.">
+<meta name="claude:search" content="A full-screen interactive 3D model of a single-storey house on a cleared plot with palms and trees. Rotate, zoom, cut the walls down, hide the roof, switch furniture on and jump into each room. Window frames are WPC with a finish picker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -29,19 +29,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 <body>
 
 <style>
-header{background:var(--lat);color:#fff7f0}
-header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;padding-top:18px;padding-bottom:14px}
-header h1{font-size:clamp(28px,4.4vw,46px)}
-header p{margin:4px 0 0;opacity:.9;max-width:70ch}
-header nav{display:flex;gap:14px;flex-wrap:wrap}header nav a{color:#fff7f0;font-weight:600}
-</style>
-<header><div class="wrap">
-<div><h1>Ground floor house, Mundadi</h1><p>3BHK-style plan · 37′ × 36′ plinth (1,332 sft) · sitout and car porch 343 sft · total 1,780 sft</p></div>
-<nav><a href="#model">Model</a><a href="#plan">Plan read-out</a><a href="#site">Site</a><a href="#suggest">Suggestions</a></nav>
-</div></header>
-
-<style>
-#model{position:relative;height:min(74vh,760px);min-height:440px;background:#cfe0ea}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+#model{position:fixed;inset:0;height:100dvh;background:#cfe0ea;touch-action:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#2b3a44;font-weight:600}
 .bar{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
@@ -52,12 +41,11 @@ header nav{display:flex;gap:14px;flex-wrap:wrap}header nav a{color:#fff7f0;font-
 .bar input[type=range]{width:110px}
 .rooms{position:absolute;left:10px;bottom:10px;right:10px;display:flex;gap:6px;overflow-x:auto;pointer-events:auto;padding-bottom:4px}
 .rooms button{flex:none;background:rgba(34,24,15,.82);color:#fff;border:0;font-size:14px}
-.hint{position:absolute;right:12px;top:64px;background:rgba(255,255,255,.88);color:#22180f;font-size:13px;padding:6px 10px;border-radius:8px;max-width:250px}
+.hint{position:absolute;right:12px;top:110px;background:rgba(255,255,255,.88);color:#22180f;font-size:13px;padding:6px 10px;border-radius:8px;max-width:250px}
 .compass{position:absolute;right:12px;bottom:66px;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font:800 14px Archivo,sans-serif;color:#a8432a}
 .compass span{display:block;transform-origin:center}
 .bar select{font-size:16px;border-radius:8px;border:1px solid #ccc;padding:4px;background:#fff;color:#22180f}
 @media(max-width:700px){
-#model{height:82svh;min-height:460px}
 .bar{flex-wrap:nowrap;overflow-x:auto;left:0;right:0;top:0;padding:8px;scrollbar-width:none;background:linear-gradient(rgba(207,224,234,.9),rgba(207,224,234,0))}
 .bar::-webkit-scrollbar{display:none}
 .bar>*{flex:none}
@@ -68,11 +56,9 @@ header nav{display:flex;gap:14px;flex-wrap:wrap}header nav a{color:#fff7f0;font-
 .rooms{left:0;right:0;bottom:0;padding:8px;scrollbar-width:none;background:linear-gradient(rgba(34,24,15,0),rgba(34,24,15,.35))}
 .rooms::-webkit-scrollbar{display:none}
 .rooms button{min-height:40px;padding:0 12px}
-header .wrap{padding-top:12px;padding-bottom:10px}header p{font-size:14px}header nav{gap:12px;font-size:15px}
-section.band{padding:28px 0}
 }
 </style>
-<section id="model">
+<main id="model">
 <canvas id="cv"></canvas>
 <div id="load">Loading 3D model…</div>
 <div class="bar">
@@ -84,109 +70,12 @@ section.band{padding:28px 0}
 <div class="hint" id="hint">Drag to rotate · right-drag or two fingers to pan · scroll or pinch to zoom. Pick a room below to stand inside it.</div>
 <div class="compass" title="North"><span id="needle">N ▲</span></div>
 <div class="rooms" id="rooms"></div>
-</section>
-
-<style>
-section.band{padding:40px 0}
-.lead{color:var(--mut);max-width:75ch;margin:0 0 18px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;align-items:start}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
-.fig{background:var(--lat2);border-radius:14px;padding:14px}
-.fig b{display:block;font:800 30px/1 Archivo,sans-serif;color:var(--lat)}
-.fig span{font-size:14px;color:var(--mut)}
-.note{font-size:14px;color:var(--mut)}
-h3{font-size:20px;margin:22px 0 8px}
-</style>
-<section class="band" id="plan"><div class="wrap">
-<h2>The plan reads true to scale: 37′ × 36′</h2>
-<p class="lead">I measured the walls from the PDF's own drawing lines, not from the picture. The drawn 37′ and 36′ overall lengths match the written room sizes plus wall thicknesses to within an inch, so the model follows the drawing. On an A4 sheet the drawing comes out at about 1:86, which is not a standard print scale. Treat it as "not to scale" for printing, and go by the written dimensions.</p>
-<div class="figs">
-<div class="fig"><b>37′ × 36′</b><span>plinth, east–west × south–north</span></div>
-<div class="fig"><b>9″</b><span>outer and main walls (0.75′)</span></div>
-<div class="fig"><b>4½″</b><span>toilet, store and pooja partitions (≈6″ plastered)</span></div>
-<div class="fig"><b>North</b><span>the front and sitout face north. The plan's north arrow points down, so its left side is east.</span></div>
-</div>
-<p class="note">Check: along the north wall, 0.75 + 22.75 (living) + 0.75 + 12 (bedroom) + 0.75 = 37.0′. Along the east wall, 0.75 + 11 (master bedroom) + 0.75 + 6.25 (stair) + 0.75 + 4.5 (common toilet) + 0.75 + 10.5 (bedroom) + 0.75 = 36.0′.</p>
-
-<div class="grid2">
-<div>
-<h3>Rooms</h3>
-<table class="stack"><thead><tr><th>Room</th><th>Size (written)</th><th>Area</th><th>Position</th></tr></thead><tbody id="roomT"></tbody></table>
-</div>
-<div>
-<h3>Doors, windows and ventilators</h3>
-<table class="stack"><thead><tr><th>Mark</th><th>Where</th><th>Width</th><th>Height used</th></tr></thead><tbody id="openT"></tbody></table>
-<p class="note">Windows and ventilators have WPC (wood-plastic composite) frames; pick the finish in the model's toolbar. The plan gives widths only. For heights I used common Karnataka practice: doors 7′, windows 4′ high on a 3′ sill, ventilators 2′ × 1½′ at 7′. Floor-to-roof height is 10′ and the plinth 1½′. These are assumptions, so change them if the architect specifies otherwise.</p>
-</div>
-</div>
-
-<h3>Walls</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Wall</th><th>Length</th><th>Thickness</th><th>Openings in it</th></tr></thead><tbody id="wallT"></tbody></table></div>
-<h3>Things I had to interpret</h3>
-<ul class="note">
-<li>The dashed band between kitchen and dining (about 6′ wide) is shown as an open arch with a lintel at 7′. It could instead be a serving counter. Tell me which.</li>
-<li>The store (5′ × 4′6″) opens into the utility through a 2′6″ gap in its top wall. The pooja opens onto the dining through a 3′6″ opening.</li>
-<li>The kitchen's L-shaped platform is 2′ deep along the south and west walls. The utility has a wash counter.</li>
-<li>The staircase is a dog-leg, 6′3″ wide. It rises west from the lobby, turns at a landing by the west wall and comes back east. The 105 sft head room on the terrace covers it.</li>
-<li>The utility has an outside door on the east wall, beside the car porch, with a landing and a step.</li>
-</ul>
-</div></section>
-
-<style>
-#site{background:var(--lat2)}
-.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.strip figure{flex:none;width:min(80vw,340px);margin:0;scroll-snap-align:start}
-.strip img{width:100%;border-radius:12px;display:block;aspect-ratio:16/9;object-fit:cover}
-.strip figcaption{font-size:14px;color:var(--mut);margin-top:6px}
-</style>
-<section class="band" id="site"><div class="wrap">
-<h2>The site: a flat, cleared laterite plot</h2>
-<p class="lead">From the video: level red laterite soil with dry grass, already marked out with string lines and laterite blocks at the corners. A concrete lane with a gate post runs along one edge, and the plot is ringed by tall broadleaf trees, coconut palms and areca palms. The model uses these. The video doesn't show the plot size or which edge the lane is on, so I've assumed a 64′ × 72′ plot with the lane on the north (entrance) side.</p>
-<div class="strip" id="strip"></div>
-</div></section>
-
-<style>
-.sform{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.sform input,.sform select,.sform textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.sform textarea{min-height:120px;resize:vertical}
-.sform .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.sform .chk{display:flex;gap:8px;align-items:center;font-size:15px}
-.sform .chk input{width:22px;height:22px}
-.go{background:var(--lat);color:#fff;border:0;font-weight:600}
-#slist{display:grid;gap:12px}
-.sug{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.sug .m{font-size:13px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.sug p{margin:6px 0;white-space:pre-wrap}
-.sug .tag{background:var(--lat2);color:var(--lat);border-radius:99px;padding:2px 10px;font-weight:600}
-.sug .done{opacity:.55}
-#smsg{font-size:14px;color:var(--mut);min-height:1.4em}
-</style>
-<section class="band" id="suggest"><div class="wrap">
-<h2>Suggestions</h2>
-<p class="lead">Walk around the model, then write what you'd change. Tick "attach my current view" so the camera angle is saved with your note, and the designer can jump straight to what you were looking at. Notes go privately to the designer; you can see the ones you sent from this device.</p>
-<div class="grid2">
-<form class="sform" id="sf">
-<div class="row">
-<label>Your name<input id="sn" maxlength="60" required autocomplete="name"></label>
-<label>About<select id="sr"></select></label>
-</div>
-<label>Suggestion<textarea id="st" maxlength="2000" required placeholder="e.g. Make the master bedroom window wider, or move the pooja to the north-east corner."></textarea></label>
-<label class="chk"><input type="checkbox" id="sv" checked> Attach my current 3D view</label>
-<button class="go" type="submit">Send suggestion</button>
-<div id="smsg"></div>
-</form>
-<div><div id="slist"><p class="note">Loading suggestions…</p></div></div>
-</div>
-</div></section>
+</main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const STILLS=[1,2,3,4,5].map(i=>`img/site-${i}.jpg`);
-const CAPS=["Lane and gate post on the right edge, marking stones in place","String lines and laterite blocks at the corners","Looking across the plot towards the trees","Palm-fringed boundary, coconut and areca","Marking out the setting-out lines"];
-document.getElementById('strip').innerHTML=STILLS.map((s,i)=>`<figure><img src="${s}" alt="Site video still ${i+1}"><figcaption>${CAPS[i]}</figcaption></figure>`).join('');
-
 /* ---------- PLAN DATA (feet; x east, y north from the plan's south-west outer corner) ---------- */
 const H=10, PL=1.5;
 const ROOMS=[
@@ -229,50 +118,6 @@ const WALLS=[
 ];
 const LIVE=["Living","Dining","Kitchen","Master bedroom","Bedroom","Sitout"];
 const ft=v=>{const f=Math.floor(v+1e-6),i=Math.round((v-f)*12);return i===12?`${f+1}′`:i?`${f}′${i}″`:`${f}′`};
-
-// tables
-document.getElementById('roomT').innerHTML=ROOMS.map(r=>`<tr><td>${r.n}</td><td>${r.s}</td><td>${r.a?Math.round(r.a)+' sft':'—'}</td><td>${r.p}</td></tr>`).join('');
-const opRows=[];WALLS.forEach(w=>w.o.forEach(o=>opRows.push([o[0]==="MD"?"M.D":o[0]==="A"?"Opening":o[0]==="P"?"Opening":o[0],o[3],ft(o[2]-o[1]),o[0]==="W"?"WPC, 4′ on 3′ sill":o[0]==="V"?"1′6″ at 7′":o[0]==="P"?"6′6″":"7′"])));
-document.getElementById('openT').innerHTML=opRows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
-document.getElementById('wallT').innerHTML=WALLS.map(w=>{const[x1,y1,x2,y2]=w.r,L=Math.max(x2-x1,y2-y1),T=Math.min(x2-x1,y2-y1);return`<tr><td>${w.n}</td><td>${ft(L)}</td><td>${T<0.6?'4½″':'9″'}</td><td>${w.o.length?w.o.map(o=>`${o[0]==="MD"?"M.D":o[0]==="A"||o[0]==="P"?"Opening":o[0]} ${ft(o[2]-o[1])}`).join(', '):'—'}</td></tr>`}).join('');
-
-/* ---------- SUGGESTIONS (saved by the studio server, /api/house) ---------- */
-const sr=document.getElementById('sr');
-sr.innerHTML=['Whole house','Site and outside',...ROOMS.map(r=>r.n)].map(n=>`<option>${n}</option>`).join('');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const slist=document.getElementById('slist'),smsg=document.getElementById('smsg');
-const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let items=[],mode='mine';
-const nm=ls.get('houseName','');if(nm)document.getElementById('sn').value=nm;
-function renderS(){
- const head=mode==='all'?`<p class="note">All suggestions (owner view). <button id="sMine">Show only mine</button></p>`:`<p class="note">Your suggestions from this device.</p>`;
- const body=items.length?items.map((s,i)=>`<article class="sug"><div class="m"><b>${esc(s.name)}</b><span class="tag">${esc(s.room)}</span><span>${new Date(s.at||0).toLocaleString()}</span></div><p>${esc(s.text)}</p>${Array.isArray(s.cam)?`<button data-i="${i}">Show this view</button>`:''}</article>`).join(''):'<p class="note">Nothing here yet.</p>';
- slist.innerHTML=head+body+(mode==='mine'?`<details class="sug"><summary>Owner: read all suggestions</summary><form id="kf" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input id="kk" type="password" placeholder="Feedback key" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--line)" autocomplete="current-password"><button>Open</button></form><p id="km" class="note"></p></details>`:'');
-}
-function showMine(){mode='mine';items=ls.get('houseMine',[]).slice().reverse();renderS()}
-showMine();
-slist.addEventListener('click',e=>{
- if(e.target.id==='sMine'){showMine();return}
- const b=e.target.closest('button[data-i]');if(!b)return;const s=items[+b.dataset.i];if(window.flyTo&&s)flyTo(s.cam,s.tgt);document.getElementById('model').scrollIntoView({behavior:'smooth'})});
-slist.addEventListener('submit',async e=>{
- if(e.target.id!=='kf')return;e.preventDefault();
- const key=document.getElementById('kk').value,km=document.getElementById('km');km.textContent='Loading…';
- try{const r=await fetch('/api/house',{headers:{'X-Feedback-Key':key}});if(!r.ok)throw new Error(r.status===403?'Wrong key.':'Could not load ('+r.status+').');
-  items=(await r.json()).sort((a,b)=>(b.at||0)-(a.at||0));mode='all';renderS()}catch(err){km.textContent=err.message}
-});
-document.getElementById('sf').addEventListener('submit',async e=>{
- e.preventDefault();
- const name=document.getElementById('sn').value.trim(),text=document.getElementById('st').value.trim();
- if(!name||!text)return;
- const doc={name,room:sr.value,text};
- if(document.getElementById('sv').checked&&window.camState){const c=camState();doc.cam=c.cam;doc.tgt=c.tgt}
- smsg.textContent='Sending…';
- try{const r=await fetch('/api/house',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(doc)});
-  if(!r.ok)throw new Error(r.status===429?'Too many in a short time. Try again later.':'Could not send ('+r.status+').');
-  const mine=ls.get('houseMine',[]);mine.push({...doc,at:Date.now()});ls.set('houseMine',mine.slice(-100));ls.set('houseName',name);
-  smsg.textContent='Sent. Thank you!';document.getElementById('st').value='';if(mode==='mine')showMine();
- }catch(err){smsg.textContent=err.message}
-});
 
 /* ---------- 3D ---------- */
 if(!window.THREE){document.getElementById('load').textContent='The 3D library did not load. Check your connection and reload.';}
