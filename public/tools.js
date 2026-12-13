@@ -60,7 +60,8 @@ var WHATSAPP_NUMBER = '';
     types: [
       { id: 'portfolio', name: 'Portfolio site', note: 'For freelancers: up to 5 pages and a gallery', price: 12000, days: 7, care: 1000 },
       { id: 'launch', name: 'Startup launch site', note: 'Landing page, waitlist or demo form, team page', price: 25000, days: 10, care: 2500 },
-      { id: 'basic', name: 'Small business site', note: '1–5 pages, contact form, WhatsApp, Maps', price: 15000, days: 10, care: 1500 }
+      { id: 'basic', name: 'Small business site', note: '1–5 pages, contact form, WhatsApp, Maps', price: 15000, days: 10, care: 1500 },
+      { id: 'corp', name: 'Corporate or export site', note: 'Spec sheets, certificates, buyer enquiries, group companies', price: 150000, days: 30, care: 6000 }
     ],
     extras: [
       { id: 'pages', name: 'More pages (6–12)', price: 12000, days: 3 },
@@ -128,7 +129,7 @@ var WHATSAPP_NUMBER = '';
       var t = WEB.types.filter(function (x) { return x.id === state.type; })[0];
       low = t.price; days = t.days; lines.push(t.name);
       WEB.extras.forEach(function (x) { if (state.extras[x.id]) { low += x.price; days += x.days; lines.push(x.name); } });
-      care = t.id === 'portfolio' && low < 20000 ? 1000 : low < 25000 ? 1500 : low < 50000 ? 2500 : 5000;
+      care = t.id === 'corp' ? 6000 : t.id === 'portfolio' && low < 20000 ? 1000 : low < 25000 ? 1500 : low < 50000 ? 2500 : 5000;
       $('eTime').textContent = days + ' days';
       $('eCareL').textContent = 'Care plan';
       $('eCare').textContent = 'from ' + inr(care) + ' / month';
@@ -146,7 +147,7 @@ var WHATSAPP_NUMBER = '';
       $('eCare').textContent = (care === 15000 ? '' : 'from ') + inr(care) + ' / month';
     }
     var high = round(low * 1.2, mode === 'web' ? 500 : 10000);
-    var fmt = mode === 'web' ? inr : lakh;
+    var fmt = lakh;
     $('eRange').textContent = fmt(low) + ' – ' + fmt(high);
     $('eFound').textContent = 'from ' + fmt(round(low * 0.7, mode === 'web' ? 500 : 5000));
     summary = 'Hi! I used the estimate on your website.\n' + (mode === 'web' ? 'Website' : 'Team portal') + ': ' + lines.join(', ') + '.\nEstimate: ' + fmt(low) + ' – ' + fmt(high) + ', ready in about ' + $('eTime').textContent + '.\nCould we talk?';
