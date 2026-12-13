@@ -11,9 +11,9 @@ The studio's home page plus three sample client websites, all served by one tiny
 | `/mindcare/` | Sample site: Sahana Mind Care (fictional clinic, "calm premium" style) |
 | `/campus/` | Demo portal: Kaveri Valley College campus portal for students, teachers and leaders (see `public/campus/README.md`) |
 | `/team/` | Demo portal: Manasa Mitra Trust team portal for a mental-health NGO's field team, programme lead and data desk (see `public/team/README.md`) |
-| `/yezdii/` | Interactive 3D Yezdi D250 workshop: fix guides with animated close-ups, labelled parts, wiring, symptom finder, engine sound, community feedback |
+| `/yezdi/` | Interactive 3D Yezdi D250 workshop: fix guides with animated close-ups, labelled parts, wiring, symptom finder, engine sound, community feedback |
 | `/roadking/` | The same workshop for the Yezdi Roadking, with figures from the Roadking/Oilking owner's manual |
-| `/yezdii/feedback.html` | Private reader for the workshop's community feedback (needs `FEEDBACK_KEY`); covers both workshop pages |
+| `/yezdi/feedback.html` | Private reader for the workshop's community feedback (needs `FEEDBACK_KEY`); covers both workshop pages |
 
 Every sample site shows a "fictional business" ribbon at the top.
 
@@ -39,7 +39,7 @@ Visitors' notes and "Helpful" votes are saved by the server to `yezdi-feedback.j
 
 1. In Railway, open the service, then **+ New → Volume** (or right-click the service → Attach volume) and mount it at `/data`.
 2. Under **Variables**, add `FEEDBACK_DIR` = `/data` and `FEEDBACK_KEY` = a long password only you know.
-3. Read the feedback at `/yezdii/feedback.html` with that key. It can also be downloaded as CSV.
+3. Read the feedback at `/yezdi/feedback.html` with that key. It can also be downloaded as CSV.
 4. The same page lists mechanics and parts shops that riders suggest for the directory. Nothing appears publicly until you press **Approve and publish**; **Remove** takes a listing down.
 
 Without the volume, feedback is still accepted but is wiped on every redeploy.

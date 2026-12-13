@@ -1654,7 +1654,7 @@ function drawLead(){
 
 
 /* ================= community feedback & sharing ================= */
-const SITE='https://studio-portfolio.up.railway.app/yezdii/';
+const SITE='https://studio-portfolio.up.railway.app/yezdi/';
 const offsite=/claude|anthropic/.test(location.hostname)||location.origin==='null'||location.protocol==='file:';
 const pageBase=()=>offsite?SITE:location.origin+location.pathname;
 const ctxLabel=c=>{if(c==='general')return 'The whole page';let m=c.match(/^guide-([a-z]+)-(\d+)$/);if(m&&gById[m[1]])return `${gById[m[1]].t}, step ${m[2]}`;m=c.match(/^part-(.+)$/);if(m&&P[m[1]])return 'Part: '+P[m[1]].n;m=c.match(/^dir-(.+)$/);if(m){const d=(typeof DIR!=='undefined'?DIR:[]).find(x=>x.id===m[1]);return 'Directory: '+(d?d.name+', '+d.city:m[1])}return c};

@@ -5,7 +5,7 @@
 //   /cafe/       -> sample café site
 //   /coaching/   -> sample coaching centre site
 //   /mindcare/   -> sample psychiatry clinic + day-care centre
-//   /yezdii/      -> interactive 3D Yezdi D250 workshop guide (+ /api/feedback for its community notes)
+//   /yezdi/      -> interactive 3D Yezdi D250 workshop guide (+ /api/feedback for its community notes)
 // With a custom domain, subdomains also work: clinic.example.in -> /clinic/
 const http = require('http');
 const fs = require('fs');
@@ -13,7 +13,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = path.join(__dirname, 'public');
-const SITES = ['clinic', 'cafe', 'coaching', 'mindcare', 'campus', 'team', 'skp', 'yezdii', 'roadking'];
+const SITES = ['clinic', 'cafe', 'coaching', 'mindcare', 'campus', 'team', 'skp', 'yezdi', 'roadking'];
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -58,9 +58,9 @@ function sendVideo(req, res, file, type) {
   });
 }
 
-// ---- Community feedback for /yezdii/ ----
+// ---- Community feedback for /yezdi/ ----
 // POST /api/feedback stores one JSON line per note or vote.
-// GET  /api/feedback (header X-Feedback-Key: FEEDBACK_KEY) returns them all; /yezdii/feedback.html shows them.
+// GET  /api/feedback (header X-Feedback-Key: FEEDBACK_KEY) returns them all; /yezdi/feedback.html shows them.
 // On Railway, attach a volume and set FEEDBACK_DIR to its mount path, or notes are lost on each redeploy.
 const FEEDBACK_DIR = process.env.FEEDBACK_DIR || path.join(__dirname, 'data');
 const FEEDBACK_FILE = path.join(FEEDBACK_DIR, 'yezdi-feedback.jsonl');
@@ -115,7 +115,7 @@ function feedback(req, res) {
 }
 
 
-// ---- Parts and mechanic directory for /yezdii/ ----
+// ---- Parts and mechanic directory for /yezdi/ ----
 // GET  /api/directory            public: approved listings with "recommended" counts
 // POST /api/directory (key)      {action:'approve', listing} or {action:'remove', id}
 const DIR_FILE = path.join(FEEDBACK_DIR, 'yezdi-directory.json');
