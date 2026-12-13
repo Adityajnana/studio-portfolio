@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Mundadi house 3D model</title>
-<meta name="claude:search" content="An interactive 3D model of a single-storey house built from a 37 by 36 foot ground floor plan, set on a cleared plot with palms and trees. Rotate, zoom, cut the walls down, hide the roof and jump to each room. Below are the room, door and window schedule read from the plan and a suggestions board where reviewers leave comments tied to a camera view.">
+<meta name="claude:search" content="An interactive 3D model of a single-storey house built from a 37 by 36 foot ground floor plan, set on a cleared plot with palms and trees. Rotate, zoom, cut the walls down, hide the roof and jump to each room. Furniture can be switched on. Below are the room, door and window schedule read from the plan and a suggestions board where reviewers leave comments tied to a camera view.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -55,13 +55,30 @@ header nav{display:flex;gap:14px;flex-wrap:wrap}header nav a{color:#fff7f0;font-
 .hint{position:absolute;right:12px;top:64px;background:rgba(255,255,255,.88);color:#22180f;font-size:13px;padding:6px 10px;border-radius:8px;max-width:250px}
 .compass{position:absolute;right:12px;bottom:66px;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font:800 14px Archivo,sans-serif;color:#a8432a}
 .compass span{display:block;transform-origin:center}
+.bar select{font-size:16px;border-radius:8px;border:1px solid #ccc;padding:4px;background:#fff;color:#22180f}
+@media(max-width:700px){
+#model{height:82svh;min-height:460px}
+.bar{flex-wrap:nowrap;overflow-x:auto;left:0;right:0;top:0;padding:8px;scrollbar-width:none;background:linear-gradient(rgba(207,224,234,.9),rgba(207,224,234,0))}
+.bar::-webkit-scrollbar{display:none}
+.bar>*{flex:none}
+.bar button,.bar label{min-height:40px;font-size:14px;padding:0 11px}
+.bar input[type=range]{width:90px}
+.hint{display:none}
+.compass{width:42px;height:42px;font-size:11px;bottom:60px;right:8px}
+.rooms{left:0;right:0;bottom:0;padding:8px;scrollbar-width:none;background:linear-gradient(rgba(34,24,15,0),rgba(34,24,15,.35))}
+.rooms::-webkit-scrollbar{display:none}
+.rooms button{min-height:40px;padding:0 12px}
+header .wrap{padding-top:12px;padding-bottom:10px}header p{font-size:14px}header nav{gap:12px;font-size:15px}
+section.band{padding:28px 0}
+}
 </style>
 <section id="model">
 <canvas id="cv"></canvas>
 <div id="load">Loading 3D model…</div>
 <div class="bar">
 <button id="vOver" class="on">Overview</button><button id="vFront">Front</button><button id="vTop">Plan view</button>
-<button id="tRoof">Roof: off</button><button id="tLab" class="on">Labels</button><button id="tSite" class="on">Site</button>
+<button id="tRoof">Roof: off</button><button id="tLab" class="on">Labels</button><button id="tSite" class="on">Site</button><button id="tFurn">Furniture: off</button>
+<label>WPC windows <select id="wpc"><option value="#8a5a32">Teak</option><option value="#5a3a24">Walnut</option><option value="#ece8e1">White</option><option value="#6f7375">Grey</option></select></label>
 <label>Wall height <input id="wh" type="range" min="1" max="10" step="0.5" value="10"><b id="whv">10′</b></label>
 </div>
 <div class="hint" id="hint">Drag to rotate · right-drag or two fingers to pan · scroll or pinch to zoom. Pick a room below to stand inside it.</div>
@@ -99,7 +116,7 @@ h3{font-size:20px;margin:22px 0 8px}
 <div>
 <h3>Doors, windows and ventilators</h3>
 <table class="stack"><thead><tr><th>Mark</th><th>Where</th><th>Width</th><th>Height used</th></tr></thead><tbody id="openT"></tbody></table>
-<p class="note">The plan gives widths only. For heights I used common Karnataka practice: doors 7′, windows 4′ high on a 3′ sill, ventilators 2′ × 1½′ at 7′. Floor-to-roof height is 10′ and the plinth 1½′. These are assumptions, so change them if the architect specifies otherwise.</p>
+<p class="note">Windows and ventilators have WPC (wood-plastic composite) frames; pick the finish in the model's toolbar. The plan gives widths only. For heights I used common Karnataka practice: doors 7′, windows 4′ high on a 3′ sill, ventilators 2′ × 1½′ at 7′. Floor-to-roof height is 10′ and the plinth 1½′. These are assumptions, so change them if the architect specifies otherwise.</p>
 </div>
 </div>
 
@@ -215,7 +232,7 @@ const ft=v=>{const f=Math.floor(v+1e-6),i=Math.round((v-f)*12);return i===12?`${
 
 // tables
 document.getElementById('roomT').innerHTML=ROOMS.map(r=>`<tr><td>${r.n}</td><td>${r.s}</td><td>${r.a?Math.round(r.a)+' sft':'—'}</td><td>${r.p}</td></tr>`).join('');
-const opRows=[];WALLS.forEach(w=>w.o.forEach(o=>opRows.push([o[0]==="MD"?"M.D":o[0]==="A"?"Opening":o[0]==="P"?"Opening":o[0],o[3],ft(o[2]-o[1]),o[0]==="W"?"4′ on 3′ sill":o[0]==="V"?"1′6″ at 7′":o[0]==="P"?"6′6″":"7′"])));
+const opRows=[];WALLS.forEach(w=>w.o.forEach(o=>opRows.push([o[0]==="MD"?"M.D":o[0]==="A"?"Opening":o[0]==="P"?"Opening":o[0],o[3],ft(o[2]-o[1]),o[0]==="W"?"WPC, 4′ on 3′ sill":o[0]==="V"?"1′6″ at 7′":o[0]==="P"?"6′6″":"7′"])));
 document.getElementById('openT').innerHTML=opRows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 document.getElementById('wallT').innerHTML=WALLS.map(w=>{const[x1,y1,x2,y2]=w.r,L=Math.max(x2-x1,y2-y1),T=Math.min(x2-x1,y2-y1);return`<tr><td>${w.n}</td><td>${ft(L)}</td><td>${T<0.6?'4½″':'9″'}</td><td>${w.o.length?w.o.map(o=>`${o[0]==="MD"?"M.D":o[0]==="A"||o[0]==="P"?"Opening":o[0]} ${ft(o[2]-o[1])}`).join(', '):'—'}</td></tr>`}).join('');
 
@@ -262,7 +279,7 @@ if(!window.THREE){document.getElementById('load').textContent='The 3D library di
 else{
 const cv=document.getElementById('cv'),host=document.getElementById('model');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const PHONE=matchMedia('(max-width:700px)').matches;R.setPixelRatio(Math.min(devicePixelRatio,PHONE?1.5:2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 R.outputEncoding=THREE.sRGBEncoding;
 const S=new THREE.Scene();S.background=new THREE.Color('#cfe0ea');S.fog=new THREE.Fog('#cfe0ea',160,420);
 const C=new THREE.PerspectiveCamera(45,1,0.3,1200);
@@ -271,14 +288,14 @@ const CTL=new THREE.OrbitControls(C,cv);CTL.enableDamping=true;CTL.maxPolarAngle
 const X=x=>x-18.5,Z=y=>y-22;
 S.add(new THREE.HemisphereLight('#eaf4ff','#8a5a3c',0.75));
 const sun=new THREE.DirectionalLight('#fff3dd',0.9);sun.position.set(-60,110,-40);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-70,right:70,top:70,bottom:-70,far:300});S.add(sun);
+sun.shadow.mapSize.set(PHONE?1024:2048,PHONE?1024:2048);Object.assign(sun.shadow.camera,{left:-70,right:70,top:70,bottom:-70,far:300});S.add(sun);
 
 const M=c=>new THREE.MeshLambertMaterial({color:c});
-const mWall=M('#f2ebe1'),mWallOut=M('#efe6d8'),mPlinth=M('#8b3a24'),mSlab=M('#dcd6cc'),mWood=M('#7a4a28'),mFrame=M('#5b3a22'),mGranite=M('#3c3a38'),mStep=M('#c9c1b5');
+const mWall=M('#f2ebe1'),mWallOut=M('#efe6d8'),mPlinth=M('#8b3a24'),mSlab=M('#dcd6cc'),mWood=M('#7a4a28'),mFrame=M('#5b3a22'),mWPC=M('#8a5a32'),mGranite=M('#3c3a38'),mStep=M('#c9c1b5');
 const mGlass=new THREE.MeshLambertMaterial({color:'#9ec9e0',transparent:true,opacity:0.45});
 const box=(x1,y1,x2,y2,z1,z2,m,grp,shadow=true)=>{const g=new THREE.BoxGeometry(Math.abs(x2-x1),z2-z1,Math.abs(y2-y1));const o=new THREE.Mesh(g,m);o.position.set(X((x1+x2)/2),(z1+z2)/2,Z((y1+y2)/2));o.castShadow=shadow;o.receiveShadow=true;(grp||S).add(o);return o};
 
-const G={walls:new THREE.Group(),roof:new THREE.Group(),labels:new THREE.Group(),site:new THREE.Group(),fixed:new THREE.Group()};
+const G={walls:new THREE.Group(),roof:new THREE.Group(),labels:new THREE.Group(),site:new THREE.Group(),fixed:new THREE.Group(),furn:new THREE.Group()};
 Object.values(G).forEach(g=>S.add(g));
 
 // plinth + floors
@@ -301,9 +318,13 @@ function openingFill(t,x1,y1,x2,y2,horiz,s,h){
   const mid=horiz?[(y1+y2)/2-0.06,(y1+y2)/2+0.06]:[(x1+x2)/2-0.06,(x1+x2)/2+0.06];
   const g=horiz?[x1,mid[0],x2,mid[1]]:[mid[0],y1,mid[1],y2];
   const o=box(g[0],g[1],g[2],g[3],PL+s+fr,PL+h-fr,mGlass,G.walls,false);o.userData={z1:s,z2:h,glass:1};wallMeshes.push(o);
-  [[s,s+fr],[h-fr,h]].forEach(([a,b])=>{const f=box(g[0],g[1],g[2],g[3],PL+a,PL+b,mFrame,G.walls);f.userData={z1:a,z2:b};wallMeshes.push(f)});
-  // mullion
-  if(t==="W"){const c=horiz?(x1+x2)/2:(y1+y2)/2;const mm=horiz?[c-0.06,g[1],c+0.06,g[3]]:[g[0],c-0.06,g[2],c+0.06];const f=box(...mm,PL+s,PL+h,mFrame,G.walls);f.userData={z1:s,z2:h};wallMeshes.push(f)}
+  // WPC frame: sill, head, two jambs (deeper than the glass), mullions and a transom
+  const fd=horiz?[x1,mid[0]-0.1,x2,mid[1]+0.1]:[mid[0]-0.1,y1,mid[1]+0.1,y2];
+  const piece=(a,b,z1,z2,th)=>{const q=horiz?[a,fd[1],b,fd[3]]:[fd[0],a,fd[2],b];const f=box(q[0],q[1],q[2],q[3],PL+z1,PL+z2,mWPC,G.walls);f.userData={z1,z2};wallMeshes.push(f)};
+  const A0=horiz?x1:y1,A1=horiz?x2:y2;
+  piece(A0,A1,s,s+fr);piece(A0,A1,h-fr,h);piece(A0,A0+fr,s,h);piece(A1-fr,A1,s,h);
+  if(t==="W"){const n=(A1-A0)>4.5?3:2;for(let i=1;i<n;i++){const c=A0+(A1-A0)*i/n;piece(c-0.07,c+0.07,s,h)}
+   piece(A0,A1,h-1.05,h-0.9)}
  } else if(t!=="A"&&t!=="P"){ // door leaf, opened ~70°
   const L=horiz?x2-x1:y2-y1,th=0.15,pv=new THREE.Group();
   const leaf=new THREE.Mesh(new THREE.BoxGeometry(L-0.1,h-0.05,th),t==="MD"?M('#5a3216'):mWood);leaf.castShadow=true;
@@ -344,13 +365,57 @@ const mCol=M('#e9e0d2');
 // sitout low wall on east side
 box(15.5,36,16,43.25,PL,PL+2.5,mWallOut,G.walls);
 
+// furniture (indicative sizes, toggled from the toolbar)
+{
+const F=(x1,y1,x2,y2,z1,z2,c,base=PL)=>box(x1,y1,x2,y2,base+z1,base+z2,typeof c==='string'?M(c):c,G.furn);
+const wood='#8b5e3c',dark='#4a3426',fab='#6f8296',cush='#d8d2c6',white='#f4f2ee',sheet='#e9e4da',steel='#b9bcbf';
+const bed=(x1,y1,x2,y2,headSide)=>{F(x1,y1,x2,y2,0,1.1,wood);F(x1+.1,y1+.1,x2-.1,y2-.1,1.1,1.75,sheet);
+ const hb=headSide==='S'?[x1,y1,x2,y1+.3]:[x1,y2-.3,x2,y2];F(...hb,0,3.6,dark);
+ const pw=headSide==='S'?[y1+.4,y1+1.5]:[y2-1.5,y2-.4];F(x1+.4,pw[0],(x1+x2)/2-.2,pw[1],1.75,2.1,white);F((x1+x2)/2+.2,pw[0],x2-.4,pw[1],1.75,2.1,white);
+ const bl=headSide==='S'?[y2-2.2,y2-.1]:[y1+.1,y1+2.2];F(x1+.05,bl[0],x2-.05,bl[1],1.75,1.85,'#7c4a3a')};
+const chair=(x,y)=>{F(x-.75,y-.75,x+.75,y+.75,0,1.5,wood);F(x-.75,y-.75,x+.75,y+.75,1.5,1.6,cush)};
+// living: TV wall on the south side, sofa facing it, armchairs, coffee table, rug
+F(4,22.3,12.5,23.6,0,1.6,dark);F(5.5,22.5,11,22.7,3,6.2,'#111');
+F(4,29.6,13,32.4,0,1.4,fab);F(4,31.6,13,32.4,1.4,3,fab);F(3.4,29.6,4,32.4,0,2.2,fab);F(13,29.6,13.6,32.4,0,2.2,fab);
+F(4.6,29.8,12.4,31.6,1.4,1.75,cush);
+F(14.8,26,17.4,28.6,0,1.4,fab);F(14.8,26,15.3,28.6,1.4,2.8,fab);
+F(5.5,25.6,11.5,28.4,0.02,0.05,'#b8875a');F(6.5,26.3,10.5,27.8,0,1.4,wood);
+F(20.5,25,23.3,31,0,1.4,fab);F(22.6,25,23.3,31,1.4,3,fab);
+// dining table, 6 chairs
+F(9.4,15.5,15.4,18.5,2.35,2.5,wood);[[9.7,15.8],[15.1,15.8],[9.7,18.2],[15.1,18.2]].forEach(([x,y])=>F(x-.15,y-.15,x+.15,y+.15,0,2.35,dark));
+[10.6,12.4,14.2].forEach(x=>{chair(x,14.6);chair(x,19.4)});
+// kitchen: hob, sink, fridge, wall cabinets
+F(12,1.1,14.4,2.5,2.8,2.9,'#222');F(7.3,5,8.7,7,2.75,2.82,steel);F(16,2.9,17.9,5.3,0,6,'#dfe3e6');
+F(9.5,0.75,17.5,1.9,5.5,7.5,'#e9e2d6');
+// utility: washing machine; store: shelves; pooja: mandir
+F(0.9,3,3.2,5.2,0,2.8,white);
+F(0.85,12.6,5.6,13.9,0,6.5,wood);F(0.85,13.9,1.9,16.9,0,6.5,wood);
+F(0.85,18,2.2,21,0,2.4,'#c08a3e');F(0.85,18.2,1.8,20.8,2.4,5.2,'#e2b65a');F(0.85,18,2.4,21,5.2,5.6,'#c08a3e');
+// master bedroom: king bed on north wall, side tables, wardrobe, dresser
+bed(29,5.1,35,11.7,'N');F(27.4,10.3,28.8,11.7,0,1.8,wood);F(35.2,10.3,36.2,11.7,0,1.8,wood);
+F(24.3,0.85,26.3,5.1,0,7,dark);F(33,0.85,36.1,2.3,0,2.6,wood);
+// bedroom: queen bed on south wall, side tables, wardrobe, study table
+bed(29.7,24.8,34.7,31.3,'S');F(28.1,24.8,29.5,26.2,0,1.8,wood);F(34.9,24.8,36.2,26.2,0,1.8,wood);
+F(24.3,29.2,26.3,34.9,0,7,dark);F(30,33.4,33.5,35.2,2.4,2.55,wood);F(30.2,33.5,30.4,35.1,0,2.4,wood);F(33.1,33.5,33.3,35.1,0,2.4,wood);chair(31.75,32.5);
+// toilets: WC, basin, shower glass
+const wc=(x,y,rot)=>{F(x-.7,y-.9,x+.7,y+.9,0,1.3,white);rot==='S'?F(x-.8,y-1.15,x+.8,y-.7,0,2.6,white):F(x-.8,y+.7,x+.8,y+1.15,0,2.6,white)};
+wc(19.6,1.95,'S');F(18.55,4.8,19.9,6.4,2.5,2.9,white);F(21,3.6,23.45,3.7,0,6.5,mGlass);
+wc(35.2,22.1,'N');F(29.1,19.55,30.6,20.6,2.5,2.9,white);F(32.2,19.55,32.3,24,0,6.5,mGlass);
+// sitout: two chairs and a side table
+chair(10,40);chair(13,40);F(11.1,39.4,11.9,40.6,0,1.8,wood);
+// car porch: a hatchback
+const cb=0.3;F(-8.4,27.5,-2.3,40.5,1,3.3,'#2f5d7c',cb);F(-8.1,30.5,-2.6,37.5,3.3,5,'#2f5d7c',cb);
+F(-8.15,30.7,-2.55,37.3,3.4,4.9,mGlass,cb);
+[[29.5],[38.5]].forEach(([y])=>{[-8.6,-2.1].forEach(x=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,0.7,16),M('#1c1c1c'));w.rotation.z=Math.PI/2;w.position.set(X(x),cb+1.05,Z(y));w.castShadow=true;G.furn.add(w)})});
+}
+G.furn.visible=false;
 // labels
 function label(txt,sub){const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');
  x.fillStyle='rgba(34,24,15,.82)';const w=Math.max(x.measureText?0:0,0);x.font='700 56px Archivo, sans-serif';const tw=Math.max(x.measureText(txt).width,(x.font='400 40px Inter, sans-serif',x.measureText(sub).width))+60;
  const L=(512-Math.min(tw,512))/2;x.beginPath();x.roundRect?x.roundRect(L,8,Math.min(tw,512),144,28):x.rect(L,8,Math.min(tw,512),144);x.fill();
  x.fillStyle='#fff';x.textAlign='center';x.font='700 56px Archivo, sans-serif';x.fillText(txt,256,74);x.font='400 40px Inter, sans-serif';x.fillStyle='#f3d9b8';x.fillText(sub,256,128);
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true,sizeAttenuation:false}));s.renderOrder=10;return s}
-ROOMS.forEach(r=>{const[x1,y1,x2,y2]=r.r;const s=label(r.n,r.s);const sc=r.a&&r.a<40?0.11:0.14;s.scale.set(sc,sc*160/512,1);s.position.set(X((x1+x2)/2),PL+4,Z((y1+y2)/2));s.userData.lab=1;G.labels.add(s)});
+ROOMS.forEach(r=>{const[x1,y1,x2,y2]=r.r;const s=label(r.n,r.s);const sc=r.a&&r.a<40?0.11:0.14;s.userData.sc=sc;s.scale.set(sc,sc*160/512,1);s.position.set(X((x1+x2)/2),PL+4,Z((y1+y2)/2));s.userData.lab=1;G.labels.add(s)});
 
 /* site */
 function tex(f,size,rep){const c=document.createElement('canvas');c.width=c.height=size;f(c.getContext('2d'),size);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);t.encoding=THREE.sRGBEncoding;return t}
@@ -392,7 +457,7 @@ let anim=null;
 function flyTo(cam,tgt){const c0=C.position.clone(),t0=CTL.target.clone(),c1=new THREE.Vector3(...cam),t1=new THREE.Vector3(...tgt);const st=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:900;anim=t=>{const k=Math.min(1,(t-st)/D),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;C.position.lerpVectors(c0,c1,e);CTL.target.lerpVectors(t0,t1,e);if(k>=1)anim=null}}
 window.flyTo=flyTo;
 window.camState=()=>({cam:C.position.toArray().map(v=>+v.toFixed(2)),tgt:CTL.target.toArray().map(v=>+v.toFixed(2))});
-const VIEWS={vOver:[[X(-45),62,Z(95)],CENTER.toArray()],vFront:[[X(10),9,Z(92)],[X(12),7,Z(30)]],vTop:[[X(13),95,Z(22.3)],[X(13),0,Z(22)]]};
+const VIEWS={vOver:[PHONE?[X(-60),85,Z(120)]:[X(-45),62,Z(95)],CENTER.toArray()],vFront:[[X(10),9,Z(92)],[X(12),7,Z(30)]],vTop:[[X(13),95,Z(22.3)],[X(13),0,Z(22)]]};
 C.position.set(...VIEWS.vOver[0]);CTL.target.copy(CENTER);
 const vb=Object.keys(VIEWS).map(k=>document.getElementById(k));
 vb.forEach(b=>b.addEventListener('click',()=>{vb.forEach(o=>o.classList.toggle('on',o===b));flyTo(...VIEWS[b.id])}));
@@ -402,13 +467,15 @@ rb.innerHTML=ROOMS.map((r,i)=>`<button data-r="${i}">${r.n}</button>`).join('');
 rb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=ROOMS[+b.dataset.r].r;const cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2;const w=r[2]-r[0],d=r[3]-r[1];
  vb.forEach(o=>o.classList.remove('on'));
  // stand near one corner at eye level looking at the far corner
- const sx=r[0]+w*0.22,sy=r[1]+d*0.78;flyTo([X(sx),PL+5.2,Z(sy)],[X(cx+w*0.2),PL+4.5,Z(cy-d*0.2)]);
+ const big=w*d>60,sx=r[0]+Math.min(1,w*0.12),sy=r[3]-Math.min(1,d*0.12);flyTo([X(sx),(big?PL:0.3)+(big?6.2:5.4),Z(sy)],[X(cx+w*0.08),(big?PL:0.3)+2,Z(cy-d*0.08)]);
  if(roofOn){}});
 // toggles
 let roofOn=false;G.roof.visible=false;
 const tR=document.getElementById('tRoof');tR.onclick=()=>{roofOn=!roofOn;G.roof.visible=roofOn;tR.textContent='Roof: '+(roofOn?'on':'off');tR.classList.toggle('on',roofOn)};
 const tL=document.getElementById('tLab');tL.onclick=()=>{G.labels.visible=!G.labels.visible;tL.classList.toggle('on',G.labels.visible)};
 const tS=document.getElementById('tSite');tS.onclick=()=>{G.site.visible=!G.site.visible;tS.classList.toggle('on',G.site.visible)};
+const tF=document.getElementById('tFurn');tF.onclick=()=>{G.furn.visible=!G.furn.visible;tF.textContent='Furniture: '+(G.furn.visible?'on':'off');tF.classList.toggle('on',G.furn.visible)};
+document.getElementById('wpc').addEventListener('change',e=>{mWPC.color.set(e.target.value)});
 const wh=document.getElementById('wh'),whv=document.getElementById('whv');
 wh.addEventListener('input',()=>{const cut=+wh.value;whv.textContent=cut+'′';
  wallMeshes.forEach(m=>{const{z1,z2}=m.userData;if(cut<=z1){m.visible=false;return}m.visible=true;const top=Math.min(z2,cut),hgt=top-z1;m.scale.y=hgt/(z2-z1);m.position.y=PL+z1+hgt/2});
@@ -416,7 +483,7 @@ wh.addEventListener('input',()=>{const cut=+wh.value;whv.textContent=cut+'′';
  if(cut<10&&roofOn)tR.click()});
 
 const needle=document.getElementById('needle');
-function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<700?55:45;C.updateProjectionMatrix();const k=Math.min(1,C.aspect*1.1);G.labels.children.forEach(l=>{const sc=l.userData.sc*k;l.scale.set(sc,sc*160/512,1)})}
 new ResizeObserver(size).observe(host);size();
 document.getElementById('load').remove();
 let hintT=setTimeout(()=>{document.getElementById('hint').style.display='none'},9000);
