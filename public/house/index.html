@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Mundadi house 3D model</title>
-<meta name="claude:search" content="A full-screen interactive 3D model of a house with a ground floor and a first-floor hall and room, on a cleared plot with palms and trees. Rotate, zoom, cut the walls down, hide the roof, switch furniture on and jump into each room. Window frames are WPC with a finish picker. A walk-through mode lets you walk room to room at eye level.">
+<meta name="claude:search" content="A full-screen interactive 3D model of a house with an open slab roof and rooftop solar panels, a ground floor and a first-floor hall and room, on a cleared plot with palms and trees. Rotate, zoom, cut the walls down, hide the roof, switch furniture on and jump into each room. Window frames are WPC with a finish picker. A walk-through mode lets you walk room to room at eye level.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +73,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 <div id="load">Loading 3D model…</div>
 <div class="bar">
 <button id="vOver" class="on">Overview</button><button id="vFront">Front</button><button id="vTop">Plan view</button><button id="tWalk">Walk through</button>
-<button id="tRoof">Roof: off</button><button id="tLab" class="on">Labels</button><button id="tSite" class="on">Site</button><button id="tFF" class="on keep">1st floor: on</button><button id="tFurn" class="keep">Furniture: off</button>
+<button id="tRoof" class="on">Roof: on</button><button id="tSol" class="on">Solar: on</button><button id="tLab" class="on">Labels</button><button id="tSite" class="on">Site</button><button id="tFF" class="on keep">1st floor: on</button><button id="tFurn" class="keep">Furniture: off</button>
 <label>WPC windows <select id="wpc"><option value="#8a5a32">Teak</option><option value="#5a3a24">Walnut</option><option value="#ece8e1">White</option><option value="#6f7375">Grey</option></select></label>
 <label>Wall height <input id="wh" type="range" min="1" max="10" step="0.5" value="10"><b id="whv">10′</b></label>
 </div>
@@ -217,7 +217,7 @@ box(0,0,23.5,36,RT,RT+0.5,mSlab,G.roof);
 // terrace parapet on the open part of the roof
 [[0,0,23.5,0.5],[0,35.5,23.5,36],[0,0,0.5,36]].forEach(r=>box(...r,RT+0.5,RT+3.5,mWallOut,G.roof));
 /* ---------- FIRST FLOOR (hall + room over the west wing) ---------- */
-const F1=RT+0.5;
+const F1=RT+0.5;const FFR=new THREE.Group(),GFW=new THREE.Group(),SOL=new THREE.Group();G.roof.add(FFR,GFW,SOL);GFW.visible=false;
 const FROOMS=[
  {n:"Hall (1st floor)",s:"12′0″ × 16′6″",a:198,r:[24.25,18.74,36.25,35.24],c:"#d9c7a8",p:"First floor, north-west, over the bedroom"},
  {n:"Room (1st floor)",s:"12′0″ × 11′0″",a:132,r:[24.25,0.75,36.25,11.76],c:"#c9b79b",p:"First floor, south-west, over the master bedroom"},
@@ -238,8 +238,38 @@ const FWALLS=[
  FROOMS.forEach(r=>box(...r.r,F1,F1+0.04,M(r.c),G.ff,false));
  const mRail=M('#3b3b3b');[[27.42,18.74,36.25,18.86],[27.42,12.5,27.54,15.75]].forEach(r=>{box(...r,F1,F1+3.2,mRail,G.ff);blk(...r,F1,F1+3.2)});
  // first-floor roof with a low parapet
- box(23.5,0,37,36,F1+H,F1+H+0.5,mSlab,G.roof);
- [[23.5,0,37,0.5],[23.5,35.5,37,36],[23.5,0,24,36],[36.5,0,37,36]].forEach(r=>box(...r,F1+H+0.5,F1+H+2.5,mWallOut,G.roof));
+ // ---- open RCC slab roof over the first floor: slab, drip edge, parapet with coping, rain spouts, access ladder
+ const RT2=F1+H+0.5;
+ box(23.5,0,37,36,F1+H,RT2,mSlab,FFR);box(23.3,-0.2,37.2,36.2,F1+H-0.25,F1+H,mSlab,FFR,false);
+ [[23.5,0,37,0.5],[23.5,35.5,37,36],[23.5,0,24,36],[36.5,0,37,36]].forEach(r=>{box(...r,RT2,RT2+2.5,mWallOut,FFR);box(r[0]-0.08,r[1]-0.08,r[2]+0.08,r[3]+0.08,RT2+2.5,RT2+2.7,mSlab,FFR)});
+ const mPipe=M('#e6e2da');[[24.6,36],[35.9,36],[24.6,0],[35.9,0]].forEach(([x,y])=>box(x-0.2,y-(y?0:0.9),x+0.2,y+(y?0.9:0),RT2+0.2,RT2+0.5,mPipe,FFR));
+ const mLad=M('#4b4b4b');box(22.95,13.6,23.05,13.7,F1,RT2+3,mLad,FFR);box(22.95,15.3,23.05,15.4,F1,RT2+3,mLad,FFR);for(let z=F1+1;z<RT2+3;z+=1)box(22.95,13.6,23.05,15.4,z,z+0.08,mLad,FFR);
+ // ---- open slab over the ground floor too: drip edge and coping on its parapet
+ box(-0.2,-0.2,23.5,36.2,RT-0.25,RT,mSlab,G.roof,false);
+ [[0,0,23.5,0.5],[0,35.5,23.5,36],[0,0,0.5,36]].forEach(r=>box(r[0]-0.08,r[1]-0.08,r[2]+0.08,r[3]+0.08,RT+3.5,RT+3.7,mSlab,G.roof));
+ // west wing slab + parapet shown when the first floor is switched off
+ box(23.5,0,37,36,RT,RT+0.5,mSlab,GFW);[[23.5,0,37,0.5],[23.5,35.5,37,36],[36.5,0,37,36]].forEach(r=>box(...r,RT+0.5,RT+3.5,mWallOut,GFW));
+ // ---- rooftop solar: 9 panels (about 5 kW), 3 rows facing south, tilted 13°, on galvanised frames
+ {
+  const c=document.createElement('canvas');c.width=128;c.height=256;const x=c.getContext('2d');
+  x.fillStyle='#1b2a4a';x.fillRect(0,0,128,256);x.strokeStyle='#8ea3c7';x.lineWidth=2;
+  for(let i=0;i<=6;i++){x.beginPath();x.moveTo(i*128/6,0);x.lineTo(i*128/6,256);x.stroke()}
+  for(let j=0;j<=12;j++){x.beginPath();x.moveTo(0,j*256/12);x.lineTo(128,j*256/12);x.stroke()}
+  x.strokeStyle='#c9ced6';x.lineWidth=6;x.strokeRect(3,3,122,250);
+  const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;
+  const mPan=new THREE.MeshLambertMaterial({map:tx}),mPanB=M('#c9ced6'),mFr=M('#9aa0a6');
+  const tilt=13*Math.PI/180,PL2=7.4,PW=3.6,lo=1.5,dy=PL2*Math.cos(tilt),hi=lo+PL2*Math.sin(tilt);
+  [3,14,25].forEach(y0=>{
+   [26.4,30.2,34.0].forEach(xc=>{
+    const g=new THREE.Mesh(new THREE.BoxGeometry(PW,0.12,PL2),[mPanB,mPanB,mPan,mPanB,mPanB,mPanB]);
+    g.rotation.x=-tilt;g.position.set(X(xc),RT2+(lo+hi)/2,Z(y0+dy/2));g.castShadow=true;g.receiveShadow=true;SOL.add(g)});
+   // frame: front and back legs and rails along the row
+   [24.5,28.3,32.1,35.9].forEach(xl=>{box(xl-0.08,y0+0.2,xl+0.08,y0+0.36,RT2,RT2+lo,mFr,SOL);box(xl-0.08,y0+dy-0.36,xl+0.08,y0+dy-0.2,RT2,RT2+hi,mFr,SOL);
+    box(xl-0.2,y0+0.1,xl+0.2,y0+0.46,RT2,RT2+0.4,mSlab,SOL);box(xl-0.2,y0+dy-0.46,xl+0.2,y0+dy-0.1,RT2,RT2+0.4,mSlab,SOL)});
+  });
+  // inverter and DC box on the first-floor wall near the ladder
+  box(22.85,16,23.5,17.6,F1+3,F1+5,M('#d9dde2'),SOL);box(22.95,18,23.5,19,F1+3.4,F1+4.6,M('#f0c419'),SOL);
+ }
  // first-floor furniture
  const F=(x1,y1,x2,y2,z1,z2,c)=>box(x1,y1,x2,y2,F1+z1,F1+z2,typeof c==='string'?M(c):c,G.ffurn);
  const wood='#8b5e3c',dark='#4a3426',fab='#7a8a6e',sheet='#e9e4da';
@@ -365,13 +395,14 @@ rb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  const big=w*d>60,sx=r[0]+Math.min(1,w*0.12),sy=r[3]-Math.min(1,d*0.12);const bz=RR.f?F1:(big?PL:0.3);flyTo([X(sx),bz+(big?6.2:5.4),Z(sy)],[X(cx+w*0.08),bz+2,Z(cy-d*0.08)]);
  if(roofOn){}});
 // toggles
-let roofOn=false;G.roof.visible=false;
+let roofOn=true;G.roof.visible=true;
 const tR=document.getElementById('tRoof');tR.onclick=()=>{roofOn=!roofOn;G.roof.visible=roofOn;tR.textContent='Roof: '+(roofOn?'on':'off');tR.classList.toggle('on',roofOn)};
+const tSol=document.getElementById('tSol');tSol.onclick=()=>{SOL.visible=!SOL.visible;tSol.textContent='Solar: '+(SOL.visible?'on':'off');tSol.classList.toggle('on',SOL.visible)};
 const wh=document.getElementById('wh'),whv=document.getElementById('whv');
 const ffLabels=()=>G.ff.children.filter(c=>c.userData&&c.userData.ffl);
 const setLab=v=>{G.labels.visible=v;ffLabels().forEach(l=>l.visible=v);G.labels.children.forEach(l=>{l.visible=!(l.userData.under&&G.ff.visible)})};
 const tL=document.getElementById('tLab');tL.onclick=()=>{setLab(!G.labels.visible);tL.classList.toggle('on',G.labels.visible)};
-const tFF=document.getElementById('tFF');tFF.onclick=()=>{G.ff.visible=!G.ff.visible;tFF.textContent='1st floor: '+(G.ff.visible?'on':'off');tFF.classList.toggle('on',G.ff.visible);setLab(G.labels.visible);wh.dispatchEvent(new Event('input'))};
+const tFF=document.getElementById('tFF');tFF.onclick=()=>{G.ff.visible=!G.ff.visible;tFF.textContent='1st floor: '+(G.ff.visible?'on':'off');tFF.classList.toggle('on',G.ff.visible);FFR.visible=G.ff.visible;GFW.visible=!G.ff.visible;SOL.position.y=G.ff.visible?0:-(H+0.5);setLab(G.labels.visible);wh.dispatchEvent(new Event('input'))};
 const tS=document.getElementById('tSite');tS.onclick=()=>{G.site.visible=!G.site.visible;tS.classList.toggle('on',G.site.visible)};
 const tF=document.getElementById('tFurn');tF.onclick=()=>{G.furn.visible=!G.furn.visible;G.ffurn.visible=G.furn.visible;tF.textContent='Furniture: '+(G.furn.visible?'on':'off');tF.classList.toggle('on',G.furn.visible)};
 document.getElementById('wpc').addEventListener('change',e=>{mWPC.color.set(e.target.value)});
