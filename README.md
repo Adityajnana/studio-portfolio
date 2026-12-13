@@ -13,7 +13,7 @@ The studio's home page plus three sample client websites, all served by one tiny
 | `/team/` | Demo portal: Manasa Mitra Trust team portal for a mental-health NGO's field team, programme lead and data desk (see `public/team/README.md`) |
 | `/yezdi/` | Interactive 3D Yezdi D250 workshop: fix guides with animated close-ups, labelled parts, wiring, symptom finder, engine sound, community feedback |
 | `/roadking/` | The same workshop for the Yezdi Roadking, with figures from the Roadking/Oilking owner's manual |
-| `/house/` | 3D model of a client's ground-floor house plan on its site, full-screen, with orbit controls, room jumps, furniture toggle and WPC window finishes (not linked from the home page; hidden from search engines) |
+| `/house/` | 3D model of a client's ground-floor house plan on its site, full-screen, ground floor plus a first-floor hall and room, with orbit controls, room jumps, walk-through mode, furniture toggle and WPC window finishes (not linked from the home page; hidden from search engines) |
 | `/yezdi/feedback.html` | Private reader for the workshop's community feedback (needs `FEEDBACK_KEY`); covers both workshop pages |
 
 Every sample site shows a "fictional business" ribbon at the top.
