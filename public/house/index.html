@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Mundadi house 3D model</title>
-<meta name="claude:search" content="A full-screen interactive 3D model of a single-storey house on a cleared plot with palms and trees. Rotate, zoom, cut the walls down, hide the roof, switch furniture on and jump into each room. Window frames are WPC with a finish picker.">
+<meta name="claude:search" content="A full-screen interactive 3D model of a single-storey house on a cleared plot with palms and trees. Rotate, zoom, cut the walls down, hide the roof, switch furniture on and jump into each room. Window frames are WPC with a finish picker. A walk-through mode lets you walk room to room at eye level.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -44,6 +44,13 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .hint{position:absolute;right:12px;top:110px;background:rgba(255,255,255,.88);color:#22180f;font-size:13px;padding:6px 10px;border-radius:8px;max-width:250px}
 .compass{position:absolute;right:12px;bottom:66px;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font:800 14px Archivo,sans-serif;color:#a8432a}
 .compass span{display:block;transform-origin:center}
+#tWalk{background:#a8432a!important;color:#fff!important;font-weight:600}
+#joy{position:absolute;left:16px;bottom:74px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.75);display:none;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 1px 6px rgba(0,0,0,.3)}
+#whud{position:absolute;left:50%;top:62px;transform:translateX(-50%);background:rgba(34,24,15,.82);color:#fff;border-radius:10px;padding:6px 12px;font-size:14px;display:none;text-align:center;max-width:92vw}
+#whud b{font-family:Archivo,sans-serif;font-size:16px}
+.walking .bar>*:not(#tWalk):not(.keep){display:none}
+.walking .compass{bottom:74px}
 .bar select{font-size:16px;border-radius:8px;border:1px solid #ccc;padding:4px;background:#fff;color:#22180f}
 @media(max-width:700px){
 .bar{flex-wrap:nowrap;overflow-x:auto;left:0;right:0;top:0;padding:8px;scrollbar-width:none;background:linear-gradient(rgba(207,224,234,.9),rgba(207,224,234,0))}
@@ -62,13 +69,15 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 <canvas id="cv"></canvas>
 <div id="load">Loading 3D model…</div>
 <div class="bar">
-<button id="vOver" class="on">Overview</button><button id="vFront">Front</button><button id="vTop">Plan view</button>
-<button id="tRoof">Roof: off</button><button id="tLab" class="on">Labels</button><button id="tSite" class="on">Site</button><button id="tFurn">Furniture: off</button>
+<button id="vOver" class="on">Overview</button><button id="vFront">Front</button><button id="vTop">Plan view</button><button id="tWalk">Walk through</button>
+<button id="tRoof">Roof: off</button><button id="tLab" class="on">Labels</button><button id="tSite" class="on">Site</button><button id="tFurn" class="keep">Furniture: off</button>
 <label>WPC windows <select id="wpc"><option value="#8a5a32">Teak</option><option value="#5a3a24">Walnut</option><option value="#ece8e1">White</option><option value="#6f7375">Grey</option></select></label>
 <label>Wall height <input id="wh" type="range" min="1" max="10" step="0.5" value="10"><b id="whv">10′</b></label>
 </div>
 <div class="hint" id="hint">Drag to rotate · right-drag or two fingers to pan · scroll or pinch to zoom. Pick a room below to stand inside it.</div>
 <div class="compass" title="North"><span id="needle">N ▲</span></div>
+<div id="whud"><b id="wroom">Outside</b><br><span id="whelp"></span></div>
+<div id="joy"><div id="knob"></div></div>
 <div class="rooms" id="rooms"></div>
 </main>
 
@@ -156,7 +165,8 @@ box(-3,8.76,0,12.58,0,1.0,mStep,G.fixed);box(-3,12.58,0,13.42,0,0.5,mStep,G.fixe
 
 // walls with openings; store wall meshes to scale by cut height
 const wallMeshes=[];
-function wallPiece(x1,y1,x2,y2,z1,z2){if(z2-z1<0.01)return;const o=box(x1,y1,x2,y2,PL+z1,PL+z2,mWall,G.walls);o.userData={z1,z2};wallMeshes.push(o)}
+const BLK=[];const blk=(x1,y1,x2,y2,z1,z2)=>BLK.push([x1,y1,x2,y2,z1,z2]);
+function wallPiece(x1,y1,x2,y2,z1,z2){if(z2-z1<0.01)return;if(z1===0)blk(x1,y1,x2,y2,PL,PL+z2);const o=box(x1,y1,x2,y2,PL+z1,PL+z2,mWall,G.walls);o.userData={z1,z2};wallMeshes.push(o)}
 function openingFill(t,x1,y1,x2,y2,horiz,s,h){
  const fr=0.18;
  if(t==="W"||t==="V"){ // frame + glass
@@ -189,7 +199,7 @@ WALLS.forEach(w=>{
 // low wall between stair flights
 wallPiece(27.42,15.5,33.25,15.75,0,3.5);
 // kitchen platforms and wash counter
-[[7,0.75,18,2.75],[7,2.75,9,8.76],[2.25,0.75,6.25,2.26]].forEach(r=>{box(...r,PL,PL+2.65,M('#e9e2d6'),G.fixed);box(...r,PL+2.65,PL+2.8,mGranite,G.fixed)});
+[[7,0.75,18,2.75],[7,2.75,9,8.76],[2.25,0.75,6.25,2.26]].forEach(r=>{blk(...r,PL,PL+2.8);box(...r,PL,PL+2.65,M('#e9e2d6'),G.fixed);box(...r,PL+2.65,PL+2.8,mGranite,G.fixed)});
 // stairs: 16 risers of 0.625'
 const rz=H/16,mTread=M('#bfb6aa');
 for(let i=0;i<7;i++){const xa=27.42+i*(5.83/7);box(xa,12.5,xa+5.83/7,15.5,PL,PL+rz*(i+1),mTread,G.fixed)}
@@ -197,7 +207,7 @@ box(33.25,12.5,36.25,18.74,PL,PL+rz*8,mTread,G.fixed);
 for(let i=0;i<7;i++){const xb=33.25-(i+1)*(5.83/7);box(xb,15.75,xb+5.83/7,18.74,PL+rz*(8+i),PL+rz*(9+i),mTread,G.fixed)}
 
 // roof slab with stair hole, parapet, head room, porch slabs, columns
-const RT=PL+H;
+const RT=PL+H;window.__RT=RT;
 box(0,0,37,12.5,RT,RT+0.5,mSlab,G.roof);box(0,12.5,27.42,36,RT,RT+0.5,mSlab,G.roof);box(27.42,18.74,37,36,RT,RT+0.5,mSlab,G.roof);box(33.25,12.5,37,18.74,RT,RT+0.5,mSlab,G.roof);box(27.42,12.5,33.25,15.5,RT,RT+0.5,mSlab,G.roof);
 [[0,0,37,0.5],[0,35.5,37,36],[0,0,0.5,36],[36.5,0,37,36]].forEach(r=>box(...r,RT+0.5,RT+3.5,mWallOut,G.roof));
 const hr=[27,12.25,37,22.75];
@@ -206,9 +216,11 @@ box(27,12.75,27.5,15.25,RT+0.5,RT+8.5,mWallOut,G.roof);box(27,18.25,27.5,22.25,R
 box(26.75,12,37.25,23,RT+8.5,RT+9,mSlab,G.roof);
 box(-10.75,24,16,44,RT-0.5,RT,mSlab,G.roof);box(-10.75,24,16,24.4,RT-1,RT-0.5,mSlab,G.roof);
 const mCol=M('#e9e0d2');
-[[-10.75,24],[-10.75,33.38],[-10.75,43.25],[0,43.25],[15.25,43.25]].forEach(([x,y])=>box(x,y,x+0.75,y+0.75,0,RT-0.5,mCol,G.walls));
+[[-10.75,24],[-10.75,33.38],[-10.75,43.25],[0,43.25],[15.25,43.25]].forEach(([x,y])=>{box(x,y,x+0.75,y+0.75,0,RT-0.5,mCol,G.walls);blk(x,y,x+0.75,y+0.75,0,RT)});
 // sitout low wall on east side
-box(15.5,36,16,43.25,PL,PL+2.5,mWallOut,G.walls);
+box(15.5,36,16,43.25,PL,PL+2.5,mWallOut,G.walls);blk(15.5,36,16,43.25,PL,PL+2.5);
+// terrace parapet and head room walls block on the terrace
+[[0,0,37,0.5],[0,35.5,37,36],[0,0,0.5,36],[36.5,0,37,36],[27,12.25,37,12.75],[27,22.25,37,22.75],[36.5,12.25,37,22.75],[27,12.75,27.5,15.25],[27,18.25,27.5,22.25]].forEach(r=>blk(...r,RT+0.5,RT+8.5));
 
 // furniture (indicative sizes, toggled from the toolbar)
 {
@@ -307,9 +319,10 @@ C.position.set(...VIEWS.vOver[0]);CTL.target.copy(CENTER);
 const vb=Object.keys(VIEWS).map(k=>document.getElementById(k));
 vb.forEach(b=>b.addEventListener('click',()=>{vb.forEach(o=>o.classList.toggle('on',o===b));flyTo(...VIEWS[b.id])}));
 // room jump buttons
+let walking=false,walkTo=null;
 const rb=document.getElementById('rooms');
 rb.innerHTML=ROOMS.map((r,i)=>`<button data-r="${i}">${r.n}</button>`).join('');
-rb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=ROOMS[+b.dataset.r].r;const cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2;const w=r[2]-r[0],d=r[3]-r[1];
+rb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(walking){walkTo(+b.dataset.r);return}const r=ROOMS[+b.dataset.r].r;const cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2;const w=r[2]-r[0],d=r[3]-r[1];
  vb.forEach(o=>o.classList.remove('on'));
  // stand near one corner at eye level looking at the far corner
  const big=w*d>60,sx=r[0]+Math.min(1,w*0.12),sy=r[3]-Math.min(1,d*0.12);flyTo([X(sx),(big?PL:0.3)+(big?6.2:5.4),Z(sy)],[X(cx+w*0.08),(big?PL:0.3)+2,Z(cy-d*0.08)]);
@@ -327,14 +340,72 @@ wh.addEventListener('input',()=>{const cut=+wh.value;whv.textContent=cut+'′';
  G.walls.children.forEach(c=>{if(c.isGroup)c.visible=cut>=7});
  if(cut<10&&roofOn)tR.click()});
 
+/* ---------- walk-through mode ---------- */
+const P={x:3,y:52,yaw:0,pitch:0.05,feet:0},keys={},joy={x:0,y:0};
+const PX=x=>x+18.5,PY=z=>z+22; // world -> plan
+const inR=(x,y,r)=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3];
+function floorAt(x,y,prev){
+ const step=0.8329;
+ if(x>=27.42&&x<33.25&&y>=15.75&&y<=18.74)return PL+rz*(9+Math.min(6,Math.floor((33.25-x)/step)));
+ const inHouse=x>=0&&x<=37&&y>=0&&y<=36;
+ if(prev>PL+8&&inHouse)return RT+0.5;
+ if(x>=27.42&&x<33.25&&y>=12.5&&y<15.5)return PL+rz*(1+Math.min(7,Math.floor((x-27.42)/step)));
+ if(x>=33.25&&x<=37&&y>=12.5&&y<=18.74)return PL+rz*8;
+ if(inHouse||inR(x,y,[0,36,16,44]))return PL;
+ if(inR(x,y,[0,44,6.75,44.99])||inR(x,y,[-3,8.76,0,12.58]))return 1;
+ if(inR(x,y,[0,44.99,6.75,46])||inR(x,y,[-3,12.58,0,13.42]))return .5;
+ if(inR(x,y,[-10.75,24,0,44]))return .3;
+ return 0}
+function hit(x,y,feet){const r=0.75;for(const b of BLK){if(feet>=b[5]-0.6||feet+5.6<=b[4])continue;if(x>b[0]-r&&x<b[2]+r&&y>b[1]-r&&y<b[3]+r)return true}return false}
+function roomAt(x,y,feet){if(feet>PL+8)return x>=27&&y>=12.25&&y<=22.75?'Head room (terrace)':'Terrace';if(feet>PL+0.4&&feet<PL+8)return 'Staircase';const r=ROOMS.find(r=>inR(x,y,r.r));return r?r.n:'Outside'}
+const tW=document.getElementById('tWalk'),whud=document.getElementById('whud'),joyEl=document.getElementById('joy'),knob=document.getElementById('knob'),wroom=document.getElementById('wroom');
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+document.getElementById('whelp').textContent=TOUCH?'Joystick to walk · drag to look around':'W A S D or arrow keys to walk · drag to look · Shift to hurry · Esc to exit';
+let saved=null;
+function setWalk(on){
+ walking=on;host.classList.toggle('walking',on);whud.style.display=on?'block':'none';joyEl.style.display=on&&TOUCH?'block':'none';
+ tW.textContent=on?'Exit walk':'Walk through';CTL.enabled=!on;anim=null;
+ if(on){saved={roof:roofOn,lab:G.labels.visible,wh:wh.value};if(!roofOn)tR.click();G.labels.visible=false;if(wh.value!=='10'){wh.value=10;wh.dispatchEvent(new Event('input'))}
+  vb.forEach(o=>o.classList.remove('on'));C.fov=PHONE?70:65;C.updateProjectionMatrix();
+  if(!P.started){P.started=1;P.x=6;P.y=56;P.yaw=0.12;P.feet=0}document.getElementById('hint').style.display='none';
+ } else {if(saved){if(roofOn!==saved.roof)tR.click();G.labels.visible=saved.lab}size();
+  const f=new THREE.Vector3(-Math.sin(P.yaw),0,-Math.cos(P.yaw));CTL.target.copy(C.position).addScaledVector(f,8);flyTo(VIEWS.vOver[0],CENTER.toArray());vb[0].classList.add('on')}
+}
+tW.onclick=()=>setWalk(!walking);
+walkTo=i=>{if(ROOMS[i].n==='Staircase'){P.x=25.6;P.y=14;P.feet=PL;P.yaw=-Math.PI/2;P.pitch=0.15;return}const r=ROOMS[i].r,cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2;let x=r[0]+Math.min(1.4,(r[2]-r[0])*.25),y=r[3]-Math.min(1.4,(r[3]-r[1])*.25);
+ P.x=x;P.y=y;P.feet=floorAt(x,y,0);P.yaw=Math.atan2(-(cx-x),-(cy-y));P.pitch=0.1};
+addEventListener('keydown',e=>{if(!walking||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'){setWalk(false);return}keys[e.key.toLowerCase()]=true;if(e.key.startsWith('Arrow'))e.preventDefault()});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+let look=null;
+cv.addEventListener('pointerdown',e=>{if(!walking)return;look={id:e.pointerId,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!look||e.pointerId!==look.id)return;const k=TOUCH?0.006:0.004;P.yaw+= (e.clientX-look.x)*k;P.pitch=Math.max(-1.2,Math.min(1.2,P.pitch-(e.clientY-look.y)*k));look.x=e.clientX;look.y=e.clientY});
+const endLook=e=>{if(look&&e.pointerId===look.id)look=null};cv.addEventListener('pointerup',endLook);cv.addEventListener('pointercancel',endLook);
+let jid=null;
+const joyMove=e=>{const b=joyEl.getBoundingClientRect(),R0=b.width/2;let dx=e.clientX-b.left-R0,dy=e.clientY-b.top-R0;const d=Math.hypot(dx,dy),m=R0-10;if(d>m){dx*=m/d;dy*=m/d}knob.style.transform=`translate(${dx}px,${dy}px)`;joy.x=dx/m;joy.y=dy/m};
+joyEl.addEventListener('pointerdown',e=>{jid=e.pointerId;joyEl.setPointerCapture(jid);joyMove(e)});
+joyEl.addEventListener('pointermove',e=>{if(e.pointerId===jid)joyMove(e)});
+const joyEnd=e=>{if(e.pointerId!==jid)return;jid=null;joy.x=joy.y=0;knob.style.transform=''};joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
+let lastT=0,eye=5.3;
+function walkStep(t){const dt=Math.min(0.05,(t-lastT)/1000||0);
+ let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y,s=(keys.d?1:0)-(keys.a?1:0)+joy.x;
+ if(keys.arrowleft)P.yaw+=1.8*dt;if(keys.arrowright)P.yaw-=1.8*dt;
+ const sp=(keys.shift?9:4.5)*dt,len=Math.hypot(f,s);if(len>1){f/=len;s/=len}
+ // plan: x = world x + 18.5 (east is -x), y = world z + 22. Forward in world = (-sin yaw, -cos yaw)
+ const dx=(-Math.sin(P.yaw)*f+Math.cos(P.yaw)*s)*sp,dy=(-Math.cos(P.yaw)*f-Math.sin(P.yaw)*s)*sp;
+ if(dx&&!hit(P.x+dx,P.y,P.feet))P.x+=dx;if(dy&&!hit(P.x,P.y+dy,P.feet))P.y+=dy;
+ const tgt=floorAt(P.x,P.y,P.feet);P.feet+= (tgt-P.feet)*Math.min(1,dt*10);if(Math.abs(tgt-P.feet)<0.02)P.feet=tgt;
+ C.position.set(X(P.x),P.feet+eye,Z(P.y));C.rotation.order='YXZ';C.rotation.set(-P.pitch,P.yaw,0);
+ wroom.textContent=roomAt(P.x,P.y,P.feet)}
 const needle=document.getElementById('needle');
-function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<700?55:45;C.updateProjectionMatrix();const k=Math.min(1,C.aspect*1.1);G.labels.children.forEach(l=>{const sc=l.userData.sc*k;l.scale.set(sc,sc*160/512,1)})}
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=walking?(w<700?70:65):(w<700?55:45);C.updateProjectionMatrix();const k=Math.min(1,C.aspect*1.1);G.labels.children.forEach(l=>{const sc=l.userData.sc*k;l.scale.set(sc,sc*160/512,1)})}
 new ResizeObserver(size).observe(host);size();
 document.getElementById('load').remove();
 let hintT=setTimeout(()=>{document.getElementById('hint').style.display='none'},9000);
 cv.addEventListener('pointerdown',()=>{clearTimeout(hintT);document.getElementById('hint').style.display='none'},{once:true});
-function loop(t){requestAnimationFrame(loop);if(anim)anim(t);CTL.update();
- const az=Math.atan2(C.position.x-CTL.target.x,C.position.z-CTL.target.z);needle.style.transform=`rotate(${(az*180/Math.PI)+180}deg)`;
+function loop(t){requestAnimationFrame(loop);
+ if(walking)walkStep(t);else{if(anim)anim(t);CTL.update()}lastT=t;
+ const az=walking?P.yaw:Math.atan2(C.position.x-CTL.target.x,C.position.z-CTL.target.z);needle.style.transform=`rotate(${(az*180/Math.PI)+180}deg)`;
  R.render(S,C)}
 requestAnimationFrame(loop);
 }
