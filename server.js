@@ -7,6 +7,7 @@
 //   /mindcare/   -> sample psychiatry clinic + day-care centre
 //   /yezdi/      -> interactive 3D Yezdi D250 workshop guide (+ /api/feedback for its community notes)
 //   /house/      -> 3D model of a client's house plan 
+//   /brain/      -> interactive 3D brain map (prebuilt from the convosesh-mind repo)
 // With a custom domain, subdomains also work: clinic.example.in -> /clinic/
 const http = require('http');
 const fs = require('fs');
@@ -14,7 +15,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = path.join(__dirname, 'public');
-const SITES = ['clinic', 'cafe', 'coaching', 'mindcare', 'campus', 'team', 'skp', 'yezdi', 'roadking', 'house', 'homestay'];
+const SITES = ['clinic', 'cafe', 'coaching', 'mindcare', 'campus', 'team', 'skp', 'yezdi', 'roadking', 'house', 'homestay', 'brain'];
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',

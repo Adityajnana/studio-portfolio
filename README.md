@@ -13,6 +13,7 @@ The studio's home page plus three sample client websites, all served by one tiny
 | `/team/` | Demo portal: Manasa Mitra Trust team portal for a mental-health NGO's field team, programme lead and data desk (see `public/team/README.md`) |
 | `/yezdi/` | Interactive 3D Yezdi D250 workshop: fix guides with animated close-ups, labelled parts, wiring, symptom finder, engine sound, community feedback |
 | `/roadking/` | The same workshop for the Yezdi Roadking, with figures from the Roadking/Oilking owner's manual |
+| `/brain/` | The Living Brain: interactive 3D brain map. Pick a psychological function (memory, hearing, speech and 10 more) and the responsible region lights up, with an explanation panel, X-ray view and a self-running tour for event kiosks. It is a prebuilt bundle; see "Updating the 3D brain" below |
 | `/house/` | 3D model of a client's ground-floor house plan on its site, full-screen, ground floor plus a first-floor hall and room, with orbit controls, room jumps, walk-through mode, furniture toggle and WPC window finishes (not linked from the home page; hidden from search engines) |
 | `/yezdi/feedback.html` | Private reader for the workshop's community feedback (needs `FEEDBACK_KEY`); covers both workshop pages |
 
@@ -55,6 +56,16 @@ Once you own a domain, add these in Railway under **Settings → Networking → 
 - `team.yourstudio.in`, or a host such as `team-portal.up.railway.app` → the NGO team portal (first label `team` or starting with `team-`)
 
 The server routes each subdomain to the right sample automatically.
+
+## Updating the 3D brain
+
+The source for `/brain/` lives in the `convosesh-mind` repository (`src/brain/`). To publish changes, run this there:
+
+```
+npm run build:brain
+```
+
+Then replace this repository's `public/brain/` folder with the contents of `dist-brain/`.
 
 ## Things to change before showing clients
 
