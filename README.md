@@ -58,7 +58,7 @@ The server routes each subdomain to the right sample automatically.
 
 ## Things to change before showing clients
 
-- `public/index.html`: replace every "Studio Name" with the chosen name.
+- Studio name: **Manifest Now Studio** (domain manifestnow.in). The advert videos still need the name added to their last scene.
 - `public/index.html`: replace the WhatsApp number (`91XXXXXXXXXX`) and `hello@example.com`.
 - Check the case study wording and figures are ones you are happy to share publicly.
 
