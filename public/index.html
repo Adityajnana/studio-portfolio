@@ -3,30 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Navanta · Websites and team portals · Bengaluru</title>
+  <title>Navanta · Websites that welcome. Portals that connect.</title>
   <meta name="description" content="Websites for small businesses and custom team portals for NGOs, research projects and field teams. Built fast, priced fairly, looked after properly." />
   <link rel="icon" href="img/navanta-mark.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #16140f;
-      --paper: #f6f3ec;
-      --card: #fffdf8;
-      --line: #e3ddd0;
-      --muted: #6b6458;
-      --accent: #c2521c;
-      --accent-soft: #f6e3d6;
-      --deep: #1f2a24;
+      --ink: #1b1840;
+      --paper: #faf9f6;
+      --card: #ffffff;
+      --line: #e6e4ef;
+      --muted: #5d5a78;
+      --accent: #2e2a8c;
+      --accent-soft: #ecebf8;
+      --saffron: #f29a1f;
+      --saffron-soft: #fef1dd;
+      --deep: #1f1c5c;
+      --display: 'Montserrat', 'Inter', sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
     a { color: inherit; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+    .serif { font-family: var(--display); font-weight: 600; }
 
-    header { position: sticky; top: 0; z-index: 40; background: rgba(246,243,236,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(250,249,246,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
     .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; }
     .logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
     .logo .mark { width: 40px; height: 40px; }
@@ -34,39 +37,39 @@
     .menu { display: flex; gap: 28px; align-items: center; }
     .menu a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 15px; }
     .menu a:hover { color: var(--ink); }
-    .btn { display: inline-block; background: var(--ink); color: var(--paper) !important; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; }
-    .btn:hover { background: var(--accent); }
-    .btn.light { background: transparent; color: var(--ink) !important; border: 1.5px solid var(--ink); }
-    .btn.light:hover { background: var(--ink); color: var(--paper) !important; }
+    .btn { display: inline-block; background: var(--accent); color: var(--paper) !important; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; }
+    .btn:hover { background: var(--deep); }
+    .btn.light { background: transparent; color: var(--accent) !important; border: 1.5px solid var(--accent); }
+    .btn.light:hover { background: var(--accent); color: #fff !important; }
     .menu-toggle { display: none; background: none; border: 0; font-size: 26px; cursor: pointer; }
 
     .hero { padding: 90px 0 70px; }
-    .kicker { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; }
-    h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(46px, 7.2vw, 92px); line-height: 0.98; margin: 18px 0 26px; letter-spacing: -0.02em; max-width: 960px; }
-    h1 em { color: var(--accent); }
+    .kicker { font-size: 14px; font-weight: 600; color: #b8650a; letter-spacing: 0.04em; }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 6.4vw, 80px); line-height: 1.04; margin: 18px 0 26px; letter-spacing: -0.03em; max-width: 960px; color: var(--ink); }
+    h1 em { font-style: normal; color: var(--accent); background: linear-gradient(transparent 82%, rgba(242,154,31,.55) 82%, rgba(242,154,31,.55) 94%, transparent 94%); }
     .hero p { font-size: 19px; color: var(--muted); max-width: 620px; }
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
 
     section { padding: 80px 0; }
     .label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
-    h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; margin: 10px 0 18px; letter-spacing: -0.01em; }
+    h2 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 3.8vw, 46px); line-height: 1.1; margin: 10px 0 18px; letter-spacing: -0.02em; }
     .head { max-width: 680px; margin-bottom: 44px; }
     .head p { color: var(--muted); font-size: 17px; }
 
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
     .service { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 34px; }
     .service .tag { display: inline-block; font-size: 12px; font-weight: 700; background: var(--accent-soft); color: var(--accent); padding: 4px 12px; border-radius: 999px; }
-    .service h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; margin: 14px 0 8px; line-height: 1.1; }
+    .service h3 { font-family: var(--display); font-weight: 600; font-size: 28px; margin: 14px 0 8px; line-height: 1.1; }
     .service p { color: var(--muted); margin: 0 0 18px; }
     .service ul { margin: 0; padding-left: 20px; }
     .service li { margin: 6px 0; }
-    .service.dark { background: var(--deep); color: #eef1ec; border-color: var(--deep); }
-    .service.dark p { color: #b8c4bc; }
-    .service.dark .tag { background: rgba(255,255,255,0.1); color: #f3c3a4; }
+    .service.dark { background: var(--deep); color: #eeedf8; border-color: var(--deep); }
+    .service.dark p { color: #bebce0; }
+    .service.dark .tag { background: rgba(255,255,255,0.1); color: #f8c27a; }
 
     .work-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
     .work { text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: transform .18s, box-shadow .18s; display: block; }
-    .work:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(22,20,15,0.1); }
+    .work:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(27,24,64,0.1); }
     .thumb { height: 200px; position: relative; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
     .thumb .bar { display: flex; gap: 5px; }
     .thumb .bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.5); }
@@ -96,60 +99,60 @@
     .work-body .go { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--accent); font-size: 14px; }
 
     .ad { margin: 0 0 36px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; align-items: center; }
-    .ad video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 22px; background: #191512; box-shadow: 0 24px 60px rgba(0,0,0,.18); }
-    .ad h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1.1; margin: 8px 0 12px; }
+    .ad video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 22px; background: #1b1840; box-shadow: 0 24px 60px rgba(0,0,0,.18); }
+    .ad h3 { font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1.1; margin: 8px 0 12px; }
     .ad p { color: var(--muted, #6b635b); margin: 0; }
     #work .ad { margin: 48px 0 0; }
     @media (max-width: 860px) { .ad { grid-template-columns: 1fr; gap: 18px; } }
-    .case { background: var(--deep); color: #eef1ec; border-radius: 28px; padding: 52px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
+    .case { background: var(--deep); color: #eeedf8; border-radius: 28px; padding: 52px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
     .case h2 { color: #fff; }
-    .case p { color: #b8c4bc; }
-    .case .label { color: #f3c3a4; }
+    .case p { color: #bebce0; }
+    .case .label { color: #f8c27a; }
     .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-content: center; }
     .numbers div { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; }
-    .numbers b { display: block; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 42px; color: #fff; line-height: 1; }
-    .numbers span { font-size: 14px; color: #b8c4bc; }
+    .numbers b { display: block; font-family: var(--display); font-weight: 600; font-size: 36px; color: #fff; line-height: 1; }
+    .numbers span { font-size: 14px; color: #bebce0; }
     .modules { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    .modules span { font-size: 13px; border: 1px solid rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 999px; color: #dfe6e1; }
+    .modules span { font-size: 13px; border: 1px solid rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 999px; color: #dcdaf0; }
 
     .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-    .steps div { border-top: 2px solid var(--ink); padding-top: 18px; }
-    .steps b { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; display: block; margin-bottom: 4px; }
+    .steps div { border-top: 3px solid var(--saffron); padding-top: 18px; }
+    .steps b { font-family: var(--display); font-weight: 600; font-size: 21px; display: block; margin-bottom: 4px; }
     .steps p { margin: 0; color: var(--muted); font-size: 15px; }
-    .steps small { display: block; margin-top: 8px; font-weight: 600; color: var(--accent); }
+    .steps small { display: block; margin-top: 8px; font-weight: 600; color: #b8650a; }
 
     .price-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
     .price-table th, .price-table td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    .price-table th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; background: #f1ece2; }
+    .price-table th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; background: #f3f2f9; }
     .price-table td:first-child { font-weight: 600; }
-    .price-table .grp td { background: #f1ece2; font-family: 'Instrument Serif', serif; font-size: 22px; font-weight: 400; }
+    .price-table .grp td { background: var(--accent-soft); color: var(--accent); font-family: var(--display); font-size: 18px; font-weight: 600; }
     .table-wrap { overflow-x: auto; }
     .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
     .price-table .who { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
-    .founding { background: var(--accent-soft); border: 1px solid #ecc9b1; border-radius: 16px; padding: 14px 18px; margin: 0 0 18px; font-size: 15px; }
+    .founding { background: var(--saffron-soft); border: 1px solid #f6cf95; border-radius: 16px; padding: 14px 18px; margin: 0 0 18px; font-size: 15px; }
     /* interactive tools */
     .tool { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px; }
-    .tool h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 32px; line-height: 1.1; margin: 6px 0 8px; }
+    .tool h3 { font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.1; margin: 6px 0 8px; }
     .tool .sub { color: var(--muted); margin: 0 0 18px; }
-    .tabs { display: inline-flex; background: #efe9dd; border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tabs { display: inline-flex; background: #eeedf6; border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
     .tabs button { border: 0; background: none; padding: 9px 16px; border-radius: 999px; font: 600 14px 'Inter', sans-serif; color: var(--muted); cursor: pointer; }
     .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
     .est { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start; }
     .opts { display: grid; gap: 8px; }
     .opts .grp-t { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 10px 0 2px; }
     .opt { display: flex; gap: 12px; align-items: flex-start; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 14px; cursor: pointer; background: #fff; }
-    .opt:hover { border-color: #cfc5b3; }
+    .opt:hover { border-color: #c9c6de; }
     .opt input { margin-top: 4px; accent-color: var(--accent); width: 17px; height: 17px; flex: none; }
     .opt b { display: block; font-size: 15px; } .opt span { font-size: 13px; color: var(--muted); }
     .opt em { font-style: normal; margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; padding-left: 8px; }
-    .opt:has(input:checked) { border-color: var(--accent); background: #fff8f3; }
-    .result { position: sticky; top: 90px; background: var(--deep); color: #eef1ec; border-radius: 20px; padding: 24px; }
-    .result .big { font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1.1; margin: 4px 0 6px; }
+    .opt:has(input:checked) { border-color: var(--accent); background: #f6f5fd; }
+    .result { position: sticky; top: 90px; background: var(--deep); color: #eeedf8; border-radius: 20px; padding: 24px; }
+    .result .big { font-family: var(--display); font-weight: 600; font-size: 34px; line-height: 1.1; margin: 4px 0 6px; }
     .result .row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.12); font-size: 15px; }
-    .result .row span:first-child { color: #b9c3bb; }
-    .result .fine { font-size: 13px; color: #b9c3bb; margin: 12px 0 16px; }
-    .result .btn { background: #f2a541; color: var(--ink) !important; border: 0; cursor: pointer; font: 600 15px 'Inter', sans-serif; }
-    .result .btn.light { background: transparent; color: #eef1ec !important; border: 1.5px solid rgba(255,255,255,.5); }
+    .result .row span:first-child { color: #bebce0; }
+    .result .fine { font-size: 13px; color: #bebce0; margin: 12px 0 16px; }
+    .result .btn { background: #f29a1f; color: var(--ink) !important; border: 0; cursor: pointer; font: 600 15px 'Inter', sans-serif; }
+    .result .btn.light { background: transparent; color: #eeedf8 !important; border: 1.5px solid rgba(255,255,255,.5); }
     .result .acts { display: flex; gap: 10px; flex-wrap: wrap; }
     .calc { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start; margin-top: 20px; }
     .slider { margin-bottom: 18px; }
@@ -161,9 +164,9 @@
     .preview .list { display: grid; gap: 10px; }
     .preview .list button { text-align: left; border: 1.5px solid var(--line); background: var(--card); border-radius: 16px; padding: 14px 18px; cursor: pointer; font: inherit; color: inherit; }
     .preview .list button b { display: block; font-size: 16px; } .preview .list button span { font-size: 14px; color: var(--muted); }
-    .preview .list button[aria-selected="true"] { border-color: var(--accent); background: #fff8f3; box-shadow: 0 6px 18px rgba(194,82,28,.12); }
-    .phone { width: 300px; height: 610px; background: #16140f; border-radius: 44px; padding: 11px; box-shadow: 0 30px 70px rgba(0,0,0,.22); position: relative; }
-    .phone::before { content: ''; position: absolute; top: 20px; left: 50%; width: 76px; height: 20px; margin-left: -38px; background: #16140f; border-radius: 12px; z-index: 2; }
+    .preview .list button[aria-selected="true"] { border-color: var(--accent); background: #f6f5fd; box-shadow: 0 6px 18px rgba(46,42,140,.12); }
+    .phone { width: 300px; height: 610px; background: #1b1840; border-radius: 44px; padding: 11px; box-shadow: 0 30px 70px rgba(0,0,0,.22); position: relative; }
+    .phone::before { content: ''; position: absolute; top: 20px; left: 50%; width: 76px; height: 20px; margin-left: -38px; background: #1b1840; border-radius: 12px; z-index: 2; }
     .phone .scr { width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #fff; position: relative; }
     .phone iframe { width: 390px; height: 765px; border: 0; transform: scale(0.7128); transform-origin: 0 0; }
     .preview .open { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--accent); }
@@ -175,7 +178,7 @@
     }
 
     .contact { text-align: center; }
-    .contact h2 { font-size: clamp(44px, 6vw, 76px); }
+    .contact h2 { font-size: clamp(36px, 5vw, 60px); }
     .contact p { color: var(--muted); font-size: 18px; max-width: 560px; margin: 0 auto 28px; }
 
     footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }
@@ -219,7 +222,7 @@
     <section class="hero">
       <div class="wrap">
         <div class="kicker">Websites · Team portals · Bengaluru</div>
-        <h1>Digital tools that fit <em>how your team actually works.</em></h1>
+        <h1>Websites that welcome. <em>Portals that connect.</em></h1>
         <p>Clean, fast websites for small businesses, and custom portals for NGOs, research projects and field teams that have outgrown spreadsheets and WhatsApp groups.</p>
         <div class="cta-row">
           <a class="btn" href="#work">See sample websites</a>
@@ -428,7 +431,7 @@
             <div class="modules">
               <span>Tasks and reminders</span><span>Daily updates + WhatsApp digest</span><span>Leave and comp-offs</span><span>Bills with automatic reading</span><span>Site due-date tracking</span><span>Data discrepancy checks</span><span>Interview forms</span><span>Monthly numbers</span>
             </div>
-            <p style="margin-top:22px"><a href="/team/" style="display:inline-block;background:#F2A541;color:#0A2A3B;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none">Try a demo built the same way →</a></p>
+            <p style="margin-top:22px"><a href="/team/" style="display:inline-block;background:#f29a1f;color:#1b1840;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none">Try a demo built the same way →</a></p>
             <p style="margin-top:10px;font-size:14px;opacity:.8">The demo is a fictional mental-health NGO with sample data. The real project's portal and data stay private.</p>
           </div>
           <div class="numbers">
@@ -440,13 +443,13 @@
         </div>
         <div class="case" style="margin-top:20px;background:#0B4F6C">
           <div>
-            <div class="label" style="color:#F2A541">Live demo · Campus portal for colleges</div>
+            <div class="label" style="color:#f29a1f">Live demo · Campus portal for colleges</div>
             <h2>One login for students, teachers and the principal</h2>
             <p>Students check attendance, marks and notices. Teachers mark attendance in seconds, and the principal gets a daily WhatsApp digest.</p>
             <div class="modules">
               <span>Attendance + 75% planner</span><span>Marks entry with checks</span><span>Mentoring notes</span><span>Leave, on-duty, condonation</span><span>Announcements with read receipts</span><span>Student forum</span><span>Confidential wellbeing</span><span>Grievance redressal</span>
             </div>
-            <p style="margin-top:22px"><a href="/campus/" style="display:inline-block;background:#F2A541;color:#0A2A3B;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none">Open the demo portal →</a></p>
+            <p style="margin-top:22px"><a href="/campus/" style="display:inline-block;background:#f29a1f;color:#1b1840;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none">Open the demo portal →</a></p>
           </div>
           <div class="numbers">
             <div><b>3</b><span>roles, one login page</span></div>
@@ -457,13 +460,13 @@
         </div>
         <div class="case" style="margin-top:20px;background:#1d1e22">
           <div>
-            <div class="label" style="color:#F2A541">Live demo · Interactive 3D service manual</div>
+            <div class="label" style="color:#f29a1f">Live demo · Interactive 3D service manual</div>
             <h2>A Yezdi D250 and Roadking you can take apart in the browser</h2>
             <p>A workshop guide for the classic two-stroke's owners' community. Pick a fix and the bike animates each step, with a close-up of the nuts, screws, plug gap or chain. Tap any part for a labelled callout, or start from a symptom.</p>
             <div class="modules">
               <span>Carburettor setting</span><span>Spark plug cleaning</span><span>Clutch and chain adjustment</span><span>Points and timing</span><span>Wiring circuits</span><span>Symptom finder</span><span>Hear the engine</span>
             </div>
-            <p style="margin-top:22px"><a href="/yezdi/" style="display:inline-block;background:#F2A541;color:#0A2A3B;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none">Open the D250 workshop →</a> <a href="/roadking/" style="display:inline-block;margin-left:8px;border:1px solid #F2A541;color:#F2A541;font-weight:600;padding:11px 21px;border-radius:999px;text-decoration:none">Open the Roadking workshop →</a></p>
+            <p style="margin-top:22px"><a href="/yezdi/" style="display:inline-block;background:#f29a1f;color:#1b1840;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none">Open the D250 workshop →</a> <a href="/roadking/" style="display:inline-block;margin-left:8px;border:1px solid #f29a1f;color:#f29a1f;font-weight:600;padding:11px 21px;border-radius:999px;text-decoration:none">Open the Roadking workshop →</a></p>
           </div>
           <div class="numbers">
             <div><b>11</b><span>step-by-step fix guides</span></div>
@@ -504,7 +507,7 @@
               <div class="slider"><label for="hShare">Share of that time a portal could save <output id="oShare"></output></label><input type="range" id="hShare" min="10" max="70" step="5" value="40"><small>Your own estimate. In a workflow review we measure the real figure before you commit.</small></div>
             </div>
             <div class="result" aria-live="polite">
-              <div class="label" style="color:#f3c3a4">Every month</div>
+              <div class="label" style="color:#f8c27a">Every month</div>
               <div class="big" id="rHours"></div>
               <div class="row"><span>Time spent on this work today</span><span id="rNow"></span></div>
               <div class="row"><span>Value of time saved</span><span id="rRs"></span></div>
@@ -549,7 +552,7 @@
           <div class="est">
             <div class="opts" id="estOpts"></div>
             <div class="result" aria-live="polite">
-              <div class="label" style="color:#f3c3a4">Your estimate</div>
+              <div class="label" style="color:#f8c27a">Your estimate</div>
               <div class="big" id="eRange"></div>
               <div class="row"><span>Ready in about</span><span id="eTime"></span></div>
               <div class="row"><span id="eCareL">Care plan</span><span id="eCare"></span></div>
@@ -598,7 +601,7 @@
 
   <footer>
     <div class="wrap foot">
-      <span>© <span data-year></span> · Navanta · Websites and team portals · Bengaluru, Karnataka</span>
+      <span>© <span data-year></span> · Navanta · Websites that welcome. Portals that connect. · Bengaluru, Karnataka</span>
       <span>Websites · Team portals · Care plans</span>
     </div>
   </footer>
