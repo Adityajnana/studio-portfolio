@@ -3,51 +3,6 @@
   var $ = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Toy 1: the 24-hour shop ---------- */
-  var MOMENTS = [
-    { h: 0, who: 'Can\'t sleep, scrolling', what: 'Someone remembers you from a friend\'s story and looks you up. Your photos are what they remember tomorrow.', does: 'Gallery and reviews' },
-    { h: 6, who: 'A parent before the school run', what: 'They check your opening time instead of calling, then plan their day around it.', does: 'Timings and address' },
-    { h: 9, who: 'You open the shutter', what: 'The usual questions are already answered online, so the phone rings with real customers.', does: 'Prices and services' },
-    { h: 11, who: 'A friend recommends you', what: 'They search your name. Your own site comes up, not a directory page with an old phone number.', does: 'Found on Google' },
-    { h: 13, who: 'Lunch-break comparison', what: 'Someone compares three options. Yours shows prices and photos; the others say "call for details".', does: 'Clear prices' },
-    { h: 17, who: 'Stuck in traffic', what: 'They tap Directions on your site and arrive without a single phone call.', does: 'Google Maps button' },
-    { h: 21, who: 'Shutter down', what: 'An enquiry comes in through the form anyway. You reply in the morning with a fresh coffee.', does: 'Enquiry form' },
-    { h: 23, who: 'A customer abroad', what: 'Someone living in Dubai books for their visit home, in their own time zone.', does: 'Booking on WhatsApp' }
-  ];
-  var hour = $('hour');
-  if (hour) {
-    var pick = function (h) { var m = MOMENTS[0]; MOMENTS.forEach(function (x) { if (h >= x.h) m = x; }); return m; };
-    var sky = function (h) {
-      if (h < 5 || h >= 21) return '#1d2540';
-      if (h < 7) return '#f3b27a';
-      if (h < 17) return '#9fd3e8';
-      if (h < 19) return '#f2a07a';
-      return '#4a3f6b';
-    };
-    var draw = function () {
-      var h = +hour.value, open = h >= 9 && h < 21, day = h >= 6 && h < 19;
-      $('scene').style.background = sky(h);
-      var t = day ? (h - 6) / 13 : ((h + 24 - 19) % 24) / 11;
-      var x = 20 + t * 280, y = 70 - Math.sin(t * Math.PI) * 50;
-      var orb = $('orb'); orb.setAttribute('transform', 'translate(' + x + ' ' + y + ')'); orb.setAttribute('fill', day ? '#ffd56b' : '#f4f1e6');
-      $('shutter').style.transform = open ? 'scaleY(0.04)' : 'scaleY(1)';
-      $('glow').style.opacity = open ? 1 : 0;
-      var s = $('shopState'); s.className = open ? '' : 'off'; s.lastChild.textContent = open ? 'Shop: open' : 'Shop: closed';
-      var m = pick(h);
-      $('mTime').textContent = (h < 10 ? '0' : '') + h + ':00';
-      $('mWho').textContent = m.who; $('mWhat').textContent = m.what; $('mDoes').textContent = 'On the website: ' + m.does;
-    };
-    hour.addEventListener('input', function () { stop(); draw(); });
-    var timer = null;
-    var stop = function () { if (timer) { clearInterval(timer); timer = null; $('clockPlay').textContent = '▶ Play the day'; } };
-    $('clockPlay').addEventListener('click', function () {
-      if (timer) return stop();
-      $('clockPlay').textContent = '❚❚ Pause';
-      timer = setInterval(function () { hour.value = (+hour.value + 1) % 24; draw(); }, reduce ? 1600 : 900);
-    });
-    draw();
-  }
-
   /* ---------- Toy 2: with / without ---------- */
   var CARDS = [
     { ico: '🗣️', t: 'A friend recommends you', no: 'They search your name and find a directory listing with an old number, or a competitor.', yes: 'They find your own page: what you do, your prices, and a WhatsApp button to ask.' },
