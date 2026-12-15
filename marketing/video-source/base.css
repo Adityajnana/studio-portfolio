@@ -1,3 +1,4 @@
+@font-face { font-family: 'Montserrat'; font-weight: 600; src: url('fonts/montserrat-600-latin.woff2') format('woff2'); }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 540px; height: 960px; overflow: hidden; }
 body { font-family: 'Inter Display', 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
@@ -11,3 +12,4 @@ body { font-family: 'Inter Display', 'Inter', sans-serif; -webkit-font-smoothing
 .cap { left: 30px; right: 30px; text-align: center; font-weight: 800; letter-spacing: -.02em; line-height: 1.04; }
 .chip { padding: 12px 18px; border-radius: 999px; font-weight: 700; font-size: 20px; white-space: nowrap; box-shadow: 0 10px 24px rgba(0,0,0,.15); }
 .small { font-size: 13px; font-weight: 500; opacity: .75; }
+.word { font-family: 'Montserrat', sans-serif; font-weight: 600; color: #fff; letter-spacing: -.01em; line-height: 1; }

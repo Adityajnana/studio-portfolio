@@ -3,3 +3,4 @@ node_modules/
 *.log
 .env
 data/
+marketing/video-source/assets/

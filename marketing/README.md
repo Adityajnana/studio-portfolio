@@ -1,6 +1,6 @@
 # Advert videos: strategy, files and how to post them
 
-Four 30-second animated adverts with original music. No studio name appears in them yet.
+Four 30-second animated adverts with original music, in the Navanta colours (indigo #2e2a8c, saffron #f29a1f). Each ends on the white Navanta lotus logo and the tagline "Websites that welcome. Portals that connect."
 
 | File (in `public/videos/`) | Format | Where to use it |
 |---|---|---|
@@ -60,7 +60,7 @@ Tips: post the vertical versions natively (upload the file; don't paste a YouTub
 - NGOs: [Digital marketing for Indian NGOs report](https://arjankc.com.np/blog/digital-marketing-indian-ngos-report), [Gallabox, WhatsApp for NGOs](https://gallabox.com/blog/whatsapp-for-ngos), [Zigpoll, demand generation tactics 2026](https://www.zigpoll.com/content/9-proven-demand-generation-campaigns-tactics-2026)
 - Honest advertising rules: [Business Standard on the ASCI dark-pattern guidelines (June 2023)](https://business-standard.com/industry/news/asci-releases-guidelines-on-dark-patterns-in-digital-advertisements-123061500671_1.html), [The Leaflet on the ASCI deceptive-pattern guidelines](https://theleaflet.in/commercial-law/advertising-standards-council-of-india-publishes-guidelines-to-tackle-deceptive-patterns-in-digital-advertising), [Department of Consumer Affairs, dark-pattern guidelines (2023)](https://consumeraffairs.nic.in/sites/default/files/file-uploads/latestnews/Draft%20Guidelines%20for%20Prevention%20and%20Regulation%20of%20Dark%20Patterns%202023.pdf)
 
-## Re-making the videos (for example once the studio has a name)
+## Re-making the videos (for example once the domain is connected)
 
 The source is in `video-source/`. Each video is an HTML page animated by a small timeline script (`engine.js`), recorded frame by frame in a headless browser and encoded with ffmpeg.
 
@@ -68,4 +68,4 @@ The source is in `video-source/`. Each video is an HTML page animated by a small
 2. `python3 music.py web music-web.wav` and `python3 music.py portal music-portal.wav` (needs numpy).
 3. `node render.js web.html music-web.wav ad-websites.mp4` (vertical) or `node render-wide.js web-wide.html music-web.wav ad-websites-wide.mp4` (wide). The same works for `portal.html` and `portal-wide.html`.
 
-To add the studio name, edit the last scene (look for "Resolve" in each HTML file).
+The logo, tagline and web address are in the last scene of each HTML file (look for "resolve"). The wordmark font, Montserrat 600, is in `video-source/fonts/`.

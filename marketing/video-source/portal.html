@@ -1,28 +1,28 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
 <style>
-  #stage { background: #E8F3F1; color: #13302E; }
+  #stage { background: #ecebf8; color: #1f1c5c; }
   .bg { left: 0; top: 0; width: 540px; height: 960px; }
-  .acc { color: #1F7A70; } .amb { color: #F2A541; }
+  .acc { color: #2e2a8c; } .amb { color: #f29a1f; }
   .bub { max-width: 300px; padding: 12px 16px 10px; border-radius: 16px; font-size: 18px; font-weight: 500; line-height: 1.3; box-shadow: 0 8px 18px rgba(0,0,0,.25); }
   .bub small { display: block; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
-  .in { background: #fff; color: #1d1d1d; border-top-left-radius: 4px; } .in small { color: #1F7A70; }
+  .in { background: #fff; color: #1d1d1d; border-top-left-radius: 4px; } .in small { color: #2e2a8c; }
   .out { background: #D7F5D3; color: #1d1d1d; border-top-right-radius: 4px; } .out small { color: #6b7a77; }
   .sheet { width: 150px; height: 110px; border-radius: 10px; background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.3); padding: 10px; font-size: 11px; font-weight: 700; color: #1E6B3A; }
   .sheet i { display: block; height: 7px; margin: 6px 0; background: repeating-linear-gradient(90deg, #DDE7E2 0 30px, #fff 30px 32px); }
-  .good { background: #13302E; color: #fff; } .good i { color: #F2A541; font-style: normal; margin-right: 8px; }
-  .label { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #1F7A70; }
+  .good { background: #1f1c5c; color: #fff; } .good i { color: #f29a1f; font-style: normal; margin-right: 8px; }
+  .label { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #2e2a8c; }
   .laptop { width: 500px; } .laptop .lid { background: #1a1a1a; border-radius: 16px 16px 4px 4px; padding: 10px; } .laptop img { width: 100%; display: block; border-radius: 4px; }
   .laptop .base { height: 14px; background: linear-gradient(#cfd4d3, #9aa2a0); border-radius: 0 0 14px 14px; margin: 0 -18px; }
-  .price { left: 50px; right: 50px; background: #13302E; color: #fff; border-radius: 28px; padding: 26px 28px; text-align: center; }
-  .url { background: #F2A541; color: #13302E; font-weight: 800; font-size: 21px; padding: 18px 22px; border-radius: 999px; }
+  .price { left: 50px; right: 50px; background: #1f1c5c; color: #fff; border-radius: 28px; padding: 26px 28px; text-align: center; }
+  .url { background: #f29a1f; color: #1f1c5c; font-weight: 800; font-size: 21px; padding: 18px 22px; border-radius: 999px; }
 </style></head><body><div id="stage"></div>
 <script src="engine.js"></script>
 <script>
 const A = 'assets/';
 // dark evening backdrop for hook + problem
-const night = el('', 'background:#13302E'); night.classList.add('bg'); key(night, 'o', 7.3, 1, 'lin'); key(night, 'o', 7.6, 0, 'lin');
+const night = el('', 'background:#1f1c5c'); night.classList.add('bg'); key(night, 'o', 7.3, 1, 'lin'); key(night, 'o', 7.6, 0, 'lin');
 // ---------- S1 hook 0 – 2.6 ----------
-const clock = el(`9:40 <span style="font-size:40px">pm</span>`, 'top:190px;font-size:110px;color:#F2A541;font-weight:800;letter-spacing:-.04em'); clock.classList.add('cap'); enter(clock, 0, 'pop', .45); exit(clock, 2.55, 'up', .3);
+const clock = el(`9:40 <span style="font-size:40px">pm</span>`, 'top:190px;font-size:110px;color:#f29a1f;font-weight:800;letter-spacing:-.04em'); clock.classList.add('cap'); enter(clock, 0, 'pop', .45); exit(clock, 2.55, 'up', .3);
 const h1 = el(`Your counsellors are<br>still filling <span class="amb">spreadsheets</span>.`, 'top:400px;font-size:40px;color:#fff'); h1.classList.add('cap'); enter(h1, .55, 'up', .45); exit(h1, 2.55, 'up', .3);
 [[60, 620, -8], [190, 650, 4], [320, 610, 10]].forEach(([x, y, r], i) => { const s = el(`Followups_v${i + 3}_FINAL.xlsx<i></i><i></i><i></i><i></i>`, `left:${x}px;top:${y}px`); s.classList.add('sheet'); key(s, 'r', 0, r, 'lin'); enter(s, .9 + i * .15, 'up', .4); exit(s, 2.55, 'down', .3); });
 // ---------- S2 problem 2.6 – 7.5 ----------
@@ -54,12 +54,14 @@ const who = el(`<span class="label">For NGOs · research projects · CSR field t
 // ---------- S4 ease + cost 20 – 25 ----------
 const lines = [['Built on a tested base:<br><span class="acc">live in weeks, not months</span>.', 20.05], ['Works on any phone.<br>Your data, hosted in India.', 21.1]];
 lines.forEach(([t, at], i) => { const d = el(t, `top:${120 + i * 160}px;font-size:36px`); d.classList.add('cap'); enter(d, at, 'up', .45); exit(d, 24.7, 'fade', .2); });
-const price = el(`<div class="label" style="color:#F2A541">Team portals</div><div style="font-size:50px;font-weight:800;letter-spacing:-.03em;margin:6px 0">from ₹2 lakh</div><div style="font-size:18px;opacity:.85">Fits the software line of most grant budgets.<br>Monthly support from ₹15,000.</div>`, 'top:500px'); price.classList.add('price'); enter(price, 22.3, 'pop', .5); exit(price, 24.7, 'fade', .2);
+const price = el(`<div class="label" style="color:#f29a1f">Team portals</div><div style="font-size:50px;font-weight:800;letter-spacing:-.03em;margin:6px 0">from ₹2 lakh</div><div style="font-size:18px;opacity:.85">Fits the software line of most grant budgets.<br>Monthly support from ₹15,000.</div>`, 'top:500px'); price.classList.add('price'); enter(price, 22.3, 'pop', .5); exit(price, 24.7, 'fade', .2);
 // ---------- S5 resolve + CTA 25 – 30 ----------
-const dark = el('', 'background:#13302E'); dark.classList.add('bg'); key(dark, 'o', 24.85, 0, 'lin'); key(dark, 'o', 25.0, 1, 'lin');
+const dark = el('', 'background:#1f1c5c'); dark.classList.add('bg'); key(dark, 'o', 24.85, 0, 'lin'); key(dark, 'o', 25.0, 1, 'lin');
 const r1 = el(`<span style="color:#fff">Less time on paperwork.</span><br><span class="amb">More time with people.</span>`, 'top:230px;font-size:44px'); r1.classList.add('cap'); enter(r1, 25.05, 'pop', .6);
+const logo = el(`<svg width="70" height="70" viewBox="8 14 84 84"><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#fff" opacity="0.35" transform="translate(50 82) rotate(-68)"/><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#fff" opacity="0.35" transform="translate(50 82) rotate(68)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#fff" opacity="0.65" transform="translate(50 82) rotate(-36)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#fff" opacity="0.65" transform="translate(50 82) rotate(36)"/><path d="M0 0C18.4 -18.6 10.4 -49.6 0 -62C-10.4 -49.6 -18.4 -18.6 0 0Z" fill="#fff" transform="translate(50 82)"/><path d="M20 86Q50 96 80 86" stroke="#f29a1f" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span class="word" style="font-size:46px">navanta</span>`, 'left:0;right:0;top:110px;display:flex;justify-content:center;align-items:center;gap:10px'); enter(logo, 25.3, 'pop', .5);
 const cta1 = el(`<div style="color:#fff;font-size:22px;font-weight:700">Try the live demo portal</div>`, 'left:0;right:0;text-align:center;top:480px'); enter(cta1, 26.0, 'up');
 const url = el(`studio-portfolio.up.railway.app/team`, 'left:50px;right:50px;text-align:center;top:530px'); url.classList.add('url'); enter(url, 26.3, 'pop', .5);
-const fine = el(`Demo uses a fictional NGO and sample data.`, 'left:0;right:0;text-align:center;top:860px;color:#9fb5b1;font-size:14px'); enter(fine, 26.6, 'up');
+const tagl = el(`Websites that welcome. Portals that connect.`, 'left:0;right:0;text-align:center;top:660px;color:#f8c27a;font-size:21px;font-weight:600'); enter(tagl, 26.8, 'up');
+const fine = el(`Demo uses a fictional NGO and sample data.`, 'left:0;right:0;text-align:center;top:860px;color:#bebce0;font-size:14px'); enter(fine, 26.6, 'up');
 seek(0);
 </script></body></html>
