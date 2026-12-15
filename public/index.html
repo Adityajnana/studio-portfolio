@@ -20,6 +20,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://www.navantastudio.in/img/og-image.png" />
   <meta name="theme-color" content="#2e2a8c" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Navanta Studio","alternateName":"Navanta","url":"https://www.navantastudio.in/","logo":"https://www.navantastudio.in/img/apple-touch-icon.png","image":"https://www.navantastudio.in/img/og-image.png","slogan":"Websites that welcome. Portals that connect.","email":"contact@navantastudio.in","areaServed":"IN","address":{"@type":"PostalAddress","addressRegion":"Karnataka","addressCountry":"IN"},"identifier":{"@type":"PropertyValue","propertyID":"Udyam Registration Number","value":"UDYAM-KR-26-0068467"},"knowsAbout":["Website design","Custom team portals","Interactive 3D"]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -118,6 +119,10 @@
     .ad p { color: var(--muted, #6b635b); margin: 0; }
     #work .ad { margin: 48px 0 0; }
     @media (max-width: 860px) { .ad { grid-template-columns: 1fr; gap: 18px; } }
+    .trust { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+    .trust li { font-size: 13.5px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
+    .trust li b { color: var(--accent); font-weight: 600; }
+    .contact .legal { font-size: 13px; opacity: .75; max-width: 640px; margin: 18px auto 0; }
     .case { background: var(--deep); color: #eeedf8; border-radius: 28px; padding: 52px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
     .case h2 { color: #fff; }
     .case p { color: #bebce0; }
@@ -225,6 +230,7 @@
         <a href="#why">Why</a>
         <a href="#work">Work</a>
         <a href="#portals">Portals</a>
+        <a href="#custom">Custom</a>
         <a href="#pricing">Pricing</a>
         <a href="#estimate">Estimate</a>
         <a class="btn" href="#contact">Start a project</a>
@@ -242,6 +248,12 @@
           <a class="btn" href="#work">See sample websites</a>
           <a class="btn light" href="#portals">How portals help teams</a>
         </div>
+        <ul class="trust">
+          <li><b>Udyam-registered MSME</b> · Govt. of India</li>
+          <li>Reg. no. UDYAM-KR-26-0068467</li>
+          <li>Written quote and agreement for every project</li>
+          <li>Invoices in the name of Navanta Studio</li>
+        </ul>
       </div>
     </section>
 
@@ -421,7 +433,42 @@
             <div><b>Yours</b><span>adapted to your college's rules</span></div>
           </div>
         </div>
-        <div class="case" style="margin-top:20px;background:#1d1e22">
+              <div class="tool" id="hours" style="margin-top:20px">
+          <div class="label">For NGOs and project teams</div>
+          <h3>How many hours could your team get back?</h3>
+          <p class="sub">Move the sliders to match your team. Everything is calculated from your own numbers; nothing is sent anywhere.</p>
+          <div class="calc">
+            <div>
+              <div class="slider"><label for="hStaff">Field and programme staff <output id="oStaff"></output></label><input type="range" id="hStaff" min="2" max="100" value="25"></div>
+              <div class="slider"><label for="hMin">Minutes each spends a day on updates, follow-up lists and WhatsApp coordination <output id="oMin"></output></label><input type="range" id="hMin" min="5" max="120" step="5" value="30"></div>
+              <div class="slider"><label for="hLead">Hours a week leads spend compiling reports and chasing updates <output id="oLead"></output></label><input type="range" id="hLead" min="0" max="40" value="8"></div>
+              <div class="slider"><label for="hBills">Hours a month on bills, leave and paperwork (whole team) <output id="oBills"></output></label><input type="range" id="hBills" min="0" max="80" value="12"></div>
+              <div class="slider"><label for="hPay">Average monthly cost of one staff member <output id="oPay"></output></label><input type="range" id="hPay" min="10000" max="150000" step="2500" value="35000"></div>
+              <div class="slider"><label for="hShare">Share of that time a portal could save <output id="oShare"></output></label><input type="range" id="hShare" min="10" max="70" step="5" value="40"><small>Your own estimate. In a workflow review we measure the real figure before you commit.</small></div>
+            </div>
+            <div class="result" aria-live="polite">
+              <div class="label" style="color:#f8c27a">Every month</div>
+              <div class="big" id="rHours"></div>
+              <div class="row"><span>Time spent on this work today</span><span id="rNow"></span></div>
+              <div class="row"><span>Value of time saved</span><span id="rRs"></span></div>
+              <div class="row"><span>Starter portal</span><span>₹2 lakh + ₹15,000 / month</span></div>
+              <div class="row"><span>Pays for itself in</span><span id="rPay"></span></div>
+              <p class="fine" id="rNote">Based on 22 working days and 176 working hours a month.</p>
+              <div class="acts"><a class="btn" href="team/">Try the demo portal</a><a class="btn light" href="#estimate">Get an estimate</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="custom">
+      <div class="wrap">
+        <div class="head">
+          <div class="label">Custom, on-demand projects</div>
+          <h2>When a template won't do, we build it from scratch</h2>
+          <p>Interactive 3D, guided tours and one-of-a-kind tools for clubs, museums, events, schools, builders and communities. Each of these started as a single idea and was built to order. Open one and try it.</p>
+        </div>
+        <div class="case" style="background:#1d1e22">
           <div>
             <div class="label" style="color:#f29a1f">Live demo · Interactive 3D service manual</div>
             <h2>A Yezdi D250 and Roadking you can take apart in the browser</h2>
@@ -456,31 +503,24 @@
             <div><b>Free</b><span>no sign-in, runs in the browser</span></div>
           </div>
         </div>
-              <div class="tool" id="hours" style="margin-top:20px">
-          <div class="label">For NGOs and project teams</div>
-          <h3>How many hours could your team get back?</h3>
-          <p class="sub">Move the sliders to match your team. Everything is calculated from your own numbers; nothing is sent anywhere.</p>
-          <div class="calc">
-            <div>
-              <div class="slider"><label for="hStaff">Field and programme staff <output id="oStaff"></output></label><input type="range" id="hStaff" min="2" max="100" value="25"></div>
-              <div class="slider"><label for="hMin">Minutes each spends a day on updates, follow-up lists and WhatsApp coordination <output id="oMin"></output></label><input type="range" id="hMin" min="5" max="120" step="5" value="30"></div>
-              <div class="slider"><label for="hLead">Hours a week leads spend compiling reports and chasing updates <output id="oLead"></output></label><input type="range" id="hLead" min="0" max="40" value="8"></div>
-              <div class="slider"><label for="hBills">Hours a month on bills, leave and paperwork (whole team) <output id="oBills"></output></label><input type="range" id="hBills" min="0" max="80" value="12"></div>
-              <div class="slider"><label for="hPay">Average monthly cost of one staff member <output id="oPay"></output></label><input type="range" id="hPay" min="10000" max="150000" step="2500" value="35000"></div>
-              <div class="slider"><label for="hShare">Share of that time a portal could save <output id="oShare"></output></label><input type="range" id="hShare" min="10" max="70" step="5" value="40"><small>Your own estimate. In a workflow review we measure the real figure before you commit.</small></div>
+        <div class="case" style="margin-top:20px;background:#2b2118">
+          <div>
+            <div class="label" style="color:#f29a1f">Live demo · 3D home you can walk through</div>
+            <h2>A two-storey house, explored before you step inside</h2>
+            <p>A full 3D model of a family home. Orbit around it, peel back the roof, step inside and walk room to room, climb the stairs to the terrace, and switch on rooftop solar to see how it would look. Useful for builders, architects and families planning a home.</p>
+            <div class="modules">
+              <span>Walk-through mode</span><span>Both floors and the terrace</span><span>Room-by-room labels</span><span>Roof on or off</span><span>Rooftop solar toggle</span><span>Joystick on phones</span>
             </div>
-            <div class="result" aria-live="polite">
-              <div class="label" style="color:#f8c27a">Every month</div>
-              <div class="big" id="rHours"></div>
-              <div class="row"><span>Time spent on this work today</span><span id="rNow"></span></div>
-              <div class="row"><span>Value of time saved</span><span id="rRs"></span></div>
-              <div class="row"><span>Starter portal</span><span>₹2 lakh + ₹15,000 / month</span></div>
-              <div class="row"><span>Pays for itself in</span><span id="rPay"></span></div>
-              <p class="fine" id="rNote">Based on 22 working days and 176 working hours a month.</p>
-              <div class="acts"><a class="btn" href="team/">Try the demo portal</a><a class="btn light" href="#estimate">Get an estimate</a></div>
-            </div>
+            <p style="margin-top:22px"><a href="/house/" style="display:inline-block;background:#f29a1f;color:#1b1840;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none">Walk through the house →</a></p>
+          </div>
+          <div class="numbers">
+            <div><b>2</b><span>floors plus a usable terrace</span></div>
+            <div><b>3D</b><span>orbit, zoom and walk inside</span></div>
+            <div><b>Solar</b><span>see panels on the roof before you buy</span></div>
+            <div><b>Free</b><span>no app, runs in the browser</span></div>
           </div>
         </div>
+        <p style="margin-top:24px;color:var(--muted)">Have an idea like this? Projects are quoted individually after a short call. <a href="#contact" style="color:var(--accent);font-weight:600">Tell us about it →</a></p>
       </div>
     </section>
 
@@ -553,6 +593,7 @@
         <div class="label">Start a project</div>
         <h2>Let's talk about what you need.</h2>
         <p>Tell us a little about your business or team. We'll reply within one working day with ideas and a rough price.</p>
+        <p class="legal">Navanta Studio is a Udyam-registered micro enterprise (MSME) under the Ministry of MSME, Government of India · UDYAM-KR-26-0068467 · Web-page designing and custom software.</p>
         <div class="cta-row" style="justify-content:center">
           <!-- Replace with your real WhatsApp number and email -->
           <a class="btn" href="https://wa.me/91XXXXXXXXXX" data-wa>WhatsApp us</a>
@@ -564,7 +605,7 @@
 
   <footer>
     <div class="wrap foot">
-      <span>© <span data-year></span> · Navanta · Websites that welcome. Portals that connect. · Bengaluru, Karnataka</span>
+      <span>© <span data-year></span> · Navanta Studio · Udyam-registered MSME (UDYAM-KR-26-0068467) · Karnataka</span>
       <span>Websites · Team portals · Care plans</span>
     </div>
   </footer>
