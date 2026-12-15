@@ -39,17 +39,17 @@ Websites: A minor → F → C → G, resolving to C major. Portal: D minor → B
 **Instagram / Facebook (websites video)**
 > Someone just searched for what you sell. Did they find you? 📍
 > A clear website with your prices, timings and a WhatsApp button. Live in about 2 weeks, from ₹12,000. We handle the domain, Google profile and updates.
-> See sample sites: studio-portfolio.up.railway.app
+> See sample sites: www.navantastudio.in
 > #SmallBusinessIndia #Bengaluru #WebsiteDesign #LocalBusiness
 
 **LinkedIn (portal video)**
 > It's 9:40 pm and your field team is still updating spreadsheets.
 > We build team portals for NGOs and research projects: daily updates in one tap, bills that read themselves, data checks before the funder report, and every site on one screen.
 > Built on a tested base, live in weeks. From ₹2 lakh, which fits the software line of most grant budgets.
-> Try the live demo (fictional NGO, sample data): studio-portfolio.up.railway.app/team
+> Try the live demo (fictional NGO, sample data): www.navantastudio.in/team
 
 **WhatsApp Status / forward**
-> Made for NGOs and field teams 👇 One portal instead of a pile of WhatsApp groups and spreadsheets. Try the demo: studio-portfolio.up.railway.app/team
+> Made for NGOs and field teams 👇 One portal instead of a pile of WhatsApp groups and spreadsheets. Try the demo: www.navantastudio.in/team
 
 Tips: post the vertical versions natively (upload the file; don't paste a YouTube link). Pin the portal video on your LinkedIn profile. Send the wide portal video with proposals.
 

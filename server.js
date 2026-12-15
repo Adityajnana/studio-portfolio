@@ -164,6 +164,13 @@ http
       return send(res, 400, 'Bad request');
     }
 
+    // The old Railway address now forwards to the studio's own domain.
+    const host = (req.headers.host || '').toLowerCase();
+    if (host === 'studio-portfolio.up.railway.app' && !urlPath.startsWith('/api/')) {
+      res.writeHead(301, { Location: 'https://www.navantastudio.in' + req.url });
+      return res.end();
+    }
+
     if (urlPath === '/api/feedback') return feedback(req, res);
     if (urlPath === '/api/directory') return directory(req, res);
 
