@@ -14,6 +14,7 @@ The studio's home page plus three sample client websites, all served by one tiny
 | `/yezdi/` | Interactive 3D Yezdi D250 workshop: fix guides with animated close-ups, labelled parts, wiring, symptom finder, engine sound, community feedback |
 | `/roadking/` | The same workshop for the Yezdi Roadking, with figures from the Roadking/Oilking owner's manual |
 | `/brain/` | The Living Brain: interactive 3D brain map. Pick a psychological function (memory, hearing, speech and 10 more) and the responsible region lights up, with an explanation panel, X-ray view and a self-running tour for event kiosks. It is a prebuilt bundle; see "Updating the 3D brain" below |
+| `/shelf/` | Concept redesign of MyWellBeingShelf (mywellbeingshelf.in), the ICMR/NIMHANS self-help library for students: all 126 resources with instant search and filters, video and PDF pages, Youth Station gallery, help page with Tele-MANAS always on top, reading settings (text size, contrast, dark, read aloud). Not linked from the home page; hidden from search engines. See `public/shelf/README.md` |
 | `/house/` | 3D model of a client's ground-floor house plan on its site, full-screen, ground floor plus a first-floor hall and room, with orbit controls, room jumps, walk-through mode, furniture toggle and WPC window finishes (not linked from the home page; hidden from search engines) |
 | `/yezdi/feedback.html` | Private reader for the workshop's community feedback (needs `FEEDBACK_KEY`); covers both workshop pages |
 
