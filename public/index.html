@@ -222,10 +222,65 @@
       section { padding: 60px 0; }
       .hero { padding: 56px 0 40px; }
     }
+    /* Page loader: a site sketches itself, a line runs the load time and ends in a spark */
+    #loader { display: none; }
+    .ld #loader { display: flex; position: fixed; inset: 0; z-index: 9999; background: var(--paper); flex-direction: column; align-items: center; justify-content: center; gap: 26px; transition: opacity .45s ease; }
+    #loader.out { opacity: 0; pointer-events: none; }
+    .ld-site { width: 150px; height: 96px; overflow: visible; }
+    .ld-site .s { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: ldDraw .7s ease forwards; }
+    .ld-site .h { animation-delay: .25s; }
+    .ld-site .f { fill: var(--accent-soft); opacity: 0; animation: ldFade .3s ease forwards; }
+    .ld-site .f1 { animation-delay: .45s; } .ld-site .f2 { animation-delay: .55s; } .ld-site .f3 { animation-delay: .65s; } .ld-site .f4 { animation-delay: .75s; fill: #fde3bd; }
+    .ld-track { position: relative; width: 150px; height: 2px; background: var(--line); border-radius: 2px; }
+    .ld-line { position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--accent); border-radius: 2px; transition: width .9s cubic-bezier(.3,.6,.4,1); }
+    .ld-spark { position: absolute; right: -3px; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--saffron); box-shadow: 0 0 6px 2px rgba(242,154,31,.55); }
+    .ld-spark::before, .ld-spark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; height: 2px; border-radius: 50%; background: var(--saffron); opacity: 0; }
+    #loader.lit .ld-spark { animation: ldFlare .45s ease-out forwards; }
+    #loader.lit .ld-spark::before { animation: ldEmber1 .45s ease-out forwards; }
+    #loader.lit .ld-spark::after { animation: ldEmber2 .45s ease-out forwards; }
+    .ld-time { font-size: 12px; color: var(--muted); letter-spacing: .04em; height: 14px; opacity: 0; transition: opacity .25s; margin-top: -14px; }
+    #loader.lit .ld-time { opacity: 1; }
+    @keyframes ldDraw { to { stroke-dashoffset: 0; } }
+    @keyframes ldFade { to { opacity: 1; } }
+    @keyframes ldFlare { 0% { transform: scale(1); } 40% { transform: scale(2.1); box-shadow: 0 0 14px 5px rgba(242,154,31,.6); } 100% { transform: scale(1.2); box-shadow: 0 0 8px 2px rgba(242,154,31,.35); } }
+    @keyframes ldEmber1 { 0% { opacity: 1; transform: translate(0,0); } 100% { opacity: 0; transform: translate(7px,-9px); } }
+    @keyframes ldEmber2 { 0% { opacity: 1; transform: translate(0,0); } 100% { opacity: 0; transform: translate(9px,4px); } }
   </style>
+  <script>try{if(!sessionStorage.getItem("ldSeen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ld")}catch(e){}</script>
   <link rel="stylesheet" href="why.css" />
 </head>
 <body>
+  <div id="loader" aria-hidden="true">
+    <svg class="ld-site" viewBox="0 0 150 96">
+      <rect class="s" x="1" y="1" width="148" height="94" rx="8"/>
+      <line class="s h" x1="1" y1="17" x2="149" y2="17"/>
+      <rect class="f f1" x="12" y="28" width="70" height="8" rx="4"/>
+      <rect class="f f2" x="12" y="42" width="52" height="5" rx="2.5"/>
+      <rect class="f f3" x="12" y="54" width="30" height="10" rx="5"/>
+      <rect class="f f4" x="94" y="28" width="44" height="54" rx="6"/>
+    </svg>
+    <div class="ld-track"><div class="ld-line"><i class="ld-spark"></i></div></div>
+    <div class="ld-time"></div>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement; if (!root.classList.contains('ld')) return;
+      var L = document.getElementById('loader'), line = L.querySelector('.ld-line'), t0 = performance.now(), done = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { line.style.width = '82%'; }); });
+      function finish() {
+        if (done) return; done = true;
+        var secs = Math.max(performance.now() / 1000, 0.1).toFixed(1);
+        line.style.transition = 'width .25s ease-out'; line.style.width = '100%';
+        setTimeout(function () {
+          L.querySelector('.ld-time').textContent = 'Loaded in ' + secs + ' s'; L.classList.add('lit');
+          setTimeout(function () { L.classList.add('out'); try { sessionStorage.setItem('ldSeen', '1'); } catch (e) {} setTimeout(function () { root.classList.remove('ld'); }, 460); }, 520);
+        }, 260);
+      }
+      function ready() { setTimeout(finish, Math.max(0, 950 - (performance.now() - t0))); }
+      if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
+      setTimeout(finish, 3500);
+    })();
+  </script>
   <header>
     <div class="wrap nav">
       <a class="logo" href="#top" aria-label="Navanta, home"><svg class="mark" viewBox="8 14 84 84" aria-hidden="true"><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#2e2a8c" opacity="0.3" transform="translate(50 82) rotate(-68)"/><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#2e2a8c" opacity="0.3" transform="translate(50 82) rotate(68)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#2e2a8c" opacity="0.6" transform="translate(50 82) rotate(-36)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#2e2a8c" opacity="0.6" transform="translate(50 82) rotate(36)"/><path d="M0 0C18.4 -18.6 10.4 -49.6 0 -62C-10.4 -49.6 -18.4 -18.6 0 0Z" fill="#2e2a8c" transform="translate(50 82)"/><path d="M20 86Q50 96 80 86" stroke="#f29a1f" stroke-width="4" stroke-linecap="round" fill="none"/></svg><span class="word">navanta</span></a>
