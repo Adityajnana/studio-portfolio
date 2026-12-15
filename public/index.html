@@ -123,6 +123,11 @@
     .trust li { font-size: 13.5px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
     .trust li b { color: var(--accent); font-weight: 600; }
     .contact .legal { font-size: 13px; opacity: .75; max-width: 640px; margin: 18px auto 0; }
+    .price-teaser { background: var(--accent-soft); border-radius: 28px; padding: 40px 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .price-teaser h2 { margin: 6px 0 10px; }
+    .price-teaser p { margin: 0; color: var(--muted); max-width: 560px; }
+    .price-teaser b { color: var(--ink); }
+    .price-teaser .acts { display: flex; flex-wrap: wrap; gap: 10px; }
     .case { background: var(--deep); color: #eeedf8; border-radius: 28px; padding: 52px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
     .case h2 { color: #fff; }
     .case p { color: #bebce0; }
@@ -231,8 +236,8 @@
         <a href="#work">Work</a>
         <a href="#portals">Portals</a>
         <a href="/projects/">Custom projects</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#estimate">Estimate</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/pricing/#estimate">Estimate</a>
         <a class="btn" href="#contact">Start a project</a>
       </nav>
     </div>
@@ -454,7 +459,7 @@
               <div class="row"><span>Starter portal</span><span>₹2 lakh + ₹15,000 / month</span></div>
               <div class="row"><span>Pays for itself in</span><span id="rPay"></span></div>
               <p class="fine" id="rNote">Based on 22 working days and 176 working hours a month.</p>
-              <div class="acts"><a class="btn" href="team/">Try the demo portal</a><a class="btn light" href="#estimate">Get an estimate</a></div>
+              <div class="acts"><a class="btn" href="team/">Try the demo portal</a><a class="btn light" href="/pricing/#estimate">Get an estimate</a></div>
             </div>
           </div>
         </div>
@@ -478,50 +483,14 @@
 
     <section id="pricing">
       <div class="wrap">
-        <div class="head">
-          <div class="label">Pricing</div>
-          <h2>Starting prices</h2>
-          <p>Every project gets a fixed quote before work begins.</p>
-        </div>
-        <div class="founding"><b>Founding-client offer:</b> our first five clients get 30% off the one-time price, in return for a short testimonial and permission to share the project as a case study.</div>
-        <div class="tool" id="estimate" style="margin-bottom:28px">
-          <div class="label">Instant estimate</div>
-          <h3>What would your project cost?</h3>
-          <p class="sub">Tick what you need. You get a price range in seconds, and can send it to us as a message.</p>
-          <div class="tabs" role="tablist" aria-label="Estimate type"><button role="tab" aria-selected="true" data-est="web">Website</button><button role="tab" aria-selected="false" data-est="portal">Team portal</button></div>
-          <div class="est">
-            <div class="opts" id="estOpts"></div>
-            <div class="result" aria-live="polite">
-              <div class="label" style="color:#f8c27a">Your estimate</div>
-              <div class="big" id="eRange"></div>
-              <div class="row"><span>Ready in about</span><span id="eTime"></span></div>
-              <div class="row"><span id="eCareL">Care plan</span><span id="eCare"></span></div>
-              <div class="row"><span>Founding-client price</span><span id="eFound"></span></div>
-              <p class="fine">An estimate, not a quote. You get a fixed quote after a short call. GST extra where applicable.</p>
-              <div class="acts"><button class="btn" id="eSend" type="button">Send this on WhatsApp</button><button class="btn light" id="eCopy" type="button">Copy summary</button></div>
-            </div>
+        <div class="price-teaser">
+          <div>
+            <div class="label">Pricing</div>
+            <h2>Clear prices, fixed quotes</h2>
+            <p>Websites from <b>₹12,000</b>. Team portals from <b>₹2 lakh</b>. Care plans from <b>₹1,000 a month</b>. Our first five clients get 30% off.</p>
           </div>
+          <div class="acts"><a class="btn" href="/pricing/">See all prices</a><a class="btn light" href="/pricing/#estimate">Get an instant estimate</a></div>
         </div>
-        <div class="table-wrap">
-          <table class="price-table">
-            <thead><tr><th>Package</th><th>What's included</th><th>One-time</th><th>Monthly</th></tr></thead>
-            <tbody>
-              <tr class="grp"><td colspan="4">Websites</td></tr>
-              <tr><td>Portfolio<span class="who">Freelancers and independent professionals</span></td><td>Up to 5 pages, a gallery of your work, enquiry form, WhatsApp button. Live in 7 days</td><td>from ₹12,000</td><td>care from ₹1,000</td></tr>
-              <tr><td>Launch<span class="who">Early-stage startups</span></td><td>Landing page, waitlist or demo form, team and investor page. Live in 10 days</td><td>from ₹25,000</td><td>care from ₹2,500</td></tr>
-              <tr><td>Basic<span class="who">Local businesses</span></td><td>1–5 pages, mobile-friendly, contact form, WhatsApp, Maps</td><td>from ₹15,000</td><td>care from ₹1,500</td></tr>
-              <tr><td>Business</td><td>6–12 pages, blog or gallery, Google Business Profile, business email, analytics</td><td>from ₹35,000</td><td>care from ₹2,500</td></tr>
-              <tr><td>Premium</td><td>Bookings, online payments, catalogue, WhatsApp integration</td><td>from ₹65,000</td><td>care from ₹5,000</td></tr>
-              <tr><td>Corporate &amp; Export<span class="who">Manufacturers, exporters and larger firms</span></td><td>Product or grade catalogue with spec sheets, certificates, buyer enquiry form, group companies, second language, company video. Live in 4–6 weeks</td><td>from ₹1.5 lakh</td><td>care from ₹6,000</td></tr>
-              <tr class="grp"><td colspan="4">Team portals</td></tr>
-              <tr><td>Workflow review<span class="who">NGOs and research teams</span></td><td>Two weeks mapping how your team works today, with a written plan and a clickable demo</td><td>₹15,000–40,000, credited to the build</td><td>none</td></tr>
-              <tr><td>Starter</td><td>4–6 modules (tasks, daily updates, leave, bills or field visits), up to 15 users</td><td>from ₹2 lakh</td><td>support ₹15,000</td></tr>
-              <tr><td>Research Ops</td><td>Starter plus site tracking, data checks, interview forms, reports</td><td>from ₹5 lakh</td><td>support from ₹20,000</td></tr>
-              <tr><td>Institution</td><td>Several teams, integrations, training</td><td>on request</td><td>on request</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">Website care plans include hosting, domain renewal, backups, security updates and small edits every month. Portal support includes hosting in India, backups, updates and help for your team. GST extra where applicable.</p>
       </div>
     </section>
 
