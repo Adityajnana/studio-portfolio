@@ -8,7 +8,12 @@ var WHATSAPP_NUMBER = '';
   var round = function (n, step) { return Math.round(n / step) * step; };
   var $ = function (id) { return document.getElementById(id); };
 
-  if (WHATSAPP_NUMBER) document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + WHATSAPP_NUMBER; });
+  /* WhatsApp buttons stay hidden until a number is set, then open a chat with a ready-made enquiry. */
+  if (WHATSAPP_NUMBER) document.querySelectorAll('[data-wa]').forEach(function (a) {
+    var msg = a.getAttribute('data-wa');
+    a.href = 'https://wa.me/' + WHATSAPP_NUMBER + (msg ? '?text=' + encodeURIComponent(msg) : '');
+    a.target = '_blank'; a.rel = 'noopener'; a.hidden = false;
+  });
 
   /* ---------- live phone preview ---------- */
   var frame = $('previewFrame');
