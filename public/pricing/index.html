@@ -219,6 +219,18 @@
     }
   </style>
   <link rel="stylesheet" href="why.css" />
+  <script>
+    /* Reloading always starts at the top: Safari keeps the #section in the address bar and would jump back to it. */
+    (function () {
+      try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav && nav.type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+        var top = function () { if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
+        addEventListener('load', top); addEventListener('pageshow', function (e) { if (e.persisted) top(); });
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <header>
@@ -315,8 +327,15 @@
       var t = document.querySelector('[data-menu-toggle]'), m = document.querySelector('[data-menu]');
       t.addEventListener('click', function () { var o = m.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
       m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { m.classList.remove('open'); }); });
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      if (!location.hash) window.scrollTo(0, 0);
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
+          if (!el) return;
+          e.preventDefault();
+          el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          history.replaceState(null, '', location.pathname + location.search);
+        });
+      });
       document.querySelectorAll('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
     })();
   </script>
