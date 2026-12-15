@@ -69,7 +69,7 @@ Then replace this repository's `public/brain/` folder with the contents of `dist
 
 ## Things to change before showing clients
 
-- Studio name: **Manifest Now Studio** (domain manifestnow.in). The advert videos still need the name added to their last scene.
+- Studio name: **Navanta**. The domain (manifestnow.in) and the advert videos have not been changed yet; the videos still need the name added to their last scene.
 - `public/index.html`: replace the WhatsApp number (`91XXXXXXXXXX`) and `hello@example.com`.
 - Check the case study wording and figures are ones you are happy to share publicly.
 
