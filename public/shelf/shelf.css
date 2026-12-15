@@ -19,6 +19,7 @@ html[data-contrast="high"] .card,html[data-contrast="high"] .door,html[data-cont
 html[data-contrast="dark"]{--ink:#f4f1e8;--ink-2:#dcd8ef;--muted:#b9bcd6;--cream:#12162e;--paper:#1b2040;--line:#2e3563;--sun-ink:#1d2550;
   --mint:#1d3a33;--sky:#1d2b4a;--rose:#3e2530;--lilac:#2b2750;--peach:#3d3020;--sage:#2b3424;--teal:#173a40}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{overflow-x:clip;margin:0;background:var(--cream);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
