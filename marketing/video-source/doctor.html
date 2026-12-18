@@ -68,5 +68,10 @@ const r1 = el(`<span style="color:#fff">More patients find you.</span><br><span 
 const cta1 = el(`<div style="color:#fff;font-size:21px;font-weight:700">See a sample practice site · get an instant estimate</div>`, 'left:20px;right:20px;text-align:center;top:470px'); enter(cta1, 37.2, 'up');
 const url = el(`www.navantastudio.in`, 'left:70px;right:70px;text-align:center;top:520px'); url.classList.add('url'); enter(url, 37.5, 'pop', .5);
 const tagl = el(`Websites that welcome. Portals that connect.`, 'left:0;right:0;text-align:center;top:680px;color:#f8c27a;font-size:21px;font-weight:600'); enter(tagl, 38.1, 'up');
+// Music sync: scene changes are moved onto beats of the music (111 BPM, beat = 0.5406 s).
+// Each pair is [animation time, video time]; video time is stretched piecewise between them.
+(function () { const W = [[0,0.0000],[4.2,4.3247],[9.4,9.7305],[14,14.0551],[15.4,15.6769],[18.9,18.9204],[24,23.7856],[29.6,30.2726],[36,36.7596],[42,43.2466]], s0 = window.seek;
+  window.seek = function (T) { let i = 0; while (i < W.length - 2 && T > W[i + 1][1]) i++;
+    const [a0, v0] = W[i], [a1, v1] = W[i + 1]; return s0(a0 + (T - v0) * (a1 - a0) / (v1 - v0)); }; })();
 seek(0);
 </script></body></html>
