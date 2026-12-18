@@ -1,7 +1,7 @@
 (function () {
   var TO = 'contact@navantastudio.in';
   // Paste the Google Calendar appointment schedule link here to switch step 3 to live booking.
-  var BOOKING_URL = '';
+  var BOOKING_URL = 'https://calendar.app.google/9ZJBGRbz9BTdBMTUA';
   var DRAFTS = {
     'Website': 'Hello Navanta team,\n\nI am interested in a website for my business / practice.\n\nA little about us:\n- What we do:\n- Where we are based:\n- Who our customers or patients are:\n\nWhat I would like the website to do (for example: show services and fees, take bookings or enquiries, appear on Google and Maps):\n\nDo we already have a domain or an existing website? \n\nTimeline I have in mind:\nBudget range (if known):\n\nLooking forward to hearing from you.',
     'Portal': 'Hello Navanta team,\n\nWe are looking for a team portal for our organisation / project.\n\nAbout our team:\n- Organisation or project:\n- Number of people who would use it:\n- Do they work in an office, in the field, or both?\n\nWhat we would like to manage in the portal (for example: tasks, schedules, attendance, reports, records, approvals):\n\nHow we manage this today (spreadsheets, WhatsApp groups, paper, another tool):\n\nAnything sensitive we need to keep private (for example: personal or health data):\n\nTimeline I have in mind:\n\nLooking forward to hearing from you.',
@@ -81,9 +81,15 @@
   if (BOOKING_URL) {
     ['days', 'slots', 'chosen', 'tz'].forEach(function (id) { $(id).hidden = true; });
     $('gcal').hidden = false;
-    $('gcalf').src = BOOKING_URL + (BOOKING_URL.indexOf('?') < 0 ? '?' : '&') + 'gv=true';
     $('gcalo').href = BOOKING_URL;
-    var sub = document.querySelector('.sub'); if (sub) sub.textContent = 'Monday to Friday evenings, 5:30 to 7:00 pm (India time). Pick a free time below; it books instantly.';
+    if (/\/appointments\/schedules\//.test(BOOKING_URL)) {
+      $('gcalf').hidden = false;
+      $('gcalf').src = BOOKING_URL + (BOOKING_URL.indexOf('?') < 0 ? '?' : '&') + 'gv=true';
+    } else {
+      $('gbtn').hidden = false; $('gbtn').href = BOOKING_URL; $('gcalo').parentNode.querySelector('#gcalo').hidden = true;
+      $('gbtn').addEventListener('click', function () { if (window.gtag) gtag('event', 'book_call_click'); });
+    }
+    var sub = document.querySelector('.sub'); if (sub) sub.textContent = 'Monday to Friday evenings, 5:30 to 7:00 pm (India time). Pick a free time on our calendar; it books instantly and sends you a Google Meet link.';
   }
 
   // ---- compose and send ----
