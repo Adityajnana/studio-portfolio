@@ -1,5 +1,7 @@
 (function () {
   var TO = 'contact@navantastudio.in';
+  // Paste the Google Calendar appointment schedule link here to switch step 3 to live booking.
+  var BOOKING_URL = '';
   var DRAFTS = {
     'Website': 'Hello Navanta team,\n\nI am interested in a website for my business / practice.\n\nA little about us:\n- What we do:\n- Where we are based:\n- Who our customers or patients are:\n\nWhat I would like the website to do (for example: show services and fees, take bookings or enquiries, appear on Google and Maps):\n\nDo we already have a domain or an existing website? \n\nTimeline I have in mind:\nBudget range (if known):\n\nLooking forward to hearing from you.',
     'Portal': 'Hello Navanta team,\n\nWe are looking for a team portal for our organisation / project.\n\nAbout our team:\n- Organisation or project:\n- Number of people who would use it:\n- Do they work in an office, in the field, or both?\n\nWhat we would like to manage in the portal (for example: tasks, schedules, attendance, reports, records, approvals):\n\nHow we manage this today (spreadsheets, WhatsApp groups, paper, another tool):\n\nAnything sensitive we need to keep private (for example: personal or health data):\n\nTimeline I have in mind:\n\nLooking forward to hearing from you.',
@@ -76,6 +78,13 @@
   dayBox.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cur = +b.dataset.k; drawDays(); drawSlots(); });
   slotBox.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) return; slot = { k: cur, j: +b.dataset.j }; drawSlots(); drawChosen(); });
   drawDays(); drawSlots(); drawChosen();
+  if (BOOKING_URL) {
+    ['days', 'slots', 'chosen', 'tz'].forEach(function (id) { $(id).hidden = true; });
+    $('gcal').hidden = false;
+    $('gcalf').src = BOOKING_URL + (BOOKING_URL.indexOf('?') < 0 ? '?' : '&') + 'gv=true';
+    $('gcalo').href = BOOKING_URL;
+    var sub = document.querySelector('.sub'); if (sub) sub.textContent = 'Monday to Friday evenings, 5:30 to 7:00 pm (India time). Pick a free time below; it books instantly.';
+  }
 
   // ---- compose and send ----
   function compose() {
@@ -83,7 +92,7 @@
     var lines = ['', '', '—', 'Name: ' + v('name'), 'Email: ' + v('email')];
     if (v('phone')) lines.push('Phone / WhatsApp: ' + v('phone'));
     if (v('org')) lines.push($('orgl').textContent + ': ' + v('org'));
-    lines.push('Preferred Google Meet call: ' + (slot ? slotText() : 'no call booked, email is fine'));
+    if (!BOOKING_URL) lines.push('Preferred Google Meet call: ' + (slot ? slotText() : 'no call booked, email is fine'));
     return { subject: 'Enquiry for ' + type + (slot ? ' · call request' : ''), body: body.value.trim() + lines.join('\n') };
   }
   function check() {
