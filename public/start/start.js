@@ -1,7 +1,7 @@
 (function () {
   var TO = 'contact@navantastudio.in';
   // Paste the Google Calendar appointment schedule link here to switch step 3 to live booking.
-  var BOOKING_URL = 'https://calendar.app.google/9ZJBGRbz9BTdBMTUA';
+  var BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1OTexU8mnr0Q8_agbFN7cKhdxvUj1TA5tZ7jvv92aZdzy8n4YFvYMZQ530xMjgd1ZC1ZI5xayB';
   var DRAFTS = {
     'Website': 'Hello Navanta team,\n\nI am interested in a website for my business / practice.\n\nA little about us:\n- What we do:\n- Where we are based:\n- Who our customers or patients are:\n\nWhat I would like the website to do (for example: show services and fees, take bookings or enquiries, appear on Google and Maps):\n\nDo we already have a domain or an existing website? \n\nTimeline I have in mind:\nBudget range (if known):\n\nLooking forward to hearing from you.',
     'Portal': 'Hello Navanta team,\n\nWe are looking for a team portal for our organisation / project.\n\nAbout our team:\n- Organisation or project:\n- Number of people who would use it:\n- Do they work in an office, in the field, or both?\n\nWhat we would like to manage in the portal (for example: tasks, schedules, attendance, reports, records, approvals):\n\nHow we manage this today (spreadsheets, WhatsApp groups, paper, another tool):\n\nAnything sensitive we need to keep private (for example: personal or health data):\n\nTimeline I have in mind:\n\nLooking forward to hearing from you.',
