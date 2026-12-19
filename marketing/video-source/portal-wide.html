@@ -55,5 +55,10 @@ const cta1 = el(`<div style="color:#fff;font-size:22px;font-weight:700">Try the 
 const url = el(`www.navantastudio.in/team`, 'left:270px;width:420px;text-align:center;top:335px'); url.classList.add('url'); enter(url, 26.3, 'pop', .5);
 const tagl = el(`Websites that welcome. Portals that connect.`, 'left:0;right:0;text-align:center;top:420px;color:#f8c27a;font-size:20px;font-weight:600'); enter(tagl, 26.8, 'up');
 const fine = el(`Demo uses a fictional NGO and sample data.`, 'left:0;right:0;text-align:center;top:490px;color:#bebce0;font-size:14px'); enter(fine, 26.6, 'up');
+// Music sync: scene changes are moved onto beats of the music (111 BPM, beat = 0.5406 s).
+// Each pair is [animation time, video time]; video time is stretched piecewise between them.
+(function () { const W = [[0,0.0000],[2.6,3.2435],[7.5,7.5682],[20,19.4610],[25,24.8668],[30,30.2726]], s0 = window.seek;
+  window.seek = function (T) { let i = 0; while (i < W.length - 2 && T > W[i + 1][1]) i++;
+    const [a0, v0] = W[i], [a1, v1] = W[i + 1]; return s0(a0 + (T - v0) * (a1 - a0) / (v1 - v0)); }; })();
 seek(0);
 </script></body></html>
