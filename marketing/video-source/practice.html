@@ -42,6 +42,14 @@
   .wa { left: 40px; right: 40px; background: #fff; border-radius: 22px; padding: 16px 18px; box-shadow: 0 18px 40px rgba(0,0,0,.22); display: flex; gap: 14px; align-items: flex-start; z-index: 40; }
   .wa .ic { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #0f766e; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; }
   .wa b { font-size: 16px; display: block; } .wa span { font-size: 15px; color: #444; line-height: 1.35; display: block; } .wa small { font-size: 12px; color: #888; }
+  .chat { background: #efeae2; height: 100%; font-family: Inter, sans-serif; display: flex; flex-direction: column; }
+  .chat .top { background: #075e54; color: #fff; padding: 40px 12px 10px; display: flex; gap: 10px; align-items: center; }
+  .chat .top .av { width: 34px; height: 34px; border-radius: 50%; background: #0f766e; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+  .chat .top b { font-size: 14px; display: block; } .chat .top span { font-size: 11px; opacity: .85; }
+  .chat .msgs { position: relative; flex: 1; }
+  .m { max-width: 205px; padding: 7px 9px 5px; border-radius: 10px; font-size: 12.5px; line-height: 1.35; color: #111; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+  .m small { display: block; text-align: right; font-size: 9.5px; color: #667; margin-top: 2px; }
+  .m.me { right: 10px; background: #d9fdd3; border-top-right-radius: 2px; } .m.cl { left: 10px; background: #fff; border-top-left-radius: 2px; }
   .row { left: 50px; right: 50px; display: flex; gap: 16px; align-items: center; font-size: 24px; font-weight: 700; line-height: 1.2; }
   .row i { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #ecebf8; color: #2e2a8c; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 22px; }
   .card { left: 40px; right: 40px; background: #fff; color: #1f1c5c; border-radius: 28px; padding: 26px 28px; }
@@ -52,7 +60,7 @@
 <script src="engine.js"></script>
 <script>
 // Music: 111 BPM, one beat = 0.5406 s. b(k) = time of beat k, so scene changes land on the beat.
-const P = 0.5406, b = k => +(k * P).toFixed(3);
+const P = 0.5406, w = k => +(k * P).toFixed(3), b = k => w(k >= 24 ? k + 8 : k); // beats from 24 on sit after the 8-beat WhatsApp scene
 const A = 'assets/', K = 270 / 390;
 
 // ---------- S1 hook: the practice runs on four notebooks ----------
@@ -62,22 +70,29 @@ const h1 = el('<span style="color:#fff">Your practice runs on</span><br><span cl
 const p1 = el('<span style="color:#fff">What if it all lived in</span><br><span class="sf">one place, behind your website?</span>', 'top:400px;font-size:34px'); p1.classList.add('cap'); enter(p1, b(9), 'pop', .5); exit(p1, b(16) - .15, 'fade', .25);
 
 // ---------- S2 the website patients see ----------
-const c1 = el('Patients find you<br><span class="acc">and book online.</span>', 'top:56px;font-size:40px'); c1.classList.add('cap'); enter(c1, b(16), 'down', .45); exit(c1, b(24) - .1, 'up', .3);
+const c1 = el('Patients find you<br><span class="acc">and book online.</span>', 'top:56px;font-size:40px'); c1.classList.add('cap'); enter(c1, b(16), 'down', .45); exit(c1, w(24) - .1, 'up', .3);
 const ph = phone(A + 'clinic-full.png', 'left:125px;top:215px'); enter(ph, b(16), 'up', .6);
 key(ph, 'sy', b(17), 0, 'lin'); key(ph, 'sy', b(19), 640 * K, 'io');
 tap(270, 560, b(20));
-const wa = el('<div class="ic">✚</div><div><b>New booking · Hasiru Dental Care</b><span>Priya S. · Tue, 5:30 pm<br>First visit · tooth sensitivity</span><small>from your website · just now</small></div>', 'top:640px'); wa.classList.add('wa'); enter(wa, b(21), 'up', .4); exit(wa, b(24) - .1, 'fade', .25);
-exit(ph, b(24) - .1, 'down', .3);
+const wa = el('<div class="ic">✚</div><div><b>New booking · Hasiru Dental Care</b><span>Priya S. · Tue, 5:30 pm<br>First visit · tooth sensitivity</span><small>from your website · just now</small></div>', 'top:640px'); wa.classList.add('wa'); enter(wa, b(21), 'up', .4); exit(wa, w(24) - .1, 'fade', .25);
+exit(ph, w(24) - .1, 'down', .3);
 const who = el('<span class="label">For doctors · dentists · therapists · clinics</span>', 'left:0;right:0;text-align:center;top:880px'); enter(who, b(17), 'up'); exit(who, b(60) - .2, 'fade');
+
+// ---------- S2b WhatsApp booking ----------
+const cw = el('Or they book on <span style="color:#1f9e55">WhatsApp</span>,<br><span class="acc">any time of day.</span>', 'top:56px;font-size:38px'); cw.classList.add('cap'); enter(cw, w(24), 'down', .45); exit(cw, w(32) - .1, 'up', .3);
+const chat = el('<div class="phone" style="width:290px;height:594px"><div class="notch"></div><div class="screen"><div class="chat"><div class="top"><div class="av">HD</div><div><b>Hasiru Dental Care ✓</b><span>Business account · replies instantly</span></div></div><div class="msgs" id="msgs"></div></div></div></div>', 'left:125px;top:215px'); enter(chat, w(24), 'up', .55); exit(chat, w(32) - .1, 'down', .3);
+const MS = document.getElementById('msgs');
+[['me', 'Hi, can I book a check-up this week?', 8, 25], ['cl', 'Hello! 😊 Open slots with Dr. Anjali:<br>1) Wed 10:30 am<br>2) Thu 5:30 pm<br>3) Sat 11:00 am<br>Reply with a number.', 62, 26], ['me', '2', 196, 27.5], ['cl', '✅ Booked: Thu, 5:30 pm with Dr. Anjali.<br>We\'ll remind you a day before. Reply C to change.', 236, 28.5]].forEach(([k, t, y, at]) => { const m = el(t + '<small>' + (k === 'me' ? '9:42 pm ✓✓' : '9:42 pm') + '</small>', 'top:' + y + 'px', MS); m.classList.add('m', k); enter(m, w(at), 'up', .3); });
+[['Replies instantly, even after hours', 200, 720, 29.5], ['Lands straight in your app', 20, 790, 30.5]].forEach(([t, x, y, k]) => { const c = el('<i>✓</i>' + t, 'left:' + x + 'px;top:' + y + 'px;font-size:17px;z-index:30'); c.classList.add('chip', 'tl'); enter(c, w(k), 'pop', .4); exit(c, w(32) - .1, 'fade', .25); });
 
 // ---------- S3 private login ----------
 const c2 = el('Behind it, your own<br><span class="acc">private practice app.</span>', 'top:56px;font-size:40px'); c2.classList.add('cap'); enter(c2, b(24), 'down', .45); exit(c2, b(30) - .1, 'up', .3);
 const lap = el('<div class="lid"><div class="scr" id="scr"></div></div><div class="base"></div>', 'left:20px;top:250px'); lap.classList.add('laptop'); enter(lap, b(24), 'up', .6);
 const scr = document.getElementById('scr');
-const KP = [['Today\'s appointments', 14, '3 new online'], ['Patients this month', 126, '+18 new'], ['Follow-ups due', 9, 'reminders sent'], ['No-shows this month', 2, 'down from 7']];
+const KP = [['Today\'s appointments', 14, '3 booked online'], ['Patients this month', 126, '+18 new'], ['Follow-ups due', 9, 'reminders sent'], ['No-shows this month', 2, 'down from 7']];
 const days = [62, 78, 70, 88, 95, 74, 84];
-const APPTS = [['9:30', 'Arjun M. · Cleaning', ''], ['11:00', 'Kavitha R. · Root canal, visit 2', ''], ['5:30', 'Priya S. · First visit', 'nw'], ['6:15', 'Rahul D. · Braces review', '']];
-const dash = el('<div class="app"><div class="side"><div class="brand">Hasiru Dental Care<small>Practice app · Dr. Anjali</small></div>' + ['Today', 'Patients', 'Appointments', 'Notes', 'Reports'].map((n, i) => '<div class="n' + (i ? '' : ' on') + '">' + n + '</div>').join('') + '</div><div class="main"><h1>Good evening, Dr. Anjali</h1><div class="sub">Tuesday · your practice at a glance</div><div class="kpis">' + KP.map(([k, v, d]) => '<div class="kpi"><div class="k">' + k + '</div><div class="v" data-from="0" data-to="' + v + '" data-t0="' + b(31) + '" data-t1="' + b(34) + '">0</div><div class="d">' + d + '</div></div>').join('') + '</div><div class="row2"><div class="pane"><h3>Consultations per day</h3><div class="bars" id="bars">' + days.map(h => '<div style="height:' + h + '%"></div>').join('') + '</div><div class="wk">' + ['Wed', 'Thu', 'Fri', 'Sat', 'Mon', 'Tue', 'Today'].map(d => '<span>' + d + '</span>').join('') + '</div></div><div class="pane"><h3>Today</h3>' + APPTS.map(([t, w, c]) => '<div class="ap"><b>' + t + '</b>' + w + (c ? '<em class="nw">New · online</em>' : '<em>Confirmed</em>') + '</div>').join('') + '</div></div></div></div>', '', scr);
+const APPTS = [['9:30', 'Arjun M. · Cleaning', ''], ['11:00', 'Kavitha R. · Root canal, visit 2', ''], ['5:30', 'Priya S. · First visit', 'nw'], ['6:15', 'Rahul D. · Check-up', 'wa']];
+const dash = el('<div class="app"><div class="side"><div class="brand">Hasiru Dental Care<small>Practice app · Dr. Anjali</small></div>' + ['Today', 'Patients', 'Appointments', 'Notes', 'Reports'].map((n, i) => '<div class="n' + (i ? '' : ' on') + '">' + n + '</div>').join('') + '</div><div class="main"><h1>Good evening, Dr. Anjali</h1><div class="sub">Tuesday · your practice at a glance</div><div class="kpis">' + KP.map(([k, v, d]) => '<div class="kpi"><div class="k">' + k + '</div><div class="v" data-from="0" data-to="' + v + '" data-t0="' + b(31) + '" data-t1="' + b(34) + '">0</div><div class="d">' + d + '</div></div>').join('') + '</div><div class="row2"><div class="pane"><h3>Consultations per day</h3><div class="bars" id="bars">' + days.map(h => '<div style="height:' + h + '%"></div>').join('') + '</div><div class="wk">' + ['Wed', 'Thu', 'Fri', 'Sat', 'Mon', 'Tue', 'Today'].map(d => '<span>' + d + '</span>').join('') + '</div></div><div class="pane"><h3>Today</h3>' + APPTS.map(([t, w, c]) => '<div class="ap"><b>' + t + '</b>' + w + (c === 'nw' ? '<em class="nw">Website</em>' : c === 'wa' ? '<em class="nw" style="background:#dcf8e4;color:#15803d">WhatsApp</em>' : '<em>Confirmed</em>') + '</div>').join('') + '</div></div></div></div>', '', scr);
 key(dash, 'o', b(29), 0, 'lin'); key(dash, 'o', b(29) + .2, 1, 'lin');
 document.querySelectorAll('#bars div').forEach((d, i) => { d.classList.add('el'); d.style.position = 'relative'; });
 const login = el('<div class="login"><div class="lbox"><h2>🔒 Staff sign in</h2><p>Hasiru Dental Care · practice app</p><div class="f">dr.anjali@hasirudental.in</div><div class="f">••••••••••</div><div class="btn2">Sign in</div><div class="lk">Secure sign-in</div></div></div>', 'left:0;top:0;width:960px;height:600px;transform-origin:0 0', scr);
@@ -88,7 +103,7 @@ const ch2 = el('<i>🔒</i>Only you and your staff can sign in', 'left:60px;top:
 // ---------- S4 dashboard ----------
 const c3 = el('Your whole practice,<br><span class="acc">at a glance.</span>', 'top:56px;font-size:40px'); c3.classList.add('cap'); enter(c3, b(30), 'down', .45); exit(c3, b(40) - .1, 'up', .3);
 [['Follow-ups tracked for you', 60, 720, 35], ['Trends you can act on', 220, 790, 37]].forEach(([t, x, y, k]) => { const c = el('<i>✓</i>' + t, 'left:' + x + 'px;top:' + y + 'px;font-size:18px'); c.classList.add('chip', 'good'); enter(c, b(k), 'pop', .4); exit(c, b(40) - .1, 'fade', .25); });
-const inb = el('<div class="ic">✚</div><div><b>In today\'s list · 5:30 pm</b><span>Priya S. · First visit · tooth sensitivity</span><small>Booked on your website · confirmed automatically</small></div>', 'top:590px'); inb.classList.add('wa'); enter(inb, b(32), 'up', .4); exit(inb, b(40) - .1, 'fade', .25);
+const inb = el('<div class="ic">✚</div><div><b>In today\'s list · 5:30 pm</b><span>Priya S. · First visit · tooth sensitivity</span><small>Booked on your website · Rahul D. at 6:15 booked on WhatsApp</small></div>', 'top:590px'); inb.classList.add('wa'); enter(inb, b(32), 'up', .4); exit(inb, b(40) - .1, 'fade', .25);
 exit(lap, b(40) - .1, 'down', .3);
 
 // ---------- S5 patient record + consultation notes (phone) ----------
@@ -101,7 +116,7 @@ exit(rec, b(52) - .1, 'down', .3);
 
 // ---------- S6 what changes ----------
 const b0 = el('Less admin.<br><span class="acc">More time with patients.</span>', 'top:110px;font-size:40px'); b0.classList.add('cap'); enter(b0, b(52), 'up', .45); exit(b0, b(60) - .1, 'fade', .2);
-[['⇄', 'Website bookings flow straight into your app'], ['⏰', 'Follow-up reminders go out on time'], ['✎', 'Every note, scan and visit in one place'], ['▤', 'Open it at the clinic, at home or on your phone']].forEach(([ic, t], i) => { const r = el('<i>' + ic + '</i><span>' + t + '</span>', 'top:' + (300 + i * 110) + 'px'); r.classList.add('row'); enter(r, b(53 + i), 'left', .45); exit(r, b(60) - .1, 'fade', .2); });
+[['⇄', 'Website and WhatsApp bookings flow into your app'], ['⏰', 'Follow-up reminders go out on time'], ['✎', 'Every note, scan and visit in one place'], ['▤', 'Open it at the clinic, at home or on your phone']].forEach(([ic, t], i) => { const r = el('<i>' + ic + '</i><span>' + t + '</span>', 'top:' + (300 + i * 110) + 'px'); r.classList.add('row'); enter(r, b(53 + i), 'left', .45); exit(r, b(60) - .1, 'fade', .2); });
 
 // ---------- S7 trust ----------
 const dark = el('', 'background:#1f1c5c'); dark.classList.add('bg'); key(dark, 'o', b(60) - .15, 0, 'lin'); key(dark, 'o', b(60), 1, 'lin');
