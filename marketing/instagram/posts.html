@@ -1,0 +1,136 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#ccc;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:#faf9f6;color:#1b1840;padding:96px 90px 0;margin-bottom:20px}
+.s.dk{background:#1f1c5c;color:#fff} .s.sf{background:#fef1dd}
+.tag{display:inline-block;background:#fef1dd;color:#b8650a;font-weight:800;font-size:22px;letter-spacing:.14em;text-transform:uppercase;padding:12px 22px;border-radius:999px}
+.dk .tag{background:rgba(242,154,31,.16);color:#f8c27a} .sf .tag{background:#fff}
+.cnt{position:absolute;right:90px;top:100px;font-weight:700;font-size:24px;color:#5d5a78;background:#fff;border:2px solid #e6e4ef;border-radius:999px;padding:8px 18px}
+.dk .cnt{background:transparent;border-color:rgba(255,255,255,.25);color:#bebce0}
+.h{font-family:Montserrat;font-weight:600;font-size:80px;line-height:1.06;letter-spacing:-2px;margin:40px 0 0}
+.h.m{font-size:66px} .cover .h{font-size:100px;letter-spacing:-2.5px} .cover .p{font-size:38px} .h.s2{font-size:58px;letter-spacing:-1.2px}
+.h em{font-style:normal;color:#2e2a8c;background:linear-gradient(transparent 80%,rgba(242,154,31,.55) 80%,rgba(242,154,31,.55) 93%,transparent 93%)}
+.dk .h em{color:#f29a1f;background:none}
+.p{font-size:34px;line-height:1.45;color:#5d5a78;margin:30px 0 0} .dk .p{color:#cfcdea}
+.ft{position:absolute;left:90px;right:90px;bottom:64px;display:flex;align-items:center;justify-content:space-between}
+.ft .lg{display:flex;align-items:center;gap:12px} .ft svg{width:58px;height:58px} .ft b{font-family:Montserrat;font-weight:600;font-size:36px;color:#2e2a8c}
+.dk .ft b{color:#fff} .ft span{font-size:26px;font-weight:600;color:#5d5a78} .dk .ft span{color:#bebce0}
+.swipe{position:absolute;right:90px;bottom:160px;font-weight:800;font-size:28px;color:#b8650a} .dk .swipe{color:#f29a1f}
+.rows{margin-top:50px;display:grid;gap:26px}
+.row{display:flex;gap:26px;align-items:center;font-size:36px;font-weight:600;line-height:1.25}
+.row i{flex:none;width:76px;height:76px;border-radius:22px;background:#ecebf8;color:#2e2a8c;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:38px}
+.dk .row i{background:rgba(255,255,255,.1);color:#f29a1f}
+.row small{display:block;font-size:27px;font-weight:500;color:#5d5a78;margin-top:4px} .dk .row small{color:#bebce0}
+.num{font-family:Montserrat;font-weight:700;font-size:150px;line-height:1;color:#f29a1f;letter-spacing:-4px;margin-top:30px}
+.box{border-radius:30px;padding:34px 36px;font-size:32px;line-height:1.4;font-weight:600}
+.bx-bad{background:#fff;border:3px solid #f1d3c8;color:#5d5a78} .bx-good{background:#1f1c5c;color:#fff}
+.bx-bad b,.bx-good b{display:block;font-size:22px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px} .bx-bad b{color:#c2410c} .bx-good b{color:#f29a1f}
+.card{background:#fff;border:2px solid #e6e4ef;border-radius:30px;padding:34px} .card h3{font-family:Montserrat;font-weight:600;font-size:36px;margin:0 0 18px;color:#2e2a8c}
+.card li{font-size:29px;line-height:1.35;margin:0 0 14px;font-weight:500} .card ul{margin:0;padding-left:30px}
+.phone{background:#111;border-radius:64px;padding:16px;box-shadow:0 40px 80px rgba(31,28,92,.28)} .phone .sc{border-radius:50px;overflow:hidden;background:#fff;height:100%} .phone img{width:100%;display:block}
+.chip{display:inline-flex;align-items:center;gap:12px;background:#1f1c5c;color:#fff;font-weight:700;font-size:28px;padding:16px 26px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.18)} .chip i{color:#f29a1f;font-style:normal}
+.cta{display:inline-block;background:#f29a1f;color:#1f1c5c;font-weight:800;font-size:34px;padding:24px 40px;border-radius:999px}
+.steps{display:grid;gap:22px;margin-top:46px} .step{display:flex;gap:28px;align-items:center;background:#fff;border:2px solid #e6e4ef;border-radius:28px;padding:26px 30px;font-size:33px;font-weight:600}
+.step b{flex:none;width:70px;height:70px;border-radius:50%;background:#2e2a8c;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-size:34px}
+.step small{display:block;font-size:26px;font-weight:500;color:#5d5a78;margin-top:4px}
+.opt{display:flex;gap:24px;align-items:center;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:26px;padding:26px 30px;font-size:36px;font-weight:600;margin-top:20px}
+.opt b{flex:none;width:64px;height:64px;border-radius:18px;background:#f29a1f;color:#1f1c5c;display:flex;align-items:center;justify-content:center;font-family:Montserrat;font-size:32px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:46px} .tile{background:#fff;border:2px solid #e6e4ef;border-radius:28px;padding:30px;font-size:32px;font-weight:700} .tile i{display:block;font-style:normal;font-size:56px;margin-bottom:12px}
+.flow{display:grid;gap:14px;margin-top:46px} .flow div{background:#fff;border:2px solid #e6e4ef;border-radius:24px;padding:24px 30px;font-size:33px;font-weight:600;display:flex;gap:20px;align-items:center} .flow i{font-style:normal;font-size:40px} .flow .ar{background:none;border:0;padding:0 0 0 40px;color:#f29a1f;font-size:36px}
+.ex{font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2e2a8c;margin-top:40px}
+.viz{position:absolute;left:90px;right:90px}
+.mi{display:flex;flex-wrap:wrap;gap:12px} .mi span{background:#fff;border:2px solid #e6e4ef;border-radius:14px;padding:12px 18px;font-size:24px;font-weight:600;color:#5d5a78} .mi.ok span{background:#2e2a8c;color:#fff;border-color:#2e2a8c;font-size:30px;padding:16px 24px}
+.ntf{background:#fff;border-radius:28px;padding:24px 26px;display:flex;gap:20px;align-items:center;box-shadow:0 20px 44px rgba(31,28,92,.16);margin-top:18px} .ntf .ic{flex:none;width:64px;height:64px;border-radius:16px;background:#1f1c5c;display:flex;align-items:center;justify-content:center}
+.ntf b{display:block;font-size:27px} .ntf span{font-size:25px;color:#555;line-height:1.35} .ntf small{margin-left:auto;align-self:flex-start;color:#999;font-size:22px}
+</style></head><body><div id="out"></div>
+<script>
+const A = '../video-source/assets/';
+const LOTUS = (c = '#2e2a8c', s = '#f29a1f') => `<svg viewBox="8 14 84 84"><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="${c}" opacity="0.3" transform="translate(50 82) rotate(-68)"/><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="${c}" opacity="0.3" transform="translate(50 82) rotate(68)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="${c}" opacity="0.6" transform="translate(50 82) rotate(-36)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="${c}" opacity="0.6" transform="translate(50 82) rotate(36)"/><path d="M0 0C18.4 -18.6 10.4 -49.6 0 -62C-10.4 -49.6 -18.4 -18.6 0 0Z" fill="${c}" transform="translate(50 82)"/><path d="M20 86Q50 96 80 86" stroke="${s}" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`;
+const NIC = `<div class="ic"><svg width="38" height="38" viewBox="8 14 84 84"><path d="M0 0C18.4 -18.6 10.4 -49.6 0 -62C-10.4 -49.6 -18.4 -18.6 0 0Z" fill="#fff" transform="translate(50 82)"/><path d="M20 86Q50 96 80 86" stroke="#f29a1f" stroke-width="6" stroke-linecap="round" fill="none"/></svg></div>`;
+const rows = (items) => `<div class="rows">${items.map(([i, t, s]) => `<div class="row"><i>${i}</i><div>${t}${s ? `<small>${s}</small>` : ''}</div></div>`).join('')}</div>`;
+const phone = (src, css, w = 430, h = 880, shift = 0) => `<div class="phone viz" style="left:auto;right:auto;width:${w}px;height:${h}px;${css}"><div class="sc"><img src="${A + src}" style="transform:translateY(-${shift}px)"></div></div>`;
+const POSTS = [];
+const P = (name, slides) => POSTS.push({ name, slides });
+
+// 1 Freelancers (carousel)
+P('01-freelancers', [
+ { tag: 'For freelancers', cover: 1, h: 'Your Instagram is the <em>shop window.</em> Your website is the shop.', p: 'Four things every freelancer\'s website needs. Save this for your next update.', swipe: 1 },
+ { tag: 'For freelancers', body: `<div class="num">01</div><div class="h s2">Say who you help, in one line.</div>
+   <div style="display:grid;gap:22px;margin-top:44px"><div class="box bx-bad"><b>✕ Vague</b>“Creative solutions for all your needs.”</div><div class="box bx-good"><b>✓ Clear</b>“I design logos and menus for cafés and bakeries in Bengaluru.”</div></div>
+   <p class="p">Visitors decide in seconds whether you are for them. Make it easy.</p>` },
+ { tag: 'For freelancers', body: `<div class="num">02</div><div class="h s2">Show your best 3 to 6 projects, not everything.</div>
+   <p class="p">A short, chosen set reads as confident. Under each one, add a line on the problem and the result.</p>
+   <div class="card" style="margin-top:40px"><h3>Example caption</h3><ul><li>Bakery rebrand: new logo, menu and signage</li><li>Result: “Customers now recognise us from the street.”</li></ul></div>` },
+ { tag: 'For freelancers', body: `<div class="num">03</div><div class="h s2">Make it easy to work with you.</div>` + rows([['✦', 'What you offer', 'Two or three clear services'], ['₹', 'A starting price', '“From ₹…” builds trust and saves time'], ['⇢', 'How a project works', 'Brief, draft, revisions, delivery'], ['◷', 'Typical timeline', 'So clients can plan']]) },
+ { tag: 'For freelancers', body: `<div class="num">04</div><div class="h s2">Give one clear way to reach you.</div><p class="p">One WhatsApp button or a short form works better than five different links.</p>
+   <div class="box bx-good" style="margin-top:50px;font-size:31px"><b>Want a hand with yours?</b>We build freelancer websites that are live in about 2 weeks, with a fixed quote first.</div>
+   <p class="p" style="font-weight:700;color:#2e2a8c">Follow @navanta for more practical tips.</p>` },
+]);
+// 2 Healthcare (single)
+P('02-healthcare', [
+ { tag: 'For doctors & therapists', h: 'Before patients book, they look for <em>six things.</em>', hc: 'm', body: rows([['🎓', 'Your qualifications and experience'], ['🩺', 'Services and approximate fees'], ['◷', 'Your consultation timings'], ['📍', 'Location and how to reach you'], ['💬', 'What the first visit is like'], ['✓', 'An easy way to book or enquire']]) + `<p class="p" style="margin-top:40px">Answer these on your website and fewer calls interrupt your consultations.</p>` },
+]);
+// 3 Small business (carousel)
+P('03-small-business', [
+ { tag: 'For small businesses', cover: 1, h: 'Google profile or a website? <em>You need both.</em>', p: 'What each one does for your shop, café or service, and how they work together.', swipe: 1 },
+ { tag: 'For small businesses', h: 'Two different jobs', hc: 's2', body: `<div style="display:grid;gap:26px;margin-top:44px"><div class="card"><h3>📍 Google Business Profile</h3><ul><li>Shows you on Google Maps</li><li>Reviews and photos</li><li>Call or get directions in one tap</li></ul></div><div class="card" style="border-color:#2e2a8c"><h3>🌐 Your website</h3><ul><li>Your full story and services</li><li>Prices, menus or catalogues</li><li>Enquiry and booking forms</li><li>Content you control, with no algorithm deciding who sees it</li></ul></div></div>` },
+ { tag: 'For small businesses', h: 'How they work together', hc: 's2', body: `<div class="flow"><div><i>🔍</i>Someone searches “bakery near me”</div><div class="ar">↓</div><div><i>📍</i>They find your profile on Maps</div><div class="ar">↓</div><div><i>🌐</i>They tap “Website” to see more</div><div class="ar">↓</div><div style="border-color:#f29a1f"><i>✓</i>They enquire, order or book</div></div><p class="p">Your profile gets you noticed. Your website turns interest into a customer.</p>` },
+ { tag: 'For small businesses', h: 'A quick checklist', hc: 's2', body: rows([['✓', 'Same name, phone and hours everywhere'], ['✓', 'Website link added to your profile'], ['✓', 'Fresh photos every season'], ['✓', 'A reply to every review, good or bad']]) + `<p class="p" style="margin-top:44px">Need help with either? Message us. We are happy to point you in the right direction.</p>` },
+]);
+// 4 Trust (single, dark)
+P('04-our-promise', [
+ { dk: 1, tag: 'Our promise to you', h: 'What you can <em>count on</em> from us.', hc: 'm', body: rows([['✓', 'A fixed quote before work begins', 'No surprise bills'], ['✓', 'A real person replies within one working day', 'Not a ticket number'], ['✓', 'Domain, hosting and secure HTTPS set up', 'We handle the technical parts'], ['✓', 'Updates and backups on a care plan', 'Your site stays healthy'], ['✓', 'Your website and content stay yours', 'Always']]) + `<p class="p" style="margin-top:40px;font-size:28px">Navanta Studio · Udyam-registered MSME, Govt. of India</p>` },
+]);
+// 5 Behaviour science UX (carousel)
+P('05-science-backed-design', [
+ { tag: 'Design, backed by research', cover: 1, h: 'Good design isn\'t decoration. <em>It\'s behaviour science.</em>', p: 'Five well-studied principles we use on every website and portal we build.', swipe: 1 },
+ { tag: '1 · Hick\'s law', h: 'More choices, slower decisions.', hc: 'm', p: 'The time it takes to decide grows with the number of options. So we keep menus short and give each page one main action.',
+   body: `<div class="ex">Instead of</div><div class="mi" style="margin-top:16px">${['Home', 'About', 'Our story', 'Services', 'Gallery', 'Blog', 'News', 'Team', 'FAQ', 'Careers', 'Contact'].map(x => `<span>${x}</span>`).join('')}</div><div class="ex">We design</div><div class="mi ok" style="margin-top:16px">${['Services', 'Work', 'Prices', 'Book a call'].map(x => `<span>${x}</span>`).join('')}</div>` },
+ { tag: '2 · Fitts\'s law', h: 'Bigger, closer targets are easier to hit.', hc: 'm', p: 'The time to reach a button depends on its size and distance. So our buttons are thumb-sized, and key actions sit where a thumb can reach.',
+   body: `<div style="display:flex;gap:40px;align-items:flex-end;margin-top:50px"><div style="width:300px;height:520px;border:6px solid #1f1c5c;border-radius:46px;position:relative;background:linear-gradient(to top,rgba(242,154,31,.35),rgba(242,154,31,.08) 55%,transparent 70%)"><div style="position:absolute;left:26px;right:26px;bottom:30px;background:#2e2a8c;color:#fff;border-radius:999px;text-align:center;font-weight:800;font-size:26px;padding:20px 0">Book now</div><div style="position:absolute;right:22px;top:24px;font-size:15px;color:#9a97b5;font-weight:600">tiny link</div></div><div style="font-size:28px;color:#5d5a78;font-weight:600;line-height:1.5"><span style="color:#b8650a">■</span> Easy thumb zone<br>Main action: big, at the bottom<br>Small links: kept for extras</div></div>` },
+ { tag: '3 · Friction', h: 'Every extra step loses people.', hc: 'm', p: 'Small effort costs add up. We cut fields, prefill messages and make booking a few taps.',
+   body: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:46px"><div class="card" style="padding:28px"><h3 style="color:#c2410c;font-size:28px">✕ 9 fields</h3>${['Name', 'Surname', 'Email', 'Confirm email', 'Phone', 'Address', 'City', 'PIN code', 'How did you hear of us?'].map(x => `<div style="border:2px solid #e6e4ef;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:20px;color:#9a97b5">${x}</div>`).join('')}</div><div class="card" style="padding:28px;border-color:#2e2a8c"><h3 style="font-size:28px">✓ 3 fields</h3>${['Name', 'Phone or email', 'What do you need?'].map(x => `<div style="border:2px solid #cfcdea;border-radius:10px;padding:14px 12px;margin-top:12px;font-size:24px;color:#5d5a78">${x}</div>`).join('')}<div style="background:#2e2a8c;color:#fff;border-radius:999px;text-align:center;padding:16px;margin-top:20px;font-weight:800;font-size:24px">Send</div></div></div>` },
+ { tag: '4 & 5 · Trust and memory', h: 'Show real proof. Group things in small chunks.', hc: 's2', body: `<div style="display:grid;gap:26px;margin-top:44px"><div class="card"><h3>Social proof</h3><p style="font-size:29px;line-height:1.45;margin:0;color:#3d3a5c">People look to others when unsure. We show genuine reviews and real numbers, never invented ones.</p></div><div class="card"><h3>Chunking</h3><p style="font-size:29px;line-height:1.45;margin:0;color:#3d3a5c">Short-term memory holds only a few items at once. So we group information into small, clear sections.</p></div></div><p class="p" style="font-weight:700;color:#2e2a8c">Which one surprised you? Tell us below.</p>` },
+]);
+// 6 Field teams behaviour science (carousel)
+P('06-field-team-updates', [
+ { dk: 1, tag: 'For NGOs & field teams', cover: 1, h: 'Your field team isn\'t careless. <em>The form is too hard.</em>', p: 'How we use behaviour science to make daily updates actually happen.', swipe: 1 },
+ { tag: '1 · Smart defaults', h: 'Make the easy choice the default.', hc: 's2', p: 'If today was like yesterday, posting the update takes one tap.', body: phone('p-today.png', 'top:520px;left:325px', 430, 660, 0) + `<div class="viz" style="top:850px;left:40px;right:auto;z-index:5"><div class="chip"><i>✓</i>One tap: “Same as yesterday”</div></div>` },
+ { tag: '2 · Social norms', h: 'People follow what their peers do.', hc: 's2', p: 'A gentle “6 of 10 colleagues have posted” nudges the rest, without nagging.', body: phone('p-today.png', 'top:520px;left:325px', 430, 660, 0) + `<div class="viz" style="top:678px;left:343px;right:auto;width:394px;height:160px;border:6px solid #f29a1f;border-radius:22px;z-index:5"></div>` },
+ { tag: '3 · Timely nudges', h: 'The right reminder, at the right moment.', hc: 's2', p: 'Not alerts all day. One evening summary for leads and a reminder before a task is due.', body: `<div style="margin-top:40px">` + [['Tonight\'s summary · 7:30 pm', 'Updates 9/10 · 14 bills to approve · 3 leave requests', '7:30'], ['Task due tomorrow', 'Upload October consent forms', '1m'], ['4 updates not in yet', 'Nudge them all with one tap', 'now']].map(([b, s, w]) => `<div class="ntf">${NIC}<div><b>${b}</b><span>${s}</span></div><small>${w}</small></div>`).join('') + `</div>` },
+ { tag: '4 · Feedback loops', h: 'When people see their work land, they keep going.', hc: 's2', body: `<div style="display:grid;gap:20px;margin-top:44px"><div><span class="chip" style="background:#2A9D5C"><i style="color:#fff">✓</i>Approved · Shalini notified</span></div><div><span class="chip"><i>✓</i>Seen by 9 of 10</span></div><div><span class="chip"><i>✓</i>Your update is in. Thank you!</span></div></div><p class="p">Small confirmations build a habit. That is the difference between a tool people use and one they avoid.</p><div class="box bx-good" style="margin-top:40px;font-size:30px"><b>Team portals</b>For NGOs, research projects and field teams. Try the live demo at navantastudio.in/portals</div>` },
+]);
+// 7 Research (single)
+P('07-research-data-checks', [
+ { tag: 'For research teams', h: 'Catch data errors <em>before your funder does.</em>', hc: 's2', p: 'Automatic checks flag out-of-range scores, missing fields and visits outside the follow-up window, so your team fixes them the same week.', body: phone('p-checks.png', 'top:620px;left:325px', 430, 560, 255) },
+]);
+// 8 NGO day (carousel)
+P('08-a-day-on-a-portal', [
+ { tag: 'For NGOs', cover: 1, h: 'One day. Twelve people. <em>No chasing.</em>', p: 'What an NGO team\'s day looks like when it runs on a team portal.', swipe: 1 },
+ { tag: '9:00 am', h: 'Everyone knows what\'s theirs.', hc: 's2', p: 'Tasks with owners and due dates. Overdue ones stand out.', body: phone('p-tasks.png', 'top:440px;left:325px', 430, 740, 0) },
+ { tag: '1:30 pm → 4:00 pm', h: 'Bills from a photo. Leave approved in a tap.', hc: 's2', body: phone('p-bill.png', 'top:420px;left:90px', 400, 760, 0) + phone('p-approvals.png', 'top:420px;left:590px', 400, 760, 0) },
+ { tag: '7:30 pm', h: 'The lead sees the whole day in one view.', hc: 's2', p: 'Updates, bills, leave and data issues together. No scrolling through 200 messages.', body: phone('p-dash.png', 'top:540px;left:325px', 430, 640, 0) },
+]);
+// 9 Community (single, dark)
+P('09-community-question', [
+ { dk: 1, tag: 'Your turn', h: 'What\'s the one task that <em>eats your week?</em>', hc: 'm', body: `<div style="margin-top:44px">${[['A', 'Chasing payments and bills'], ['B', 'Answering the same questions'], ['C', 'Updating spreadsheets'], ['D', 'Something else? Tell us!']].map(([l, t]) => `<div class="opt"><b>${l}</b>${t}</div>`).join('')}</div><p class="p" style="margin-top:44px">Comment your letter. We'll share free, practical fixes for the most common answers.</p>` },
+]);
+// 10 About (carousel)
+P('10-hello-navanta', [
+ { body: `<div style="display:flex;align-items:center;gap:22px;margin-top:140px"><div style="width:170px;height:170px">${LOTUS()}</div><div style="font-family:Montserrat;font-weight:600;font-size:110px;color:#2e2a8c;letter-spacing:-2px">navanta</div></div><div class="h m" style="margin-top:70px">Websites that welcome. <em>Portals that connect.</em></div><p class="p">A small studio in Karnataka building calm, useful websites and team portals.</p>`, swipe: 1, noft: 1 },
+ { tag: 'How we work', h: 'Four simple steps.', hc: 's2', body: `<div class="steps">${[['A free 15-minute call', 'We listen first'], ['A fixed quote and a sketch', 'You know the cost before we start'], ['We build, you review', 'Changes along the way'], ['Launch, then we look after it', 'Updates, backups and support']].map(([t, s], i) => `<div class="step"><b>${i + 1}</b><div>${t}<small>${s}</small></div></div>`).join('')}</div>` },
+ { tag: 'Who we build for', h: 'People doing <em>good work.</em>', hc: 's2', body: `<div class="grid">${[['💼', 'Freelancers'], ['🩺', 'Doctors and therapists'], ['🏪', 'Small businesses'], ['🤝', 'NGOs'], ['🔬', 'Research projects'], ['🧭', 'Field teams']].map(([i, t]) => `<div class="tile"><i>${i}</i>${t}</div>`).join('')}</div>` },
+ { dk: 1, tag: 'Let\'s talk', cover: 1, h: 'Have something in mind? <em>Let\'s build it.</em>', p: 'Book a free 15-minute call, or just say hello.', body: `<div style="margin-top:60px"><div class="cta">navantastudio.in/start</div><p class="p" style="font-size:36px;color:#fff;font-weight:700;margin-top:40px">contact@navantastudio.in</p></div>` },
+]);
+
+const out = document.getElementById('out'); const LIST = [];
+POSTS.forEach(post => post.slides.forEach((s, i) => {
+  const n = post.slides.length, d = document.createElement('div'); d.className = 's' + (s.dk ? ' dk' : '') + (s.cover ? ' cover' : '');
+  const id = post.name + (n > 1 ? '-' + (i + 1) : ''); d.id = id; LIST.push(id);
+  d.innerHTML = (s.tag ? `<span class="tag">${s.tag}</span>` : '') + (n > 1 ? `<span class="cnt">${i + 1} / ${n}</span>` : '') + (s.h ? `<div class="h ${s.hc || ''}">${s.h}</div>` : '') + (s.p ? `<p class="p">${s.p}</p>` : '') + (s.body || '') +
+    (s.cover ? `<div style="position:absolute;right:-110px;bottom:150px;width:620px;height:620px;opacity:${s.dk ? .12 : .1}">${s.dk ? LOTUS('#fff') : LOTUS()}</div>` : '') + (s.swipe && n > 1 ? '<div class="swipe">Swipe →</div>' : '') + (s.noft ? `<div class="ft"><span></span><span>navantastudio.in</span></div>` : `<div class="ft"><div class="lg">${s.dk ? LOTUS('#fff') : LOTUS()}<b>navanta</b></div><span>navantastudio.in</span></div>`);
+  out.appendChild(d);
+}));
+window.LIST = LIST;
+</script></body></html>
