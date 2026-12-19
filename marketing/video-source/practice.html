@@ -1,0 +1,119 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  #stage { background: #faf9f6; color: #1f1c5c; }
+  .acc { color: #2e2a8c; } .sf { color: #f29a1f; }
+  .bg { left: 0; top: 0; width: 540px; height: 960px; }
+  .label { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #2e2a8c; }
+  .bad { background: #fff; color: #1f1c5c; } .bad i { color: #c2410c; font-style: normal; margin-right: 8px; }
+  .good { background: #1f1c5c; color: #fff; } .good i { color: #f29a1f; font-style: normal; margin-right: 8px; }
+  .tl { background: #0f766e; color: #fff; } .tl i { font-style: normal; margin-right: 8px; }
+  .obj { width: 150px; height: 150px; border-radius: 22px; background: #fff; box-shadow: 0 16px 34px rgba(0,0,0,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 700; color: #1f1c5c; text-align: center; line-height: 1.2; }
+  .obj i { font-style: normal; font-size: 44px; line-height: 1; }
+  .laptop { width: 500px; } .laptop .lid { background: #1a1a1a; border-radius: 16px 16px 4px 4px; padding: 10px; }
+  .laptop .base { height: 14px; background: linear-gradient(#cfd4d3, #9aa2a0); border-radius: 0 0 14px 14px; margin: 0 -18px; }
+  .scr { width: 480px; height: 300px; overflow: hidden; border-radius: 4px; position: relative; background: #f4f8f7; }
+  .app { position: absolute; left: 0; top: 0; width: 960px; height: 600px; transform: scale(.5); transform-origin: 0 0; font-family: Inter, sans-serif; color: #12302d; display: flex; }
+  .side { width: 200px; background: #0b4f4a; color: #cfe7e2; padding: 22px 16px; font-size: 16px; font-weight: 600; }
+  .side .brand { color: #fff; font-size: 18px; font-weight: 800; line-height: 1.2; margin-bottom: 26px; } .side .brand small { display: block; font-size: 12px; font-weight: 600; color: #9fd3c9; margin-top: 4px; }
+  .side div.n { padding: 10px 12px; border-radius: 10px; margin-bottom: 6px; } .side div.on { background: rgba(255,255,255,.14); color: #fff; }
+  .main { flex: 1; padding: 22px 26px; }
+  .main h1 { margin: 0; font-size: 26px; } .main .sub { color: #55706c; font-size: 15px; margin-top: 2px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+  .kpi { background: #fff; border: 1px solid #d6e7e3; border-radius: 14px; padding: 14px; } .kpi .k { font-size: 13px; color: #55706c; font-weight: 600; } .kpi .v { font-size: 32px; font-weight: 800; color: #0b4f4a; margin-top: 4px; } .kpi .d { font-size: 12px; color: #0f766e; font-weight: 700; }
+  .row2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-top: 12px; }
+  .pane { background: #fff; border: 1px solid #d6e7e3; border-radius: 14px; padding: 14px 16px; } .pane h3 { margin: 0 0 10px; font-size: 15px; }
+  .bars { display: flex; align-items: flex-end; gap: 12px; height: 200px; padding-top: 8px; border-bottom: 2px solid #d6e7e3; }
+  .bars div { flex: 1; background: #0f766e; border-radius: 6px 6px 0 0; transform-origin: bottom; } .bars div:nth-child(odd) { background: #5fb3a6; }
+  .wk { display: flex; gap: 12px; font-size: 11px; color: #55706c; margin-top: 6px; } .wk span { flex: 1; text-align: center; }
+  .ap { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid #eef4f2; font-size: 14px; } .ap b { width: 62px; color: #0b4f4a; } .ap em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #e6f4f1; color: #0f766e; } .ap em.nw { background: #fff1ec; color: #c2410c; }
+  .login { position: absolute; inset: 0; background: linear-gradient(135deg, #0b4f4a, #0f766e); display: flex; align-items: center; justify-content: center; }
+  .lbox { width: 520px; transform: scale(1.25); background: #fff; border-radius: 20px; padding: 30px; font-family: Inter, sans-serif; color: #12302d; }
+  .lbox h2 { margin: 0; font-size: 24px; } .lbox p { margin: 4px 0 18px; color: #55706c; font-size: 15px; }
+  .lbox .f { border: 1.5px solid #d6e7e3; border-radius: 10px; padding: 12px 14px; font-size: 16px; margin-top: 10px; color: #12302d; }
+  .lbox .btn2 { margin-top: 16px; background: #0f766e; color: #fff; text-align: center; font-weight: 700; padding: 13px; border-radius: 10px; font-size: 17px; }
+  .lbox .lk { margin-top: 12px; font-size: 13px; color: #0f766e; font-weight: 700; text-align: center; }
+  .pscr { background: #f4f8f7; font-family: Inter, sans-serif; color: #12302d; height: 100%; padding: 46px 14px 14px; }
+  .pscr .hd { display: flex; gap: 10px; align-items: center; } .pscr .av { width: 46px; height: 46px; border-radius: 50%; background: #f0745a; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .pscr .hd b { font-size: 17px; display: block; } .pscr .hd span { font-size: 12px; color: #55706c; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; } .tags span { font-size: 11px; font-weight: 700; background: #e6f4f1; color: #0b4f4a; border-radius: 999px; padding: 4px 9px; } .tags span.al { background: #fff1ec; color: #c2410c; }
+  .vis { background: #fff; border: 1px solid #d6e7e3; border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 12.5px; line-height: 1.4; } .vis b { font-size: 13px; display: block; color: #0b4f4a; } .vis small { color: #55706c; }
+  .note { background: #fff; border: 2px solid #0f766e; border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 13px; line-height: 1.45; min-height: 104px; } .note .h { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #0f766e; text-transform: uppercase; }
+  .caret { display: inline-block; width: 2px; height: 14px; background: #0f766e; vertical-align: middle; }
+  .wa { left: 40px; right: 40px; background: #fff; border-radius: 22px; padding: 16px 18px; box-shadow: 0 18px 40px rgba(0,0,0,.22); display: flex; gap: 14px; align-items: flex-start; z-index: 40; }
+  .wa .ic { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #0f766e; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; }
+  .wa b { font-size: 16px; display: block; } .wa span { font-size: 15px; color: #444; line-height: 1.35; display: block; } .wa small { font-size: 12px; color: #888; }
+  .row { left: 50px; right: 50px; display: flex; gap: 16px; align-items: center; font-size: 24px; font-weight: 700; line-height: 1.2; }
+  .row i { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #ecebf8; color: #2e2a8c; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .card { left: 40px; right: 40px; background: #fff; color: #1f1c5c; border-radius: 28px; padding: 26px 28px; }
+  .card .it { display: flex; gap: 12px; align-items: center; font-size: 20px; font-weight: 600; margin-top: 14px; }
+  .card .it i { color: #f29a1f; font-style: normal; font-size: 20px; }
+  .url { background: #f29a1f; color: #1f1c5c; font-weight: 800; font-size: 22px; padding: 18px 26px; border-radius: 999px; }
+</style></head><body><div id="stage"></div>
+<script src="engine.js"></script>
+<script>
+// Music: 111 BPM, one beat = 0.5406 s. b(k) = time of beat k, so scene changes land on the beat.
+const P = 0.5406, b = k => +(k * P).toFixed(3);
+const A = 'assets/', K = 270 / 390;
+
+// ---------- S1 hook: the practice runs on four notebooks ----------
+const night = el('', 'background:#1f1c5c'); night.classList.add('bg'); key(night, 'o', b(15) + .2, 1, 'lin'); key(night, 'o', b(16), 0, 'lin');
+const h1 = el('<span style="color:#fff">Your practice runs on</span><br><span class="sf">four different notebooks.</span>', 'top:90px;font-size:38px'); h1.classList.add('cap'); enter(h1, .05, 'down', .45); exit(h1, b(8) - .1, 'up', .3);
+[['📒', 'Appointment<br>diary', 60, 300, -6, 1], ['📁', 'Paper case<br>files', 330, 320, 5, 2], ['💬', 'WhatsApp<br>reminders', 70, 520, 4, 3], ['📊', 'Excel for<br>accounts', 320, 540, -5, 4]].forEach(([ic, t, x, y, r, k]) => { const d = el('<i>' + ic + '</i>' + t, 'left:' + x + 'px;top:' + y + 'px'); d.classList.add('obj'); key(d, 'r', 0, r, 'lin'); enter(d, b(k), 'pop', .4); key(d, 's', b(8) - .2, 1); key(d, 's', b(8) + .3, .2, 'in'); key(d, 'x', b(8) - .2, 0); key(d, 'x', b(8) + .3, 195 - x, 'in'); key(d, 'y', b(8) - .2, 0); key(d, 'y', b(8) + .3, 440 - y, 'in'); exit(d, b(8) + .15, 'fade', .2); });
+const p1 = el('<span style="color:#fff">What if it all lived in</span><br><span class="sf">one place, behind your website?</span>', 'top:400px;font-size:34px'); p1.classList.add('cap'); enter(p1, b(9), 'pop', .5); exit(p1, b(16) - .15, 'fade', .25);
+
+// ---------- S2 the website patients see ----------
+const c1 = el('Patients find you<br><span class="acc">and book online.</span>', 'top:56px;font-size:40px'); c1.classList.add('cap'); enter(c1, b(16), 'down', .45); exit(c1, b(24) - .1, 'up', .3);
+const ph = phone(A + 'clinic-full.png', 'left:125px;top:215px'); enter(ph, b(16), 'up', .6);
+key(ph, 'sy', b(17), 0, 'lin'); key(ph, 'sy', b(19), 640 * K, 'io');
+tap(270, 560, b(20));
+const wa = el('<div class="ic">✚</div><div><b>New booking · Hasiru Dental Care</b><span>Priya S. · Tue, 5:30 pm<br>First visit · tooth sensitivity</span><small>from your website · just now</small></div>', 'top:640px'); wa.classList.add('wa'); enter(wa, b(21), 'up', .4); exit(wa, b(24) - .1, 'fade', .25);
+exit(ph, b(24) - .1, 'down', .3);
+const who = el('<span class="label">For doctors · dentists · therapists · clinics</span>', 'left:0;right:0;text-align:center;top:880px'); enter(who, b(17), 'up'); exit(who, b(60) - .2, 'fade');
+
+// ---------- S3 private login ----------
+const c2 = el('Behind it, your own<br><span class="acc">private practice app.</span>', 'top:56px;font-size:40px'); c2.classList.add('cap'); enter(c2, b(24), 'down', .45); exit(c2, b(30) - .1, 'up', .3);
+const lap = el('<div class="lid"><div class="scr" id="scr"></div></div><div class="base"></div>', 'left:20px;top:250px'); lap.classList.add('laptop'); enter(lap, b(24), 'up', .6);
+const scr = document.getElementById('scr');
+const KP = [['Today\'s appointments', 14, '3 new online'], ['Patients this month', 126, '+18 new'], ['Follow-ups due', 9, 'reminders sent'], ['No-shows this month', 2, 'down from 7']];
+const days = [62, 78, 70, 88, 95, 74, 84];
+const APPTS = [['9:30', 'Arjun M. · Cleaning', ''], ['11:00', 'Kavitha R. · Root canal, visit 2', ''], ['5:30', 'Priya S. · First visit', 'nw'], ['6:15', 'Rahul D. · Braces review', '']];
+const dash = el('<div class="app"><div class="side"><div class="brand">Hasiru Dental Care<small>Practice app · Dr. Anjali</small></div>' + ['Today', 'Patients', 'Appointments', 'Notes', 'Reports'].map((n, i) => '<div class="n' + (i ? '' : ' on') + '">' + n + '</div>').join('') + '</div><div class="main"><h1>Good evening, Dr. Anjali</h1><div class="sub">Tuesday · your practice at a glance</div><div class="kpis">' + KP.map(([k, v, d]) => '<div class="kpi"><div class="k">' + k + '</div><div class="v" data-from="0" data-to="' + v + '" data-t0="' + b(31) + '" data-t1="' + b(34) + '">0</div><div class="d">' + d + '</div></div>').join('') + '</div><div class="row2"><div class="pane"><h3>Consultations per day</h3><div class="bars" id="bars">' + days.map(h => '<div style="height:' + h + '%"></div>').join('') + '</div><div class="wk">' + ['Wed', 'Thu', 'Fri', 'Sat', 'Mon', 'Tue', 'Today'].map(d => '<span>' + d + '</span>').join('') + '</div></div><div class="pane"><h3>Today</h3>' + APPTS.map(([t, w, c]) => '<div class="ap"><b>' + t + '</b>' + w + (c ? '<em class="nw">New · online</em>' : '<em>Confirmed</em>') + '</div>').join('') + '</div></div></div></div>', '', scr);
+key(dash, 'o', b(29), 0, 'lin'); key(dash, 'o', b(29) + .2, 1, 'lin');
+document.querySelectorAll('#bars div').forEach((d, i) => { d.classList.add('el'); d.style.position = 'relative'; });
+const login = el('<div class="login"><div class="lbox"><h2>🔒 Staff sign in</h2><p>Hasiru Dental Care · practice app</p><div class="f">dr.anjali@hasirudental.in</div><div class="f">••••••••••</div><div class="btn2">Sign in</div><div class="lk">Secure sign-in</div></div></div>', 'left:0;top:0;width:960px;height:600px;transform-origin:0 0', scr);
+key(login, 's', 0, .5, 'lin'); key(login, 'o', b(29), 1, 'lin'); key(login, 'o', b(29) + .2, 0, 'lin');
+tap(270, 425, b(28));
+const ch2 = el('<i>🔒</i>Only you and your staff can sign in', 'left:60px;top:640px;font-size:18px'); ch2.classList.add('chip', 'good'); enter(ch2, b(26), 'pop', .4); exit(ch2, b(30) - .1, 'fade', .25);
+
+// ---------- S4 dashboard ----------
+const c3 = el('Your whole practice,<br><span class="acc">at a glance.</span>', 'top:56px;font-size:40px'); c3.classList.add('cap'); enter(c3, b(30), 'down', .45); exit(c3, b(40) - .1, 'up', .3);
+[['Follow-ups tracked for you', 60, 720, 35], ['Trends you can act on', 220, 790, 37]].forEach(([t, x, y, k]) => { const c = el('<i>✓</i>' + t, 'left:' + x + 'px;top:' + y + 'px;font-size:18px'); c.classList.add('chip', 'good'); enter(c, b(k), 'pop', .4); exit(c, b(40) - .1, 'fade', .25); });
+const inb = el('<div class="ic">✚</div><div><b>In today\'s list · 5:30 pm</b><span>Priya S. · First visit · tooth sensitivity</span><small>Booked on your website · confirmed automatically</small></div>', 'top:590px'); inb.classList.add('wa'); enter(inb, b(32), 'up', .4); exit(inb, b(40) - .1, 'fade', .25);
+exit(lap, b(40) - .1, 'down', .3);
+
+// ---------- S5 patient record + consultation notes (phone) ----------
+const c4 = el('History and notes,<br><span class="acc">in one record.</span>', 'top:56px;font-size:40px'); c4.classList.add('cap'); enter(c4, b(40), 'down', .45); exit(c4, b(52) - .1, 'up', .3);
+const NOTE = 'Sensitivity, lower left molar. Advised desensitising paste and a softer brush. Review in 2 weeks.';
+const rec = el('<div class="phone" style="width:290px;height:594px"><div class="notch"></div><div class="screen"><div class="pscr"><div class="hd"><div class="av">PS</div><div><b>Priya S. · 34</b><span>Patient ID HDC-0421 · since Dec 2026</span></div></div><div class="tags"><span class="al">Allergy: penicillin</span><span>Sensitivity</span><span>Prefers evenings</span></div><div class="vis"><b>Today · First consultation</b><small>Dr. Anjali Kamath · 5:30 pm</small></div><div class="note"><div class="h">Consultation note</div><span class="typed"></span><span class="caret"></span></div><div class="vis" style="border-color:#f29a1f"><b style="color:#b8650a">⏰ Follow-up in 2 weeks</b><small>Reminder will go to Priya on WhatsApp</small></div><div class="vis"><b>Earlier</b><small>X-ray, lower left · uploaded by front desk</small></div></div></div></div>', 'left:125px;top:215px');
+rec.dataset.full = NOTE; enter(rec, b(40), 'up', .6); key(rec, 'type', b(42), 0, 'lin'); key(rec, 'type', b(48), NOTE.length, 'lin');
+[['Allergies always visible', 300, 262, 41], ['Notes saved to the visit', 150, 805, 44], ['Search any patient in seconds', 215, 700, 49]].forEach(([t, x, y, k]) => { const c = el('<i>✓</i>' + t, 'left:' + x + 'px;top:' + y + 'px;font-size:17px;z-index:30'); c.classList.add('chip', 'tl'); enter(c, b(k), 'pop', .4); exit(c, b(52) - .1, 'fade', .25); });
+exit(rec, b(52) - .1, 'down', .3);
+
+// ---------- S6 what changes ----------
+const b0 = el('Less admin.<br><span class="acc">More time with patients.</span>', 'top:110px;font-size:40px'); b0.classList.add('cap'); enter(b0, b(52), 'up', .45); exit(b0, b(60) - .1, 'fade', .2);
+[['⇄', 'Website bookings flow straight into your app'], ['⏰', 'Follow-up reminders go out on time'], ['✎', 'Every note, scan and visit in one place'], ['▤', 'Open it at the clinic, at home or on your phone']].forEach(([ic, t], i) => { const r = el('<i>' + ic + '</i><span>' + t + '</span>', 'top:' + (300 + i * 110) + 'px'); r.classList.add('row'); enter(r, b(53 + i), 'left', .45); exit(r, b(60) - .1, 'fade', .2); });
+
+// ---------- S7 trust ----------
+const dark = el('', 'background:#1f1c5c'); dark.classList.add('bg'); key(dark, 'o', b(60) - .15, 0, 'lin'); key(dark, 'o', b(60), 1, 'lin');
+const s0 = el('<span style="color:#fff">Private. Reliable.</span><br><span class="sf">Looked after by us.</span>', 'top:90px;font-size:42px'); s0.classList.add('cap'); enter(s0, b(60), 'up', .45); exit(s0, b(66) - .1, 'fade', .2);
+const card = el('<div class="label" style="color:#b8650a">Built for patient privacy</div>' + ['Secure sign-in for you and your staff', 'Each person sees only what they need', 'Your data hosted in India', 'Regular backups, updates and support', 'One team for your website and app'].map(t => '<div class="it"><i>✓</i>' + t + '</div>').join(''), 'top:260px'); card.classList.add('card'); enter(card, b(61), 'up', .5); exit(card, b(66) - .1, 'fade', .2);
+
+// ---------- S8 CTA ----------
+const logo = el(`<svg width="70" height="70" viewBox="8 14 84 84"><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#fff" opacity="0.35" transform="translate(50 82) rotate(-68)"/><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#fff" opacity="0.35" transform="translate(50 82) rotate(68)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#fff" opacity="0.65" transform="translate(50 82) rotate(-36)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#fff" opacity="0.65" transform="translate(50 82) rotate(36)"/><path d="M0 0C18.4 -18.6 10.4 -49.6 0 -62C-10.4 -49.6 -18.4 -18.6 0 0Z" fill="#fff" transform="translate(50 82)"/><path d="M20 86Q50 96 80 86" stroke="#f29a1f" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span class="word" style="font-size:46px">navanta</span>`, 'left:0;right:0;top:120px;display:flex;justify-content:center;align-items:center;gap:10px'); enter(logo, b(66), 'pop', .5);
+const r1 = el('<span style="color:#fff">Your practice,</span><br><span class="sf">beautifully organised.</span>', 'top:250px;font-size:44px'); r1.classList.add('cap'); enter(r1, b(67), 'pop', .55);
+const cta1 = el('<div style="color:#fff;font-size:21px;font-weight:700">Website + practice app, made for you</div>', 'left:20px;right:20px;text-align:center;top:470px'); enter(cta1, b(68), 'up');
+const url = el('www.navantastudio.in/start', 'left:70px;right:70px;text-align:center;top:520px'); url.classList.add('url'); enter(url, b(69), 'pop', .5);
+const mail = el('contact@navantastudio.in', 'left:0;right:0;text-align:center;top:625px;color:#fff;font-size:24px;font-weight:700'); enter(mail, b(70), 'up');
+const tagl = el('Websites that welcome. Portals that connect.', 'left:0;right:0;text-align:center;top:720px;color:#f8c27a;font-size:21px;font-weight:600'); enter(tagl, b(71), 'up');
+seek(0);
+</script></body></html>
