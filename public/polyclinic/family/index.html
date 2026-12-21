@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{clinic} · Care for every age</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="brand" href="./"><i>+</i><span data-clinic="name"></span></a>
+<span class="pill hide-s" id="st"></span><a class="btn" href="book/">Book a visit</a></div></header>
+<main>
+<section class="wrap hero">
+  <div>
+    <div class="who" role="group" aria-label="Who is the visit for?">
+      <button aria-pressed="true" data-w="me">For me</button><button aria-pressed="false" data-w="child">My child</button><button aria-pressed="false" data-w="parent">A parent</button>
+    </div>
+    <h1>Point to <span>where it hurts.</span><br>We'll take it from there.</h1>
+    <p class="lead">Tap the body to find the right care, in the clinic or online. Open <span data-hours></span>, Monday to Saturday.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" id="bookFor" href="book/">Book a visit →</a><a class="btn g" href="#ways">See all services</a></div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="tip" id="tip">Tap a glowing spot</div>
+    <svg viewBox="0 0 400 420" aria-label="Interactive body map">
+      <ellipse cx="200" cy="400" rx="110" ry="14" fill="#f4cdb7" opacity=".6"/>
+      <g class="fig" id="fig"><g class="breathe">
+        <rect x="128" y="190" width="144" height="170" rx="60" fill="#5aa8a3"/>
+        <rect x="150" y="330" width="40" height="70" rx="20" fill="#3f6f8a"/><rect x="210" y="330" width="40" height="70" rx="20" fill="#3f6f8a"/>
+        <rect x="96" y="200" width="36" height="120" rx="18" fill="#5aa8a3" transform="rotate(14 114 200)"/><rect x="268" y="200" width="36" height="120" rx="18" fill="#5aa8a3" transform="rotate(-14 286 200)"/>
+        <circle cx="94" cy="318" r="17" fill="#f2b896"/><circle cx="306" cy="318" r="17" fill="#f2b896"/>
+        <rect x="186" y="170" width="28" height="30" rx="10" fill="#f2b896"/>
+        <circle cx="200" cy="120" r="62" fill="#f2b896"/>
+        <path id="hair" d="M140 112c4-44 40-66 66-62 34 4 58 26 56 62-14-18-40-28-62-28-26 0-46 12-60 28z" fill="#3a2b3f"/>
+        <g class="blink"><circle cx="178" cy="124" r="6" fill="#2b2840"/><circle cx="222" cy="124" r="6" fill="#2b2840"/></g>
+        <path d="M184 148q16 12 32 0" stroke="#2b2840" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="162" cy="142" r="9" fill="#ef6f55" opacity=".25"/><circle cx="238" cy="142" r="9" fill="#ef6f55" opacity=".25"/>
+        <path id="glasses" opacity="0" d="M160 124h34m12 0h34" stroke="#2b2840" stroke-width="4" fill="none"/>
+        <g id="gl2" opacity="0" fill="none" stroke="#2b2840" stroke-width="4"><circle cx="178" cy="124" r="15"/><circle cx="222" cy="124" r="15"/></g>
+      </g></g>
+      <g id="spots"></g>
+    </svg>
+    <div class="card" id="card" aria-live="polite"><button class="x" id="cx" aria-label="Close">×</button>
+      <div class="row"><div class="ic" id="ci"></div><div><h3 id="ct"></h3><p id="cp"></p></div></div>
+      <div class="tags" id="cg"></div><a class="btn" id="cb" href="book/">Book this →</a></div>
+  </div>
+</section>
+<section class="wrap ways" id="ways">
+  <div class="way"><div class="em">🏥</div><h3>Visit the clinic</h3><p id="clinicL"></p><div class="list" id="lc"></div></div>
+  <div class="way"><div class="em">💻</div><h3>See us online</h3><p>A private video call from home. We send the link after booking.</p><div class="list" id="lo"></div></div>
+  <div class="way" style="background:var(--ink);color:#fff;border-color:var(--ink)"><div class="em">🕙</div><h3>Open <span data-hours></span></h3><p style="color:#c9c4dd">Monday to Saturday. Booking takes about a minute, and we confirm every request.</p><div class="list"><a class="btn" style="margin-top:6px" href="book/">Start booking →</a></div></div>
+</section>
+</main>
+<footer><div class="wrap"><span><span data-clinic="name"></span> · <span data-clinic="address"></span></span><a href="/polyclinic/">Concept by Navanta Studio</a></div></footer>
+<script src="../shared.js"></script><script src="family.js"></script></body></html>

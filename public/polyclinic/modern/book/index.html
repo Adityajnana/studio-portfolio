@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book · {clinic}</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{background:radial-gradient(80% 60% at 80% 0%,#12263a,var(--bg) 60%) fixed}
+header{position:sticky}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;padding:24px 0 80px;align-items:start}
+.cardx{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+h1{font-size:clamp(30px,4vw,44px);margin:0 0 6px}
+.blk{padding:22px 0;border-top:1px solid var(--line)}.blk:first-of-type{border:0}
+.lbl{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.lbl i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;transition:all .3s}
+.lbl.ok i{background:var(--mint);border-color:var(--mint);color:#062019}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;transition:border-color .2s,transform .2s}
+.tile b{font-family:"Space Grotesk";font-size:22px;display:block}.tile small{color:var(--muted);font-size:13px;display:block}
+.tile:hover{border-color:#36507d;transform:translateY(-2px)}.tile[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint),0 10px 30px -14px rgba(62,240,195,.6)}
+.tile:focus-visible,.seg button:focus-visible,.dy:focus-visible,.tm:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px;position:relative;min-width:300px}
+.seg button{all:unset;text-align:center;cursor:pointer;padding:11px 18px;font-weight:600;z-index:1;color:var(--muted);transition:color .2s}
+.seg button[aria-pressed="true"]{color:#062019}.seg button:disabled{opacity:.35;cursor:not-allowed}
+.seg .k{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--mint);border-radius:9px;transition:transform .35s cubic-bezier(.3,1.3,.5,1),opacity .2s;opacity:0}
+.dys{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.dy{all:unset;flex:none;text-align:center;width:70px;padding:10px 0;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:12px;color:var(--muted);background:var(--bg2)}
+.dy b{display:block;font-family:"Space Grotesk";font-size:22px;color:var(--ink)}.dy[aria-pressed="true"]{border-color:var(--mint);background:#12302d}
+.tms{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:14px}
+.tm{all:unset;text-align:center;cursor:pointer;padding:10px 0;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;background:var(--bg2);transition:border-color .2s}
+.tm:hover{border-color:#36507d}.tm[aria-pressed="true"]{background:var(--mint);color:#062019;border-color:var(--mint)}.tm:disabled{opacity:.28;cursor:not-allowed;text-decoration:line-through}
+.fast{all:unset;cursor:pointer;color:var(--mint);font-weight:600;font-size:14px;margin-left:auto;letter-spacing:0;text-transform:none;font-family:Inter}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ff .full{grid-column:1/-1}
+.fl{position:relative}.fl input{width:100%;font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px 14px 8px;outline:none;transition:border-color .2s}
+.fl label{position:absolute;left:14px;top:15px;color:var(--muted);font-size:15px;pointer-events:none;transition:all .2s}
+.fl input:focus{border-color:var(--mint)}.fl input:focus+label,.fl input:not(:placeholder-shown)+label{top:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.fl input[aria-invalid="true"]{border-color:var(--rose)}.fl .e{color:var(--rose);font-size:12px;margin-top:4px;min-height:16px}
+.side{position:sticky;top:96px}
+.ticket{background:linear-gradient(160deg,#16314a,#141f35);border:1px solid var(--line);border-radius:24px;padding:24px;position:relative;overflow:hidden}
+.ticket:before,.ticket:after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--bg);top:calc(62% - 13px)}.ticket:before{left:-13px}.ticket:after{right:-13px}
+.ticket .r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:14px}.ticket .r span{color:var(--muted)}.ticket .r b{text-align:right;transition:color .3s}
+.ticket .r b.em{color:#4a5876;font-weight:500}
+.ticket hr{border:0;border-top:1px dashed #2d3f62;margin:14px 0}
+.meter{height:4px;background:var(--bg2);border-radius:4px;overflow:hidden;margin:6px 0 18px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--sky));transition:width .5s}
+.send{display:grid;gap:8px}.send .btn{justify-content:center}.send .btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
+.btn.wa{background:#25d366;color:#062019}
+.note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.done{position:fixed;inset:0;z-index:50;background:rgba(6,10,20,.86);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}
+.done.on{display:grid;animation:fi .4s}@keyframes fi{from{opacity:0}}
+.done .cardx{max-width:440px;text-align:center}.done svg{width:120px;height:60px}
+.done path{fill:none;stroke:var(--mint);stroke-width:3;stroke-dasharray:300;stroke-dashoffset:300;animation:dr 1.2s .2s forwards;filter:drop-shadow(0 0 6px var(--mint))}@keyframes dr{to{stroke-dashoffset:0}}
+@media (max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}.side{position:static}.ff{grid-template-columns:minmax(0,1fr)}.seg{min-width:0;width:100%}}
+</style></head><body>
+<header class="solid"><div class="wrap nav"><a class="brand" href="../"><svg viewBox="0 0 30 30"><rect width="30" height="30" rx="9" fill="#141f35" stroke="#22304d"/><path d="M4 16h6l3-7 4 13 3-6h6" fill="none" stroke="#3ef0c3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-clinic="name"></span></a><a class="btn o" href="../">← Back</a></div></header>
+<main class="wrap lay">
+  <div class="cardx">
+    <div class="eyebrow">Book a visit</div><h1>One card. Four choices.</h1><p style="color:var(--muted);margin:0 0 10px">Open <span data-hours></span>, Monday to Saturday.</p>
+    <div class="blk"><div class="lbl" id="l1"><i>1</i>Service</div><div class="tiles" id="tiles"></div></div>
+    <div class="blk"><div class="lbl" id="l2"><i>2</i>How</div><div class="seg" id="seg"><span class="k" id="knob"></span><button data-m="clinic" aria-pressed="false">In clinic</button><button data-m="online" aria-pressed="false">Online</button></div><p id="mh" style="color:var(--muted);font-size:14px;margin:10px 0 0"></p></div>
+    <div class="blk"><div class="lbl" id="l3"><i>3</i>When<button class="fast" id="fast">⚡ Earliest available</button></div><div class="dys" id="dys"></div><div class="tms" id="tms"></div></div>
+    <div class="blk"><div class="lbl" id="l4"><i>4</i>You</div><div class="ff">
+      <div class="fl"><input id="nm" placeholder=" " autocomplete="name"><label for="nm">Full name</label><div class="e" id="enm"></div></div>
+      <div class="fl"><input id="ph" placeholder=" " type="tel" inputmode="tel" autocomplete="tel"><label for="ph">Mobile number</label><div class="e" id="eph"></div></div>
+      <div class="fl full"><input id="nt" placeholder=" "><label for="nt">Anything we should know? (optional)</label></div></div></div>
+  </div>
+  <aside class="side"><div class="ticket" aria-live="polite">
+    <div class="eyebrow" style="font-size:12px">Your visit</div><div class="meter"><i id="mt"></i></div>
+    <div class="r"><span>Service</span><b id="ts" class="em">Not chosen</b></div><div class="r"><span>How</span><b id="tw" class="em">Not chosen</b></div>
+    <div class="r"><span>Day</span><b id="td" class="em">Not chosen</b></div><div class="r"><span>Time</span><b id="tt" class="em">Not chosen</b></div><div class="r"><span>Name</span><b id="tn" class="em">Not added</b></div>
+    <hr><div class="send"><a class="btn wa" id="wa" target="_blank" rel="noopener" aria-disabled="true">Confirm on WhatsApp</a><a class="btn o" id="em" aria-disabled="true">Send by email</a><button class="btn o" id="cf" aria-disabled="true">Confirm here</button></div>
+    <div class="note" id="need">Complete the 4 steps to send</div></div></aside>
+</main>
+<div class="done" id="done" role="dialog" aria-modal="true"><div class="cardx"><svg viewBox="0 0 120 60"><path d="M0 30h30l8-18 12 36 8-18h20l8-12 10 12h24"/></svg><div class="eyebrow" id="dref"></div><h2 style="font-size:32px;margin:10px 0" id="dh"></h2><p style="color:var(--muted)" id="dp"></p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><a class="btn" id="ics">Add to calendar</a><a class="btn o" href="../">Home</a></div></div></div>
+<script src="../../shared.js"></script>
+<script>
+(function () {
+  const H = CareKit; H.fillName();
+  const $ = id => document.getElementById(id), qs = new URLSearchParams(location.search), days = H.days(7), b = { ref: H.ref() };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const list = SERVICES.concat([{ id: 'General consultation', line: 'Not sure? Start here', modes: ['clinic', 'online'], short: 'Not sure' }]);
+  $('tiles').innerHTML = list.map(v => `<button class="tile" data-s="${v.id}" aria-pressed="false"><b>${v.short || v.id}</b><small>${v.modes.map(m => H.MODES[m]).join(' · ')}</small></button>`).join('');
+  let day = days[0];
+  function svc() { return list.find(v => v.id === b.service); }
+  function paint() {
+    document.querySelectorAll('.tile').forEach(t => t.setAttribute('aria-pressed', t.dataset.s === b.service));
+    const sv = svc(), segB = [...document.querySelectorAll('#seg button')];
+    segB.forEach(x => { x.disabled = !!sv && !sv.modes.includes(x.dataset.m); x.setAttribute('aria-pressed', x.dataset.m === b.mode); });
+    $('knob').style.opacity = b.mode ? 1 : 0; $('knob').style.transform = b.mode === 'online' ? 'translateX(100%)' : 'none';
+    $('mh').textContent = b.mode === 'online' ? 'A private video call. We send the link after confirming.' : b.mode === 'clinic' ? CLINIC.address : (sv && sv.modes.length === 1 ? '' : 'Choose a service first, or pick either.');
+    $('dys').innerHTML = days.map(d => `<button class="dy" data-d="${d.iso}" aria-pressed="${d.iso === day.iso}">${d.rel}<b>${d.day}</b>${d.mon}</button>`).join('');
+    $('tms').innerHTML = day.slots.map(s => `<button class="tm" data-t="${s.label}" ${s.ok ? '' : 'disabled'} aria-pressed="${!!b.slot && b.day.iso === day.iso && b.slot.label === s.label}">${s.label}</button>`).join('');
+    document.querySelectorAll('.dy').forEach(x => x.onclick = () => { day = days.find(d => d.iso === x.dataset.d); paint(); });
+    document.querySelectorAll('.tm').forEach(x => x.onclick = () => { b.day = day; b.slot = day.slots.find(s => s.label === x.dataset.t); paint(); });
+    b.name = $('nm').value.trim(); b.phone = $('ph').value.trim(); b.note = $('nt').value.trim();
+    const okYou = b.name.length > 1 && H.validPhone(b.phone);
+    const done = [!!b.service, !!b.mode, !!b.slot, okYou];
+    done.forEach((d, i) => $('l' + (i + 1)).classList.toggle('ok', d));
+    const set = (id, v, empty) => { $(id).textContent = v || empty; $(id).classList.toggle('em', !v); };
+    set('ts', b.service, 'Not chosen'); set('tw', b.mode && H.MODES[b.mode], 'Not chosen'); set('td', b.slot && H.dayLabel(b.day), 'Not chosen'); set('tt', b.slot && b.slot.label, 'Not chosen'); set('tn', b.name, 'Not added');
+    $('mt').style.width = done.filter(Boolean).length * 25 + '%';
+    const all = done.every(Boolean);
+    ['wa', 'em', 'cf'].forEach(id => $(id).setAttribute('aria-disabled', !all));
+    $('need').textContent = all ? 'We confirm every request personally.' : 'Still to do: ' + ['service', 'how', 'time', 'your details'].filter((_, i) => !done[i]).join(', ');
+    if (all) { $('wa').href = H.waLink(b); $('em').href = H.mailLink(b); } else { $('wa').removeAttribute('href'); $('em').removeAttribute('href'); }
+  }
+  document.querySelectorAll('.tile').forEach(t => t.onclick = () => { b.service = t.dataset.s; const sv = svc(); if (sv.modes.length === 1) b.mode = sv.modes[0]; else if (b.mode && !sv.modes.includes(b.mode)) b.mode = null; paint(); });
+  document.querySelectorAll('#seg button').forEach(x => x.onclick = () => { b.mode = x.dataset.m; paint(); });
+  $('fast').onclick = () => { const e = H.earliest(); day = e.day; b.day = e.day; b.slot = e.slot; paint(); };
+  [['nm', 'enm', v => v.trim().length > 1, 'Please add your name'], ['ph', 'eph', H.validPhone, 'Enter a 10-digit mobile number']].forEach(([id, eid, ok, msg]) => {
+    $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') === 'true' && ok($(id).value)) { $(id).setAttribute('aria-invalid', false); $(eid).textContent = ''; } paint(); });
+    $(id).addEventListener('blur', () => { const bad = $(id).value && !ok($(id).value); $(id).setAttribute('aria-invalid', bad); $(eid).textContent = bad ? msg : ''; });
+  });
+  $('nt').addEventListener('input', paint);
+  function finish() {
+    $('dref').textContent = 'Request sent · ' + b.ref; $('dh').textContent = 'See you soon, ' + b.name.split(' ')[0] + '.';
+    $('dp').textContent = b.service + ' · ' + H.MODES[b.mode] + ' · ' + H.dayLabel(b.day) + ', ' + b.slot.label + '. We\'ll confirm on ' + b.phone + '.';
+    $('ics').href = H.icsLink(b); $('ics').download = 'appointment-' + b.ref + '.ics'; $('done').classList.add('on'); $('ics').focus();
+  }
+  ['wa', 'em', 'cf'].forEach(id => $(id).addEventListener('click', () => { if ($(id).getAttribute('aria-disabled') === 'true') return; setTimeout(finish, id === 'cf' ? 0 : 400); }));
+  // Prefill from links: ?s=A2, or the "next free time" card (?d=YYYY-MM-DD&t=10:30 am)
+  const s = qs.get('s'); if (list.some(v => v.id === s)) { b.service = s; const sv = svc(); if (sv.modes.length === 1) b.mode = sv.modes[0]; }
+  const d = days.find(x => x.iso === qs.get('d')); if (d) { const sl = d.slots.find(x => x.label === qs.get('t') && x.ok); if (sl) { day = d; b.day = d; b.slot = sl; } }
+  paint();
+})();
+</script></body></html>

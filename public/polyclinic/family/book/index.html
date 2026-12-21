@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a visit · {clinic}</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{min-height:100svh;display:flex;flex-direction:column}
+.chat{flex:1;max-width:640px;width:100%;margin:0 auto;padding:18px 18px 200px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:82%;padding:12px 16px;border-radius:20px;font-size:16.5px;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+.m.bot{background:#fff;border:1.5px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.m.me{background:var(--teal);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.m.me button{all:unset;cursor:pointer;font-size:12px;font-weight:800;opacity:.8;margin-left:10px;text-decoration:underline}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.av{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--muted);margin-top:8px}.av i{width:26px;height:26px;border-radius:9px;background:var(--coral);color:#fff;display:grid;place-items:center;font-style:normal}
+.typing{display:inline-flex;gap:4px;padding:16px}.typing b{width:7px;height:7px;border-radius:50%;background:#c9bfd0;animation:dt 1s infinite}.typing b:nth-child(2){animation-delay:.15s}.typing b:nth-child(3){animation-delay:.3s}
+@keyframes dt{40%{transform:translateY(-5px);background:var(--coral)}}
+.dock{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 22%);padding:30px 16px 18px}
+.dock .in{max-width:640px;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.qc{all:unset;cursor:pointer;background:#fff;border:2px solid var(--coral);color:var(--coral-d);font-weight:800;font-size:15px;border-radius:14px;padding:10px 14px;transition:background .15s,transform .15s;animation:pop .3s both}
+.qc:hover{background:var(--peach);transform:translateY(-2px)}.qc:disabled{opacity:.35;border-color:var(--line);color:var(--muted);cursor:not-allowed;transform:none}
+.qc small{display:block;font-weight:700;color:var(--muted);font-size:12px}
+.qc:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row2{display:flex;gap:8px}.row2 input{flex:1;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:16px;padding:13px 16px;background:#fff;outline:none}.row2 input:focus{border-color:var(--teal)}
+.hint{font-size:13px;color:var(--coral-d);font-weight:800;min-height:18px;margin:4px 4px 0}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:0 0 10px}.prog i{display:block;height:100%;width:0;background:var(--coral);border-radius:6px;transition:width .5s}
+.sumc{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:16px 18px;align-self:stretch;animation:pop .35s both}
+.sumc div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}.sumc div:last-child{border:0}.sumc span{color:var(--muted)}
+.btns{display:grid;gap:8px}.btns .btn{justify-content:center}.btn.wa{background:#25a35a;box-shadow:0 4px 0 #1b7a43}
+.yay{text-align:center;padding:26px 10px;animation:pop .5s both}.yay .big{font-size:64px;display:inline-block;animation:wig 1.2s .3s}
+@keyframes wig{20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="../"><i>+</i><span data-clinic="name"></span></a><a class="chip" href="../">✕ Close</a></div></header>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="dock"><div class="in"><div class="prog" aria-hidden="true"><i id="pg"></i></div><div id="ui"></div></div></div>
+<script src="../../shared.js"></script>
+<script>
+(function () {
+  const H = CareKit; H.fillName();
+  const chat = document.getElementById('chat'), ui = document.getElementById('ui'), pg = document.getElementById('pg');
+  const qs = new URLSearchParams(location.search), b = { ref: H.ref() }, WHO = { me: 'me', child: 'my child', parent: 'a parent' };
+  const days = H.days(7), fast = H.reduced();
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const scroll = () => scrollTo({ top: document.body.scrollHeight, behavior: fast ? 'auto' : 'smooth' });
+  let first = true;
+  function bot(html, then) {
+    ui.innerHTML = '';
+    if (first) { chat.insertAdjacentHTML('beforeend', `<div class="av"><i>+</i> Care desk</div>`); first = false; }
+    const t = document.createElement('div'); t.className = 'm bot'; t.innerHTML = '<span class="typing"><b></b><b></b><b></b></span>'; t.style.padding = '0'; chat.appendChild(t); scroll();
+    setTimeout(() => { t.style.padding = ''; t.innerHTML = html; scroll(); then && then(); }, fast ? 0 : 650);
+  }
+  function me(text, step) { const m = document.createElement('div'); m.className = 'm me'; m.innerHTML = esc(text) + (step != null ? ` <button data-s="${step}">edit</button>` : ''); chat.appendChild(m); const e = m.querySelector('button'); if (e) e.onclick = () => restart(step); scroll(); }
+  function chips(list, pick) { ui.innerHTML = `<div class="chips">${list.map((c, i) => `<button class="qc" data-i="${i}" ${c.off ? 'disabled' : ''}>${c.t}${c.s ? `<small>${c.s}</small>` : ''}</button>`).join('')}</div>`; ui.querySelectorAll('.qc').forEach(x => x.onclick = () => pick(list[+x.dataset.i])); }
+  function field(ph, type, check, done, skip) {
+    ui.innerHTML = `<div class="row2"><input id="f" type="${type}" placeholder="${ph}" ${type === 'tel' ? 'inputmode="tel" autocomplete="tel"' : 'autocomplete="name"'}><button class="btn t" id="go" aria-label="Send">➤</button></div>${skip ? '<div class="chips" style="margin-top:8px"><button class="qc" id="sk">Nothing to add</button></div>' : ''}<div class="hint" id="h" role="alert"></div>`;
+    const f = document.getElementById('f'); f.focus();
+    const go = () => { const v = f.value.trim(), err = check(v); if (err) { document.getElementById('h').textContent = err; f.focus(); return; } done(v); };
+    document.getElementById('go').onclick = go; f.onkeydown = e => { if (e.key === 'Enter') go(); };
+    if (skip) document.getElementById('sk').onclick = () => done('');
+  }
+  const STEPS = [askWho, askService, askMode, askDay, askTime, askName, askPhone, askNote, review];
+  function at(i) { pg.style.width = (i / STEPS.length * 100) + '%'; STEPS[i](); }
+  function restart(i) { // editing an answer rebuilds the chat from that question
+    const n = { 0: ['who'], 1: ['service'], 2: ['mode'], 3: ['day', 'slot'], 5: ['name'], 6: ['phone'] }[i] || []; n.forEach(k => delete b[k]);
+    chat.innerHTML = ''; first = true; replay(i);
+  }
+  function replay(upto) { // redraw earlier answers instantly, then ask again
+    const lines = [];
+    if (upto > 0) lines.push(['Who is the visit for?', 'For ' + b.who, 0]);
+    if (upto > 1) lines.push(['What do you need help with?', b.service, 1]);
+    if (upto > 2) lines.push(['In the clinic or online?', H.MODES[b.mode], 2]);
+    if (upto > 4) lines.push(['Which day and time?', H.dayLabel(b.day) + ', ' + b.slot.label, 3]);
+    if (upto > 5) lines.push(['Name?', b.name, 5]);
+    if (upto > 6) lines.push(['Mobile?', b.phone, 6]);
+    lines.forEach(([q, a, s]) => { chat.insertAdjacentHTML('beforeend', `<div class="m bot" style="animation:none">${q}</div>`); me(a, s); });
+    first = false; at(upto);
+  }
+  function askWho() {
+    bot(`Hi there! 👋 I'll help you book in under a minute.<br><b>Who is the visit for?</b>`, () => chips([{ t: 'For me', v: 'me' }, { t: 'My child', v: 'my child' }, { t: 'A parent', v: 'a parent' }, { t: 'Someone else', v: 'someone else' }], c => { b.who = c.v; me('For ' + c.v, 0); at(1); }));
+  }
+  function askService() {
+    bot(`What would you like help with?`, () => chips(SERVICES.map(x => ({ t: x.icon + ' ' + x.id, s: x.modes.map(m => H.MODES[m]).join(' · '), v: x.id })).concat([{ t: '🤔 Not sure', s: 'General consultation', v: 'General consultation' }]),
+      c => { b.service = c.v; me(c.v === 'General consultation' ? 'Not sure, a general consultation' : c.v, 1); at(2); }));
+  }
+  function askMode() {
+    const sv = H.service(b.service);
+    if (sv && sv.modes.length === 1) { b.mode = sv.modes[0]; bot(`${sv.id} is ${sv.modes[0] === 'online' ? 'done <b>online</b>, from home' : 'done <b>in the clinic</b>'}. Let's find a time.`, () => at(3)); return; }
+    bot(`Would you like to come in, or see us online?`, () => chips([{ t: '🏥 In the clinic', s: CLINIC.address, v: 'clinic' }, { t: '💻 Online call', s: 'From home', v: 'online' }], c => { b.mode = c.v; me(H.MODES[c.v], 2); at(3); }));
+  }
+  function askDay() {
+    const e = H.earliest();
+    bot(`Which day suits you? The earliest open time is <b>${H.dayLabel(e.day)}, ${e.slot.label}</b>.`, () => chips([{ t: '⚡ Earliest: ' + e.day.rel + ', ' + e.slot.label, v: 'E' }].concat(days.map(d => ({ t: d.rel, s: d.day + ' ' + d.mon, v: d }))), c => {
+      if (c.v === 'E') { b.day = e.day; b.slot = e.slot; me(H.dayLabel(b.day) + ', ' + b.slot.label, 3); at(5); } else { b.day = c.v; me(H.dayLabel(c.v), 3); at(4); }
+    }));
+  }
+  function askTime() {
+    const ok = b.day.slots.filter(s => s.ok), part = { Morning: ok.filter(s => s.h < 12), Afternoon: ok.filter(s => s.h >= 12 && s.h < 16), Evening: ok.filter(s => s.h >= 16) };
+    bot(`Morning, afternoon or evening?`, () => chips(Object.keys(part).map(k => ({ t: k, s: part[k].length + ' times free', v: k, off: !part[k].length })), c => {
+      me(c.v); bot(`These times are free on ${b.day.rel.toLowerCase() === 'today' ? 'today' : b.day.dn}:`, () => chips(part[c.v].map(s => ({ t: s.label, v: s })), t => { b.slot = t.v; me(t.v.label, 3); at(5); }));
+    }));
+  }
+  function askName() { bot(`Lovely. What name should we book it under?` + (b.who && b.who !== 'me' ? ' <small>(the patient\'s name)</small>' : ''), () => field('Full name', 'text', v => v.length < 2 ? 'Please type a name.' : '', v => { b.name = v; me(v, 5); at(6); })); }
+  function askPhone() { bot(`Thanks, ${esc(b.name.split(' ')[0])}! Your mobile number, so we can confirm?`, () => field('10-digit mobile', 'tel', v => H.validPhone(v) ? '' : 'That doesn\'t look like a 10-digit mobile number. Could you check it?', v => { b.phone = v; me(v, 6); at(7); })); }
+  function askNote() { bot(`Anything the doctor should know before you come? It's optional.`, () => field('e.g. fever since Monday', 'text', () => '', v => { b.note = v; if (v) me(v); at(8); }, true)); }
+  function review() {
+    pg.style.width = '100%';
+    bot(`Here's your visit. How would you like to send it?`, () => {
+      chat.insertAdjacentHTML('beforeend', `<div class="sumc"><div><span>For</span><b>${esc(b.who)}</b></div><div><span>Care</span><b>${esc(b.service)}</b></div><div><span>Visit</span><b>${H.MODES[b.mode]}</b></div><div><span>When</span><b>${H.dayLabel(b.day)}, ${b.slot.label}</b></div><div><span>Name</span><b>${esc(b.name)}</b></div></div>`); scroll();
+      ui.innerHTML = `<div class="btns"><a class="btn wa" id="wa" target="_blank" rel="noopener" href="${H.waLink(b)}">Send on WhatsApp</a><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn g" id="em" href="${H.mailLink(b)}">Email it</a><button class="btn t" id="cf">Confirm here</button></div></div>`;
+      ['wa', 'em', 'cf'].forEach(id => document.getElementById(id).addEventListener('click', () => setTimeout(done, id === 'cf' ? 0 : 400)));
+    });
+  }
+  function done() {
+    ui.innerHTML = '';
+    chat.insertAdjacentHTML('beforeend', `<div class="yay"><div class="big">🎉</div><h2 style="margin:6px 0">You're booked in, ${esc(b.name.split(' ')[0])}!</h2><p style="color:var(--muted);margin:0 0 6px">${H.dayLabel(b.day)}, ${b.slot.label} · ${H.MODES[b.mode]}</p><p style="color:var(--muted);margin:0 0 18px">Reference <b>${b.ref}</b>. We'll confirm on ${esc(b.phone)}.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="${H.icsLink(b)}" download="appointment-${b.ref}.ics">Add to calendar</a><a class="btn g" href="../">Home</a></div></div>`); scroll();
+  }
+  // Coming from the body map: who and which service are already known
+  const w = qs.get('w'), s = qs.get('s');
+  if (WHO[w]) b.who = WHO[w];
+  if (H.service(s)) b.service = s;
+  if (b.who && b.service) { bot(`Hi! 👋 Booking <b>${b.service}</b> for <b>${b.who}</b>. Let's pick a time.`, () => at(2)); }
+  else if (b.who) { bot(`Hi! 👋 Booking for <b>${b.who}</b>.`, () => at(1)); }
+  else if (b.service) { bot(`Hi! 👋 Booking <b>${b.service}</b>.`, () => { askWhoThen(); }); }
+  else at(0);
+  function askWhoThen() { bot(`Who is the visit for?`, () => chips([{ t: 'For me', v: 'me' }, { t: 'My child', v: 'my child' }, { t: 'A parent', v: 'a parent' }, { t: 'Someone else', v: 'someone else' }], c => { b.who = c.v; me('For ' + c.v, 0); at(2); })); }
+})();
+</script></body></html>

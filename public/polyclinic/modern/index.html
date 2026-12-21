@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{clinic} · Care, in sync with you</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header id="hd"><div class="wrap nav"><a class="brand" href="./"><svg viewBox="0 0 30 30"><rect width="30" height="30" rx="9" fill="#141f35" stroke="#22304d"/><path d="M4 16h6l3-7 4 13 3-6h6" fill="none" stroke="#3ef0c3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-clinic="name"></span></a>
+<span class="live hide-s" id="st"><b></b><span></span></span><a class="btn" href="book/">Book now</a></div></header>
+<main>
+<section class="hero"><canvas id="ecg" aria-hidden="true"></canvas>
+  <div class="wrap"><div class="eyebrow">Polyclinic · In clinic &amp; online</div>
+    <h1>Every heartbeat<br>deserves <em>attention.</em></h1>
+    <p class="lead">Five specialist services under one roof, or on your screen. Book in one card, in under a minute.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="book/">Book a visit →</a><a class="btn o" href="#services">Explore services</a></div>
+    <div class="stats"><div><b>5</b>specialist services</div><div><b data-hours></b>Mon to Sat</div><div><b>2 ways</b>clinic or online</div></div>
+  </div><div class="scrollcue">Scroll ↓</div></section>
+<section class="story" id="story" style="height:400svh"><div class="wrap pin">
+  <div class="steps">
+    <div class="st on"><div class="n">01 · NOTICE</div><h2>Something feels off.</h2><p>A pain that lingers, a report you don't understand, a child who isn't quite themselves. Start here.</p></div>
+    <div class="st"><div class="n">02 · TALK</div><h2>Talk to us, even from home.</h2><p>An online consult helps us understand what's going on before you travel.</p></div>
+    <div class="st"><div class="n">03 · SEE</div><h2>See the right specialist.</h2><p>One visit, the right room. No bouncing between clinics across the city.</p></div>
+    <div class="st"><div class="n">04 · FOLLOW UP</div><h2>Care that remembers you.</h2><p>Your history travels with you, so every follow-up picks up where the last one ended.</p><div style="margin-top:24px"><a class="btn" href="book/">Start with step one →</a></div></div>
+    <div class="dots" style="position:absolute;bottom:12%;left:0" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="viz"><svg viewBox="0 0 400 400" id="viz" aria-hidden="true">
+    <circle cx="200" cy="200" r="170" fill="none" stroke="#22304d"/><circle cx="200" cy="200" r="120" fill="none" stroke="#1a2741"/>
+    <circle id="vp" cx="200" cy="200" r="170" fill="none" stroke="url(#gr)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1068" stroke-dashoffset="1068" transform="rotate(-90 200 200)" style="transition:stroke-dashoffset .6s"/>
+    <defs><linearGradient id="gr"><stop offset="0" stop-color="#3ef0c3"/><stop offset="1" stop-color="#7aa7ff"/></linearGradient></defs>
+    <g id="vi" font-family="Space Grotesk" text-anchor="middle"></g>
+  </svg></div>
+</div></section>
+<section class="sec wrap" id="services"><div class="eyebrow">Services</div><h2>Pick what you need.</h2>
+  <div class="filter" role="group" aria-label="Filter services"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="online">Online</button><button aria-pressed="false" data-f="clinic">In clinic</button></div>
+  <div class="grid" id="grid"></div></section>
+<section class="sec wrap" style="padding-top:0"><div class="band">
+  <div class="panel cta"><div class="eyebrow">Next free time</div><div class="clock" id="next" style="margin:14px 0 8px"></div><p style="color:var(--muted);margin:0 0 24px" id="nextd"></p><a class="btn" id="nextb" href="book/">Take this slot →</a></div>
+  <div class="panel"><div class="eyebrow">Today</div><div class="sg" style="font-size:26px;margin-top:10px" data-hours></div><div class="bar24"><i id="bo"></i><b id="bn"></b></div><div class="ticks"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div><p style="color:var(--muted);margin:18px 0 0;font-size:15px" data-clinic="address"></p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span><span data-clinic="name"></span> · Mon to Sat, <span data-hours></span></span><a href="/polyclinic/">Concept by Navanta Studio</a></div></footer>
+<script src="../shared.js"></script><script src="modern.js"></script></body></html>
