@@ -15,7 +15,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = path.join(__dirname, 'public');
-const SITES = ['clinic', 'cafe', 'coaching', 'mindcare', 'campus', 'team', 'skp', 'shelf', 'yezdi', 'roadking', 'house', 'brain', 'polyclinic'];
+const SITES = ['clinic', 'cafe', 'coaching', 'mindcare', 'campus', 'team', 'skp', 'shelf', 'yezdi', 'roadking', 'house', 'brain', 'polyclinic', 'villaurwa'];
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',

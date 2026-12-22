@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reserve a table · Villa Urwa, Mangaluru</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+body{min-height:100svh;display:flex;flex-direction:column}
+.res{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:100svh}
+.side{position:sticky;top:0;height:100svh;overflow:hidden}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s,transform 6s;transform:scale(1.08)}.side img.on{opacity:1;transform:scale(1)}
+.side:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,14,8,.1),rgba(25,14,8,.7))}
+.side .cap{position:absolute;left:40px;right:40px;bottom:44px;z-index:2;color:#fff}.side .cap b{font-family:Fraunces,serif;font-weight:400;font-size:34px;line-height:1.1;display:block}
+.pane{padding:120px 56px 70px;display:flex;flex-direction:column}
+.prog{display:flex;gap:6px;margin-bottom:34px}.prog i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .4s}.prog i.on{background:var(--tile)}
+.q{animation:qin .55s cubic-bezier(.2,.7,.2,1)}@keyframes qin{from{opacity:0;transform:translateX(26px)}}
+.q h1{font-size:clamp(34px,4vw,50px);line-height:1.05;margin:8px 0 26px;font-weight:400}
+.dates{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.dt{all:unset;flex:none;width:74px;text-align:center;padding:10px 0;border-radius:16px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:12.5px;color:var(--muted);font-weight:600}
+.dt b{display:block;font-family:Fraunces,serif;font-size:26px;color:var(--ink);font-weight:500;line-height:1.15}
+.dt[aria-pressed="true"]{background:var(--teak);border-color:var(--teak);color:#e8d5bf}.dt[aria-pressed="true"] b{color:#fff}
+.lbl{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tms{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.tm{all:unset;text-align:center;padding:10px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;font-size:14.5px}
+.tm:hover{border-color:var(--brass)}.tm[aria-pressed="true"]{background:var(--tile);border-color:var(--tile);color:#fff}.tm:disabled{opacity:.35;cursor:not-allowed}
+.dt:focus-visible,.tm:focus-visible,.card:focus-visible,.chip:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.step{display:flex;align-items:center;gap:26px;margin:10px 0 18px}
+.step button{all:unset;cursor:pointer;width:60px;height:60px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:28px;text-align:center;line-height:58px}.step button:hover{border-color:var(--tile)}
+.step output{font-family:Fraunces,serif;font-size:96px;line-height:1;min-width:120px;text-align:center}
+.chairs{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;margin-bottom:18px}.chairs i{width:22px;height:22px;border-radius:6px 6px 3px 3px;background:var(--teak2);animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;cursor:pointer;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:600;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--teak);color:#fff;border-color:var(--teak)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{all:unset;cursor:pointer;border-radius:16px;overflow:hidden;background:var(--paper);border:2px solid transparent;transition:border-color .2s,transform .2s}
+.card:hover{transform:translateY(-3px)}.card[aria-pressed="true"]{border-color:var(--tile)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}.card div{padding:12px 14px}.card b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:19px}.card span{font-size:13.5px;color:var(--muted)}
+.f{display:grid;gap:6px;margin-bottom:18px}.f label{font-weight:600;font-size:14px}
+.f input,.f textarea{font:inherit;font-size:18px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;outline:none;color:var(--ink)}.f input:focus,.f textarea:focus{border-color:var(--tile)}.f input[aria-invalid="true"]{border-color:#b3341a}
+.err{color:#b3341a;font-weight:600;font-size:14px;min-height:20px}
+.nav2{display:flex;gap:16px;align-items:center;margin-top:30px}
+.back{all:unset;cursor:pointer;color:var(--muted);font-weight:600}
+.ticket{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px 24px;position:relative}
+.ticket div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}.ticket div:last-child{border:0}
+.ticket span{color:var(--muted)}.ticket b{text-align:right;font-weight:600}.ticket button{all:unset;cursor:pointer;color:var(--tile);font-size:12.5px;font-weight:700;margin-left:10px;text-decoration:underline}
+.send{display:grid;gap:10px;margin-top:22px}.send .btn{justify-content:center}
+.done{text-align:center;padding-top:10px}.done svg{width:110px;height:130px;transform-origin:50% 8%;animation:sw 1.4s .2s cubic-bezier(.3,1.6,.5,1)}
+@keyframes sw{20%{transform:rotate(18deg)}45%{transform:rotate(-13deg)}70%{transform:rotate(7deg)}100%{transform:none}}
+@media (max-width:900px){.res{grid-template-columns:minmax(0,1fr)}.side{position:relative;height:200px}.side .cap{left:24px;bottom:18px}.side .cap b{font-size:24px}.pane{padding:30px 22px 60px}.cards{grid-template-columns:minmax(0,1fr)}.card{display:grid;grid-template-columns:110px 1fr}.card img{height:100%;aspect-ratio:auto}.step output{font-size:72px}}
+</style></head><body data-light="1">
+<div class="res">
+  <aside class="side" aria-hidden="true"><img src="../img/verandah.jpg" alt=""><img src="../img/pillars.jpg" alt=""><img src="../img/hall.jpg" alt=""><img src="../img/flatlay.jpg" alt=""><img src="../img/night.jpg" alt=""><img src="../img/dusk.jpg" alt="">
+    <div class="cap"><div class="eyebrow" style="color:#f4c784">Reserve a table</div><b id="cap">Your table at the villa.</b></div></aside>
+  <main class="pane"><div class="prog" id="prog"></div><div id="q" aria-live="polite"></div></main>
+</div>
+<script src="../site.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id), qs = new URLSearchParams(location.search), Q = $('q');
+  document.querySelector('.ft').remove(); // keep booking focused
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const ist = new Date(Date.now() + 330 * 60e3), nowM = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  const o = VU.open[0] * 60 + VU.open[1], c = VU.close[0] * 60 + VU.close[1];
+  const days = []; for (let i = 0; i < 14; i++) { const d = new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + i)); const slots = [];
+    for (let t = o; t <= c - 30; t += 30) slots.push({ t, label: VU.fmt(Math.floor(t / 60), t % 60), ok: !(i === 0 && t < nowM + 45) });
+    if (slots.some(s => s.ok)) days.push({ d, i, iso: d.toISOString().slice(0, 10), rel: i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DN[d.getUTCDay()], day: d.getUTCDate(), mon: MN[d.getUTCMonth()], long: DN[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MN[d.getUTCMonth()], slots }); }
+  const SEAT = [['verandah', 'On the verandah', 'Open air, pillars and breeze', 'verandah2'], ['hall', 'Inside the hall', 'Under the rafters, fans on', 'inside'], ['any', 'Wherever is free', "We'll pick the best spot", 'corridor']];
+  const OCC = ['Just because', 'Birthday', 'Date night', 'Family lunch', 'Work session', 'Riders\' group'];
+  const CAP = ['Your table at the villa.', 'Bring everyone.', 'Breeze or rafters?', 'Any reason to celebrate?', 'Almost there.', 'Does this look right?'];
+  const b = { ref: 'VU-' + Math.random().toString(36).slice(2, 6).toUpperCase(), size: 2, day: days[0] };
+  if (qs.get('occasion') === 'riders') { b.occ = 'Riders\' group'; b.size = 6; }
+  const want = qs.get('time'); if (want) { for (const d of days) { const s = d.slots.find(x => x.label === want && x.ok); if (s) { b.day = d; b.slot = s; break; } } }
+  let step = 0; const N = 6;
+  const imgs = [...document.querySelectorAll('.side img')];
+  function go(n) { step = n; render(); scrollTo({ top: 0, behavior: 'smooth' }); }
+  const back = () => step ? '<button class="back" id="bk">← Back</button>' : '';
+  function render() {
+    $('prog').innerHTML = Array.from({ length: N - 1 }, (_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join('');
+    imgs.forEach((m, i) => m.classList.toggle('on', i === Math.min(step, 5))); $('cap').textContent = CAP[Math.min(step, 5)];
+    Q.className = ''; void Q.offsetWidth; Q.className = 'q';
+    if (step === 0) {
+      const d = b.day;
+      const grp = (n, f) => { const s = d.slots.filter(f); return s.length ? `<div class="lbl">${n}</div><div class="tms">${s.map(x => `<button class="tm" data-t="${x.t}" ${x.ok ? '' : 'disabled'} aria-pressed="${!!b.slot && b.day.iso === d.iso && b.slot.t === x.t}">${x.label}</button>`).join('')}</div>` : ''; };
+      Q.innerHTML = `<div class="eyebrow">Step 1 of 5</div><h1>When are you coming?</h1><div class="dates" role="group" aria-label="Day">${days.map(x => `<button class="dt" data-d="${x.iso}" aria-pressed="${x.iso === d.iso}">${x.rel}<b>${x.day}</b>${x.mon}</button>`).join('')}</div>
+        ${grp('Breakfast', x => x.t < 720)}${grp('Lunch & afternoon', x => x.t >= 720 && x.t < 1080)}${grp('Evening', x => x.t >= 1080)}
+        <p style="color:var(--muted);font-size:14px;margin-top:16px">Open daily, ${VU.hours}.</p>${b.slot ? '<div class="nav2"><button class="btn" id="nx">Continue with ' + b.slot.label + ' →</button></div>' : ''}`;
+      if (b.slot) $('nx').onclick = () => go(1);
+      Q.querySelectorAll('.dt').forEach(x => x.onclick = () => { b.day = days.find(y => y.iso === x.dataset.d); if (b.slot && !b.day.slots.find(s => s.t === b.slot.t && s.ok)) b.slot = null; render(); });
+      Q.querySelectorAll('.tm').forEach(x => x.onclick = () => { b.slot = b.day.slots.find(s => s.t === +x.dataset.t); go(1); });
+    } else if (step === 1) {
+      Q.innerHTML = `<div class="eyebrow">Step 2 of 5</div><h1>How many of you?</h1>
+        <div class="step"><button id="mi" aria-label="Fewer">−</button><output id="sz" aria-live="polite">${b.size}</output><button id="pl" aria-label="More">+</button></div>
+        <div class="chairs" id="ch" aria-hidden="true"></div>
+        <div class="chips">${[2, 4, 6, 10].map(n => `<button class="chip" data-n="${n}">${n}</button>`).join('')}</div>
+        <p id="big" style="color:var(--muted);font-size:14.5px;margin-top:14px"></p>
+        <div class="nav2"><button class="btn" id="nx">Continue →</button>${back()}</div>`;
+      const set = n => { b.size = Math.max(1, Math.min(40, n)); $('sz').textContent = b.size; $('ch').innerHTML = '<i></i>'.repeat(Math.min(b.size, 20)) + (b.size > 20 ? ' +' + (b.size - 20) : '');
+        $('big').textContent = b.size >= 10 ? 'Big group? Lovely. We\'ll call you to plan seating, maybe the whole verandah.' : ''; };
+      set(b.size); $('mi').onclick = () => set(b.size - 1); $('pl').onclick = () => set(b.size + 1);
+      Q.querySelectorAll('.chip').forEach(x => x.onclick = () => set(+x.dataset.n)); $('nx').onclick = () => go(2);
+    } else if (step === 2) {
+      Q.innerHTML = `<div class="eyebrow">Step 3 of 5</div><h1>Where would you like to sit?</h1><div class="cards">${SEAT.map(([k, t, s, im]) => `<button class="card" data-k="${k}" aria-pressed="${b.seat === k}"><img src="../img/${im}.jpg" alt=""><div><b>${t}</b><span>${s}</span></div></button>`).join('')}</div>
+        <p style="color:var(--muted);font-size:14px;margin-top:14px">We'll do our best. Seating is confirmed when we call back.</p><div class="nav2">${back()}</div>`;
+      Q.querySelectorAll('.card').forEach(x => x.onclick = () => { b.seat = x.dataset.k; go(3); });
+    } else if (step === 3) {
+      Q.innerHTML = `<div class="eyebrow">Step 4 of 5 · optional</div><h1>What's the occasion?</h1><div class="chips">${OCC.map(t => `<button class="chip" aria-pressed="${b.occ === t}">${t}</button>`).join('')}</div>
+        <div class="nav2"><button class="btn" id="nx">${b.occ ? 'Continue →' : 'Skip →'}</button>${back()}</div>`;
+      Q.querySelectorAll('.chip').forEach(x => x.onclick = () => { b.occ = x.textContent; go(4); }); $('nx').onclick = () => go(4);
+    } else if (step === 4) {
+      Q.innerHTML = `<div class="eyebrow">Step 5 of 5</div><h1>Whose name is the table under?</h1>
+        <div class="f"><label for="nm">Name</label><input id="nm" autocomplete="name" value="${esc(b.name || '')}"></div>
+        <div class="f"><label for="ph">Mobile number</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX" value="${esc(b.phone || '')}"></div>
+        <div class="f"><label for="nt">Anything we should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="nt" placeholder="${b.occ === 'Riders\' group' ? 'e.g. 8 bikes, riding in from Udupi' : 'e.g. a high chair, a cake, allergies'}" value="${esc(b.note || '')}"></div>
+        <div class="err" id="er" role="alert"></div><div class="nav2"><button class="btn" id="nx">Review →</button>${back()}</div>`;
+      const nm = $('nm'), ph = $('ph'); nm.focus();
+      const next = () => { const okN = nm.value.trim().length > 1, okP = /^(\+?91[\s-]?)?[6-9]\d{9}$/.test(ph.value.replace(/[\s-]/g, '')); nm.setAttribute('aria-invalid', !okN); ph.setAttribute('aria-invalid', !okP);
+        if (!okN || !okP) { $('er').textContent = !okN ? 'Please add a name for the table.' : 'Please check the 10-digit mobile number.'; (okN ? ph : nm).focus(); return; }
+        b.name = nm.value.trim(); b.phone = ph.value.trim(); b.note = $('nt').value.trim(); go(5); };
+      $('nx').onclick = next; Q.querySelectorAll('input').forEach(x => x.onkeydown = e => { if (e.key === 'Enter') next(); });
+    } else if (step === 5) {
+      const row = (k, v, s) => `<div><span>${k}</span><b>${esc(v)}<button data-s="${s}">Change</button></b></div>`;
+      Q.innerHTML = `<div class="eyebrow">Almost done</div><h1>Does this look right?</h1><div class="ticket">${row('When', b.day.long + ', ' + b.slot.label, 0)}${row('Guests', b.size + (b.size === 1 ? ' person' : ' people'), 1)}${row('Seating', SEAT.find(s => s[0] === b.seat)[1], 2)}${b.occ ? row('Occasion', b.occ, 3) : ''}${row('Name', b.name + ' · ' + b.phone, 4)}</div>
+        <div class="send"><a class="btn wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/${VU.whatsapp}?text=${encodeURIComponent(summary())}">Send on WhatsApp</a>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn dark" id="cl" href="tel:${VU.tel}" style="justify-content:center">Call to book</a><button class="btn ghost" id="cf" style="color:var(--tile);justify-content:center">Just confirm here</button></div></div>
+        <p style="color:var(--muted);font-size:14px;margin-top:14px">Prefer an app? You can also book on <a href="${VU.district}" target="_blank" rel="noopener">District</a>.</p><div class="nav2">${back()}</div>`;
+      Q.querySelectorAll('[data-s]').forEach(x => x.onclick = () => go(+x.dataset.s));
+      ['wa', 'cl', 'cf'].forEach(id => $(id).addEventListener('click', () => setTimeout(() => go(6), id === 'cf' ? 0 : 500)));
+    } else {
+      Q.innerHTML = `<div class="done"><svg viewBox="0 0 80 100" aria-hidden="true"><defs><linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#8a5a1c"/><stop offset=".45" stop-color="#f1c66d"/><stop offset="1" stop-color="#9a6522"/></linearGradient></defs><rect x="34" y="0" width="12" height="16" rx="5" fill="url(#br)"/><path d="M40 12c-16 0-24 12-24 30v22l-8 12h64l-8-12V42c0-18-8-30-24-30z" fill="url(#br)"/><rect x="6" y="74" width="68" height="8" rx="4" fill="#7a4b16"/><circle cx="40" cy="90" r="7" fill="url(#br)"/></svg>
+        <div class="eyebrow">Request sent · ${b.ref}</div><h1 style="margin-top:10px">See you at the villa, ${esc(b.name.split(' ')[0])}.</h1>
+        <p class="lead" style="margin:0 auto 24px">${b.day.long}, ${b.slot.label} · table for ${b.size}. We'll confirm on ${esc(b.phone)}.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" id="ics" download="villa-urwa-${b.ref}.ics">Add to calendar</a><a class="btn dark" href="${VU.maps}" target="_blank" rel="noopener">Directions</a><a class="btn ghost" style="color:var(--tile)" href="../menu/">Peek at the menu</a></div></div>`;
+      const st = Date.UTC(b.day.d.getUTCFullYear(), b.day.d.getUTCMonth(), b.day.d.getUTCDate(), Math.floor(b.slot.t / 60), b.slot.t % 60) - 330 * 60e3;
+      const f = t => new Date(t).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Navanta//VillaUrwa//EN', 'BEGIN:VEVENT', 'UID:' + b.ref + '@villaurwa', 'DTSTAMP:' + f(Date.now()), 'DTSTART:' + f(st), 'DTEND:' + f(st + 90 * 60e3), 'SUMMARY:Table at Villa Urwa (requested)', 'LOCATION:' + VU.address.replace(/,/g, '\\,'), 'DESCRIPTION:' + summary().replace(/\n/g, '\\n'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      $('ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+    }
+    const bk = $('bk'); if (bk) bk.onclick = () => go(step - 1);
+  }
+  function summary() { return ['Table request · Villa Urwa', 'When: ' + b.day.long + ', ' + b.slot.label, 'Guests: ' + b.size, 'Seating: ' + SEAT.find(s => s[0] === b.seat)[1], b.occ ? 'Occasion: ' + b.occ : '', 'Name: ' + b.name, 'Phone: ' + b.phone, b.note ? 'Note: ' + b.note : '', 'Ref: ' + b.ref].filter(Boolean).join('\n'); }
+  render();
+})();
+</script></body></html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visit & contact · Villa Urwa, Mangaluru</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.vg{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:#e8dcc9 url(../img/front.jpg) center/cover;position:relative}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.info{display:grid;gap:14px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.box h3{margin:4px 0 6px;font-size:22px}.box p{margin:0;color:var(--muted)}
+.hours{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}.hours div{text-align:center;border-radius:10px;padding:8px 0;background:#efe5d6;font-size:12.5px;font-weight:600;color:var(--muted)}.hours div.today{background:var(--teak);color:#fff}
+.copy{all:unset;cursor:pointer;color:var(--tile);font-weight:700;font-size:13.5px;margin-top:10px;display:inline-block}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.form{background:var(--teak);color:#f6efe3;border-radius:28px;padding:40px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+.form h2{color:#fff}.form p{color:#d8c6b2}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tp{all:unset;cursor:pointer;padding:9px 15px;border-radius:999px;border:1.5px solid #6b4a37;font-weight:600;font-size:14.5px;color:#e8d5bf}
+.tp[aria-pressed="true"]{background:#f4c784;border-color:#f4c784;color:var(--teak)}.tp:focus-visible{outline:3px solid #f4c784;outline-offset:2px}
+.fl{display:grid;gap:6px;margin-bottom:14px}.fl label{font-weight:600;font-size:14px;color:#e8d5bf}
+.fl input,.fl textarea{font:inherit;font-size:17px;background:#3a261a;border:1.5px solid #5a3e2e;border-radius:14px;padding:12px 15px;color:#fff;outline:none;resize:vertical}
+.fl input:focus,.fl textarea:focus{border-color:#f4c784}.fl input[aria-invalid="true"],.fl textarea[aria-invalid="true"]{border-color:#ff8a6a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#ffb39a;font-weight:600;font-size:14px;min-height:20px}
+.sent{display:none;text-align:center;padding:30px 0}.sent.on{display:block}.sent b{font-family:Fraunces,serif;font-size:32px;font-weight:400;color:#fff;display:block;margin:8px 0}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lk{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .25s,border-color .25s}.lk:hover{transform:translateY(-3px);border-color:var(--tile)}.lk b{font-family:Fraunces,serif;font-weight:500;font-size:21px}.lk span{color:var(--muted);font-size:14px}
+@media (max-width:900px){.vg,.form{grid-template-columns:minmax(0,1fr)}.form{padding:28px 22px}.two{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:1fr 1fr}.hours{grid-template-columns:repeat(7,minmax(0,1fr))}.hours div{font-size:11px}}
+</style></head><body data-light="1">
+<section class="phero"><div class="bgimg" style="background-image:url(../img/gate.jpg)"></div><div class="wrap"><div class="eyebrow" style="color:#f4c784">Visit &amp; contact</div><h1>Come find the<br>tiled roof.</h1><p>Off Urwa Market Road in Ladyhill, next to Garden Manor. Look for the white gate and the red Mangalore tiles.</p></div></section>
+<main>
+<section class="sec" style="padding-bottom:60px"><div class="wrap vg">
+  <div class="map reveal"><iframe title="Map showing Villa Urwa, Ladyhill, Mangaluru" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Villa+Urwa+Cafe+%26+Lounge,+Urwa+Market+Road,+Ladyhill,+Mangaluru&output=embed"></iframe></div>
+  <div class="info">
+    <div class="box reveal"><div class="eyebrow">Address</div><h3>Villa Urwa · Cafe &amp; Lounge</h3><p id="ad"></p><button class="copy" id="cp">Copy address</button>
+      <div class="row"><a class="btn" id="dir" target="_blank" rel="noopener">Get directions</a><a class="btn dark" id="call">Call us</a></div></div>
+    <div class="box reveal"><div class="eyebrow">Open every day</div><h3 id="hr"></h3><p id="now"></p><div class="hours" id="days"></div></div>
+  </div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="form reveal">
+  <div><div class="eyebrow" style="color:#f4c784">Write to us</div><h2 class="h2">Planning something?</h2><p>Birthdays, ride meets, a quiet work offsite on the verandah, or just feedback. Tell us, and we'll reply on WhatsApp.</p>
+    <p style="margin-top:22px">Or call <a id="tel2" style="color:#f4c784;font-weight:600"></a></p></div>
+  <div><div id="fm">
+    <div class="topics" role="group" aria-label="Topic" id="tps"></div>
+    <div class="two"><div class="fl"><label for="n">Your name</label><input id="n" autocomplete="name"></div><div class="fl"><label for="p">Mobile number</label><input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX"></div></div>
+    <div class="fl"><label for="m">Message</label><textarea id="m" rows="4" placeholder="Tell us a little about it"></textarea></div>
+    <div class="err" id="er" role="alert"></div>
+    <div class="row"><button class="btn wa" id="go">Send on WhatsApp</button><a class="btn ghost" id="em" style="display:none">Send by email</a></div></div>
+    <div class="sent" id="sent" role="status"><div style="font-size:44px">🔔</div><b>Message ready to send.</b><p>Finish sending it in WhatsApp. We usually reply during opening hours.</p><button class="btn ghost" id="again">Write another</button></div></div>
+</div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="eyebrow">Find us online</div><h2 class="h2" style="margin-bottom:24px">Order in, book ahead, say hi.</h2>
+  <div class="links"><a class="lk" id="l1" target="_blank" rel="noopener"><b>Zomato</b><span>Delivery to your door</span></a><a class="lk" id="l2" target="_blank" rel="noopener"><b>District</b><span>Book a table in the app</span></a><a class="lk" id="l3" target="_blank" rel="noopener"><b>Instagram</b><span>@villaurwamangalore</span></a><a class="lk" id="l4" target="_blank" rel="noopener"><b>Google</b><span>4.0 ★ · 267 reviews</span></a></div></div></section>
+</main>
+<script src="../site.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  $('ad').textContent = VU.address; $('dir').href = VU.maps; $('call').href = 'tel:' + VU.tel; $('call').textContent = 'Call ' + VU.phone; $('tel2').href = 'tel:' + VU.tel; $('tel2').textContent = VU.phone;
+  $('hr').textContent = VU.hours; const s = VU.status(); $('now').textContent = s.text + '.';
+  const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], td = (new Date(Date.now() + 330 * 60e3).getUTCDay() + 6) % 7;
+  $('days').innerHTML = DN.map((d, i) => `<div class="${i === td ? 'today' : ''}">${d}</div>`).join('');
+  $('cp').onclick = () => navigator.clipboard && navigator.clipboard.writeText(VU.address).then(() => { $('cp').textContent = 'Copied ✓'; setTimeout(() => $('cp').textContent = 'Copy address', 1800); });
+  [['l1', VU.zomato], ['l2', VU.district], ['l3', VU.instagram], ['l4', VU.maps]].forEach(([i, u]) => $(i).href = u);
+  const T = ['Group booking', 'Birthday or party', 'Riders\' meet', 'Takeaway order', 'Feedback', 'Something else']; let topic = T[0];
+  $('tps').innerHTML = T.map(t => `<button class="tp" aria-pressed="${t === topic}">${t}</button>`).join('');
+  $('tps').querySelectorAll('.tp').forEach(b => b.onclick = () => { topic = b.textContent; $('tps').querySelectorAll('.tp').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  const text = () => `Hello Villa Urwa!\nTopic: ${topic}\nName: ${$('n').value.trim()}\nPhone: ${$('p').value.trim()}\n\n${$('m').value.trim()}`;
+  function check() { const okN = $('n').value.trim().length > 1, okP = /^(\+?91[\s-]?)?[6-9]\d{9}$/.test($('p').value.replace(/[\s-]/g, '')), okM = $('m').value.trim().length > 3;
+    $('n').setAttribute('aria-invalid', !okN); $('p').setAttribute('aria-invalid', !okP); $('m').setAttribute('aria-invalid', !okM);
+    $('er').textContent = !okN ? 'Please add your name.' : !okP ? 'Please check the 10-digit mobile number.' : !okM ? 'Please write a short message.' : ''; return okN && okP && okM; }
+  if (VU.email) { $('em').style.display = ''; $('em').onclick = e => { if (!check()) { e.preventDefault(); return; } $('em').href = 'mailto:' + VU.email + '?subject=' + encodeURIComponent(topic + ' · Villa Urwa') + '&body=' + encodeURIComponent(text()); }; }
+  $('go').onclick = () => { if (!check()) return; window.open('https://wa.me/' + VU.whatsapp + '?text=' + encodeURIComponent(text()), '_blank', 'noopener'); $('fm').style.display = 'none'; $('sent').classList.add('on'); };
+  $('again').onclick = () => { $('m').value = ''; $('fm').style.display = ''; $('sent').classList.remove('on'); };
+})();
+</script></body></html>

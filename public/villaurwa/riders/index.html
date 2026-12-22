@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riders' corner · Villa Urwa, Mangaluru</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+body{background:#1c120c;color:#efe2d0}
+.rh{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.rh .ph{position:absolute;inset:0;background:url(../img/bike-night.jpg) center/cover;filter:saturate(.85)}
+.rh:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,12,8,.95) 0%,rgba(20,12,8,.5) 60%,rgba(20,12,8,.2))}
+.rh .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;width:100%;padding-top:80px}
+.rh h1{font-size:clamp(50px,7vw,100px);line-height:.95;margin:12px 0 18px;font-weight:400}.rh h1 em{color:#f4c784}
+.rh p{color:#d8c6b2;font-size:18px;max-width:480px}
+.bike{position:relative;max-width:520px;width:100%;margin-left:auto;cursor:pointer;border:1px solid rgba(244,199,132,.25);border-radius:28px;padding:30px 26px 18px;color:inherit;background:rgba(20,12,8,.78);backdrop-filter:blur(6px)}
+.bike svg{width:100%;overflow:visible}
+.bike.run svg .body{animation:idle .09s infinite alternate}@keyframes idle{to{transform:translateY(1.4px)}}
+.bike .lamp{transition:opacity .4s}.bike .beam{opacity:0;transition:opacity .6s}.bike.run .beam{opacity:.55}
+.puff{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(220,210,200,.5);filter:blur(5px);pointer-events:none;animation:puff 1.4s ease-out forwards}
+@keyframes puff{from{opacity:.8;transform:translate(0,0) scale(.4)}to{opacity:0;transform:translate(-90px,-40px) scale(2.6)}}
+.kick{display:block;margin:14px auto 0;font:700 13px "DM Sans";letter-spacing:.2em;color:#f4c784;text-align:center}
+.bike.run .kick{color:#7fe08f}
+.msg{min-height:30px;font-family:Fraunces,serif;font-style:italic;font-size:22px;color:#f4c784;text-align:center;margin-top:6px}
+.leg{background:#241710}.cols{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.leg .shelf{border-radius:200px 200px 8px 8px;aspect-ratio:3/4;object-fit:cover;width:100%;max-width:430px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.facts div{border-top:2px solid #f4c784;padding-top:12px}.facts b{font-family:Fraunces,serif;font-weight:500;font-size:30px;display:block;color:#fff}.facts span{font-size:14px;color:#bfa992}
+.routes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.rt{background:#2b1c13;border:1px solid #4a3326;border-radius:18px;padding:22px;transition:transform .3s,border-color .3s}.rt:hover{transform:translateY(-4px);border-color:#f4c784}
+.rt .k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f4c784}.rt h3{margin:8px 0 6px;font-size:24px;color:#fff}.rt p{margin:0;color:#bfa992;font-size:15px}
+.road{height:6px;background:repeating-linear-gradient(90deg,#f4c784 0 40px,transparent 40px 70px);opacity:.5;animation:road 1.2s linear infinite;background-size:70px 6px}@keyframes road{to{background-position:-70px 0}}
+.code{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.code div{background:#2b1c13;border-radius:18px;padding:24px}.code i{font-style:normal;font-size:28px}.code h3{color:#fff;margin:8px 0 4px;font-size:21px}.code p{margin:0;color:#bfa992;font-size:15px}
+.wall{text-align:center;padding:100px 0;background:url(../img/night.jpg) center/cover;position:relative}.wall:before{content:"";position:absolute;inset:0;background:rgba(20,12,8,.78)}.wall .wrap{position:relative}
+@media (max-width:900px){.rh .wrap,.cols{grid-template-columns:minmax(0,1fr)}.routes,.code,.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bike{margin:0 auto;max-width:380px}.code{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<main>
+<section class="rh"><div class="ph"></div><div class="wrap">
+  <div><div class="eyebrow" style="color:#f4c784">Riders' corner</div><h1>Two strokes.<br><em>One table.</em></h1>
+    <p>Our host rides with Mangalore's vintage Jawa and Yezdi crowd. So if you arrive in a cloud of blue smoke and a ring-ding-ding, you're among friends.</p>
+    <p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="../reserve/?occasion=riders">Book for your ride group</a><a class="btn ghost" href="#routes">Ride-outs from here</a></p></div>
+  <button class="bike" id="bike" aria-label="Kick-start the motorcycle">
+    <svg viewBox="0 0 520 300" aria-hidden="true">
+      <defs><radialGradient id="bm" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient></defs>
+      <path class="beam" d="M452 128 L700 60 L700 220 Z" fill="url(#bm)"/>
+      <g class="body">
+        <g fill="none" stroke="#efe2d0" stroke-width="7"><circle cx="110" cy="220" r="62"/><circle cx="410" cy="220" r="62"/></g>
+        <g stroke="#6d5848" stroke-width="2"><circle cx="110" cy="220" r="50" fill="none"/><circle cx="410" cy="220" r="50" fill="none"/></g>
+        <circle cx="110" cy="220" r="10" fill="#c3923a"/><circle cx="410" cy="220" r="10" fill="#c3923a"/>
+        <path d="M110 220 L190 150 L300 150 L340 220 Z" fill="none" stroke="#3a2a20" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M300 150 L410 220" stroke="#3a2a20" stroke-width="10"/><path d="M390 110 L440 210" stroke="#cfc2b0" stroke-width="9" stroke-linecap="round"/>
+        <rect x="205" y="160" width="80" height="56" rx="10" fill="#4a3a2f"/><g stroke="#7a6a5e" stroke-width="3"><path d="M212 172h66M212 184h66M212 196h66M212 208h66"/></g>
+        <path d="M190 112 Q240 86 300 104 L304 140 Q244 150 186 140 Z" fill="#8e1c1c"/><path d="M204 116 Q244 100 286 112" stroke="#f4c784" stroke-width="3" fill="none"/>
+        <path d="M120 118 Q150 104 190 116 L186 136 Q150 132 118 136 Z" fill="#2a1d16"/>
+        <path d="M240 228 Q300 240 360 232 L470 238" stroke="#cfc2b0" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M240 240 Q300 254 360 246 L470 254" stroke="#cfc2b0" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M60 170 Q90 150 140 156" stroke="#8e1c1c" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M380 96 L430 92" stroke="#cfc2b0" stroke-width="6" stroke-linecap="round"/><circle class="lamp" cx="446" cy="124" r="18" fill="#cfc2b0"/><circle cx="452" cy="124" r="11" fill="#ffe9b0" id="lamp" opacity=".35"/>
+      </g>
+      <path id="lever" d="M262 216 L232 262" stroke="#c3923a" stroke-width="7" stroke-linecap="round" style="transform-origin:262px 216px;transition:transform .25s"/>
+    </svg>
+    <span class="kick" id="kl">TAP TO KICK-START ↻</span><div class="msg" id="msg" aria-live="polite"></div>
+  </button>
+</div></section>
+<div class="road" aria-hidden="true"></div>
+<section class="sec leg"><div class="wrap cols">
+  <img class="shelf reveal" src="../img/shelf.jpg" alt="A shelf at Villa Urwa with model motorcycles and old bicycles" loading="lazy">
+  <div class="reveal"><div class="eyebrow" style="color:#f4c784">A Karnataka legend</div><h2 class="h2" style="color:#fff">Built in Mysuru.<br>Ridden everywhere.</h2>
+    <p style="color:#d8c6b2;font-size:18px">From the 1960s to the 1990s, Jawa and Yezdi motorcycles rolled out of Mysuru and onto every coastal road and ghat in the state. Two-stroke, kick-start, impossible to mistake for anything else. Today, the people who keep them running are a family of their own, and that family meets for coffee.</p>
+    <p style="color:#bfa992;margin:0">Look closely and you'll find little machines on our shelves too.</p>
+    <div class="facts"><div><b>Mysuru</b><span>where they were made</span></div><div><b>2-stroke</b><span>that unmistakable ring-ding</span></div><div><b>Kick</b><span>no button, all heart</span></div></div></div>
+</div></section>
+<section class="sec" id="routes"><div class="wrap">
+  <div class="eyebrow" style="color:#f4c784">Ride-outs from the villa</div><h2 class="h2" style="color:#fff">Fuel up here. Then go.</h2>
+  <p style="color:#d8c6b2;max-width:600px">A few favourite directions from Ladyhill. Start with a Kochi Kawah, end with a story.</p>
+  <div class="routes">
+    <div class="rt reveal"><div class="k">Short spin</div><h3>Panambur Beach</h3><p>North along the coast road. Sea breeze and back before your coffee cools.</p></div>
+    <div class="rt reveal"><div class="k">Short spin</div><h3>Ullal &amp; Someshwara</h3><p>South over the Netravati bridge to the rocks and the sunset.</p></div>
+    <div class="rt reveal"><div class="k">Half day</div><h3>Sasihithlu</h3><p>Where the river meets the sea. Quiet roads, wide sand.</p></div>
+    <div class="rt reveal"><div class="k">Full day</div><h3>The Ghats</h3><p>Charmadi or Kudremukh for the hairpins, mist and coffee country.</p></div>
+  </div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow" style="color:#f4c784">Riders' table</div><h2 class="h2" style="color:#fff">How we host a ride group.</h2>
+  <div class="code">
+    <div class="reveal"><i>📅</i><h3>Tell us you're coming</h3><p>Book a group table with "Riders' group" and how many bikes. We'll set it up.</p></div>
+    <div class="reveal"><i>☕</i><h3>Breakfast before the ride</h3><p>English breakfast and a strong Kawah from 9:30 am, every day.</p></div>
+    <div class="reveal"><i>📸</i><h3>Share the ride</h3><p>Send us your group photo. The best ones make it onto our wall.</p></div>
+  </div>
+</div></section>
+<section class="wall"><div class="wrap"><div class="eyebrow" style="color:#f4c784">The wall</div><h2 class="h2" style="color:#fff">Rode in with a story?</h2>
+  <p style="color:#d8c6b2;max-width:520px;margin:0 auto 26px">Send us a photo of your machine parked outside. We'll share our favourites on Instagram.</p>
+  <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn wa" id="wall" target="_blank" rel="noopener">Send your photo on WhatsApp</a><a class="btn ghost" id="ig" target="_blank" rel="noopener">Follow on Instagram</a></p></div></section>
+</main>
+<script src="../site.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id), bike = $('bike'); let ac, run = false, node;
+  $('wall').href = 'https://wa.me/' + VU.whatsapp + '?text=' + encodeURIComponent('Hi Villa Urwa! Here is our ride photo 🏍️'); $('ig').href = VU.instagram;
+  function sound(on) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (!on) { if (node) { node.g.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => node.o.stop(), 800); node = null; } return; }
+    const o = ac.createOscillator(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain(), f = ac.createBiquadFilter();
+    o.type = 'sawtooth'; o.frequency.value = 52; f.type = 'lowpass'; f.frequency.value = 600; lfo.type = 'square'; lfo.frequency.value = 9; lg.gain.value = .5;
+    lfo.connect(lg).connect(g.gain); o.connect(f).connect(g).connect(ac.destination); g.gain.value = 0; g.gain.setTargetAtTime(.12, ac.currentTime, .05);
+    o.frequency.setValueAtTime(30, ac.currentTime); o.frequency.exponentialRampToValueAtTime(70, ac.currentTime + .35); o.frequency.exponentialRampToValueAtTime(52, ac.currentTime + .9);
+    o.start(); lfo.start(); node = { o, g }; } catch (e) {} }
+  let puffT;
+  bike.onclick = () => { const lv = $('lever'); lv.style.transform = 'rotate(48deg)'; setTimeout(() => lv.style.transform = '', 260);
+    run = !run; bike.classList.toggle('run', run); $('lamp').setAttribute('opacity', run ? 1 : .35); sound(run);
+    $('kl').textContent = run ? 'RUNNING · TAP TO SWITCH OFF' : 'TAP TO KICK-START ↻'; $('msg').textContent = run ? 'Welcome, rider. The kettle\'s on.' : '';
+    clearInterval(puffT); if (run && !matchMedia('(prefers-reduced-motion: reduce)').matches) puffT = setInterval(() => { const p = document.createElement('span'); p.className = 'puff'; p.style.left = '42%'; p.style.top = '78%'; bike.appendChild(p); setTimeout(() => p.remove(), 1400); }, 320); };
+})();
+</script></body></html>

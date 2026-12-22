@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu · Villa Urwa, Mangaluru</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.bar{position:sticky;top:74px;z-index:20;background:rgba(246,239,227,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:14px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.cats{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;color:var(--muted)}.cats a.on{background:var(--teak);color:#fff}
+.tools{display:flex;gap:10px;align-items:center}
+.srch{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 16px;width:200px;outline:none}.srch:focus{border-color:var(--tile)}
+.vtog{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;user-select:none}
+.vtog input{appearance:none;width:42px;height:24px;border-radius:24px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;margin:0}
+.vtog input:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.vtog input:checked{background:#3d7a2a}.vtog input:checked:after{transform:translateX(18px)}
+.grp{padding:56px 0 10px;scroll-margin-top:150px}.grp h2{font-size:38px;margin:0 0 6px}.grp>p{color:var(--muted);margin:0 0 20px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.it{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:baseline;padding:16px 0;border-bottom:1px dashed var(--line);cursor:pointer;border-radius:4px;transition:background .2s}
+.it:hover{background:rgba(255,255,255,.5)}
+.dot{width:14px;height:14px;border:1.5px solid;display:grid;place-items:center;border-radius:3px;transform:translateY(2px)}.dot:after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.dot.v{color:#3d7a2a}.dot.n{color:#a3341a}.dot.e{color:#c08a1c}
+.it h3{font-family:Fraunces,serif;font-size:20px;margin:0;font-weight:500}.it .pr{font-weight:600;color:var(--tile);white-space:nowrap}
+.it p{grid-column:2/4;margin:0;color:var(--muted);font-size:14.5px}
+.it .add{grid-column:2/4;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;opacity:0;transition:opacity .2s}.it:hover .add,.it:focus .add{opacity:1}
+.it.in .add{opacity:1;color:var(--areca)}
+.it.hide{display:none}
+.feature{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 10px}.feature img{aspect-ratio:1;object-fit:cover;border-radius:6px;width:100%}
+.tray{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--teak);color:#f6efe3;border-radius:20px;padding:14px 16px 14px 20px;display:flex;gap:16px;align-items:center;box-shadow:0 20px 40px -12px rgba(0,0,0,.45);transform:translateY(160%);transition:transform .45s cubic-bezier(.3,1.3,.5,1);max-width:calc(100% - 40px)}
+.tray.on{transform:none}.tray b{font-family:Fraunces,serif;font-size:22px;font-weight:500}.tray small{display:block;color:#cdb8a2}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(20,12,8,.6);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}.sheet .in{background:var(--paper);width:min(520px,100%);border-radius:24px 24px 0 0;padding:26px 24px 30px;max-height:80vh;overflow:auto}
+.sheet li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.q{display:inline-flex;align-items:center;gap:6px}.q button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);text-align:center;font-weight:700}
+.empty{display:none;padding:50px 0;text-align:center;color:var(--muted)}
+@media (max-width:860px){.items{grid-template-columns:minmax(0,1fr)}.srch{width:100%}.tools{width:100%;justify-content:space-between}.feature{grid-template-columns:1fr 1fr}.it .add{opacity:1}}
+</style></head><body data-light="1">
+<section class="phero"><div class="bgimg" style="background-image:url(../img/flatlay.jpg)"></div><div class="wrap"><div class="eyebrow" style="color:#f4c784">The menu</div><h1>Ring the bell.<br>Order slowly.</h1><p>Ghee roast with a twist, sourdough and house drinks. Tap dishes to add them to your table list, then show it when you ring.</p></div></section>
+<div class="bar"><div class="wrap"><nav class="cats" id="cats" aria-label="Menu sections"></nav><div class="tools"><input class="srch" id="q" type="search" placeholder="Search: matcha, ghee roast…" aria-label="Search the menu"><label class="vtog"><input type="checkbox" id="veg"> Veg only</label></div></div></div>
+<main class="wrap" id="menu"></main>
+<div class="wrap"><p class="empty" id="empty">Nothing matches that. Try "coffee" or "paneer".</p>
+<p style="color:var(--muted);font-size:14px;padding:40px 0 120px">Prices from the café's menu card. ⚠ Please confirm current prices and taxes at the counter. <span class="dot v" style="display:inline-grid"></span> veg · <span class="dot e" style="display:inline-grid"></span> egg · <span class="dot n" style="display:inline-grid"></span> non-veg</p></div>
+<div class="tray" id="tray" role="status"><div><b id="tc">0 items</b><small id="tt"></small></div><button class="btn" id="open">View list</button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Your table list"><div class="in"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:28px">Your table list</h2><button class="btn ghost" style="color:var(--ink);padding:8px 14px" id="close">Close</button></div>
+<p style="color:var(--muted);font-size:14px;margin:6px 0 10px">Ring the bell and show this to us, or send it ahead for takeaway.</p><ul id="list" style="list-style:none;padding:0;margin:0"></ul>
+<div style="display:flex;justify-content:space-between;font-weight:700;margin:16px 0"><span>Estimated total</span><span id="tot"></span></div>
+<div style="display:grid;gap:8px"><a class="btn wa" id="send" target="_blank" rel="noopener" style="justify-content:center">Send for takeaway on WhatsApp</a><a class="btn dark" href="../reserve/" style="justify-content:center">Reserve a table</a></div></div></div>
+<script src="../site.js"></script>
+<script>
+(function () {
+  // v = veg, e = egg, n = non-veg. Prices from the café menu card and Zomato.
+  const M = [
+    { id: 'breakfast', t: 'Breakfast', d: 'Served all day, as long as the kettle is on.', img: ['breakfast', 'english', 'pancakes', 'sourdough'], i: [
+      ['English breakfast, non-veg', 360, 'n', 'Sausages, scrambled eggs, toast, salad and wafers'], ['English breakfast, veg', 320, 'v', 'Salt and pepper mushrooms, cereal, toast, salad and wafers'],
+      ['Irani omelette', 300, 'e', 'Eggs slow-cooked with the house masala blend, served with toast'], ['Chicken & cheese omelette', 220, 'n', ''], ['Mushroom & cheese omelette', 220, 'e', '']] },
+    { id: 'ghee', t: 'Ghee roast, with a twist', d: 'Mangalore\'s red ghee roast masala, in café classics.', img: ['burger-garden', 'burger', 'gheeroast', 'momos'], i: [
+      ['Paneer Mangalorean ghee roast burger', 240, 'v', ''], ['Chicken Mangalorean ghee roast burger', 240, 'n', ''], ['Ghee roast momos, chicken', 240, 'n', '']] },
+    { id: 'sandwich', t: 'Sandwiches & wraps', d: 'Grilled, pressed and wrapped.', i: [
+      ['Bombay masala toast, chicken', 250, 'n', 'Street-style Bombay masala sandwich with a continental twist'], ['Ploughman\'s grilled paneer', 250, 'v', ''],
+      ['Thousand Island chicken sandwich', 220, 'n', ''], ['Paneer masala sandwich', 220, 'v', ''], ['Mushrooms & cheese sandwich', 200, 'v', ''], ['Vegetable & cheese sandwich', 180, 'v', ''],
+      ['3 spice chicken pita wrap', 200, 'n', ''], ['Juicy paneer pita wrap', 200, 'v', ''], ['Scrambled egg pita wrap', 200, 'e', '']] },
+    { id: 'pasta', t: 'Pasta & bites', d: 'Comfort food for a long afternoon.', img: ['pasta', 'pizza', 'sandwich', 'pizza-hand'], i: [
+      ['Macaroni & cheese', 250, 'v', 'Regular. With chicken ₹280'], ['Creamy butter garlic pasta', 280, 'v', 'Mushroom. With chicken ₹300'], ['Tangy marinara pasta', 280, 'v', 'Mushroom. With chicken ₹300'],
+      ['Sweet potato fries', 200, 'v', 'Salted']] },
+    { id: 'dessert', t: 'Desserts', d: 'Save room. Really.', img: ['tiramisu', 'tiramisu-lime', 'cookies', 'lava'], i: [
+      ['Tiramisu', 250, 'v', 'Coffee-soaked cake layers with coffee mousse'], ['Walnut brownie', 150, 'v', 'Homemade, with walnuts']] },
+    { id: 'hot', t: 'Hot drinks', d: 'Filter coffee, chai and a few house specials.', img: ['cappuccino', 'chai', 'menu-bev', 'cabinet'], i: [
+      ['Kochi Kawah', 150, 'v', 'Our in-house spice mix, black tea and jaggery'], ['Pistachio hot chocolate', 200, 'v', 'House-made pistachio butter, 55% dark sugar-free chocolate, milk'], ['Hazelnut hot chocolate', 200, 'v', 'Hazelnut, 55% dark sugar-free chocolate, milk'],
+      ['Hazelnut hot matcha', 150, 'v', 'Rose infusion, matcha, milk'], ['Vanilla hot matcha', 200, 'v', 'Vanilla, matcha, milk'], ['Hibiscus herbal tea', 150, 'v', 'Hibiscus petals, mint, lemon'], ['Bluepea herbal tea', 130, 'v', 'Bluepea flowers, lemon, mint'],
+      ['Masala chai', 100, 'v', 'Rich spiced tea with milk'], ['Adrak wali chai', 100, 'v', 'Milk tea with crushed dried ginger'], ['Hazelnut filter coffee', 150, 'v', ''], ['Cinnamon filter coffee', 150, 'v', 'Fresh-ground cinnamon'], ['Vanilla filter coffee', 150, 'v', '']] },
+    { id: 'cold', t: 'Cold drinks', d: 'Coolers for a coastal afternoon.', img: ['lime', 'matcha', 'hibiscus', 'iced'], i: [
+      ['Kokum mint cooler', 240, 'v', 'Kokum, sparkling water, house mint syrup'], ['Iced Milo dinosaur', 280, 'v', 'Creamy Milo, topped with a heap of Milo powder'], ['Iced Milo coffee', 280, 'v', 'Milo and bold coffee'],
+      ['Tiramisu iced coffee', 280, 'v', 'Think tiramisu, but drinkable'], ['Iced hazelnut coffee', 270, 'v', 'Hazelnut iced filter coffee'], ['Iced vanilla coffee', 270, 'v', 'Vanilla iced filter coffee'], ['Iced vanilla matcha', 280, 'v', ''],
+      ['Hibiscus iced tea', 240, 'v', 'With mint and a dash of lemon'], ['Bluepea iced tea', 240, 'v', 'With mint and a dash of lemon'], ['Lemon iced tea', 240, 'v', ''], ['Lemon mint cooler', 200, 'v', ''], ['Ginger lemon cooler', 200, 'v', 'House ginger syrup']] },
+  ];
+  const $ = id => document.getElementById(id), tray = {};
+  $('cats').innerHTML = M.map(g => `<a href="#${g.id}" data-c="${g.id}">${g.t.split(',')[0]}</a>`).join('');
+  $('menu').innerHTML = M.map(g => `<section class="grp" id="${g.id}"><h2>${g.t}</h2><p>${g.d}</p>${g.img ? `<div class="feature">${g.img.map(x => `<img src="../img/${x}.jpg" alt="" loading="lazy">`).join('')}</div>` : ''}
+    <div class="items">${g.i.map(([n, p, k, d]) => `<div class="it" tabindex="0" role="button" data-n="${n}" data-p="${p}" data-k="${k}"><span class="dot ${k}" aria-label="${{ v: 'veg', e: 'egg', n: 'non-veg' }[k]}"></span><h3>${n}</h3><span class="pr">₹${p}</span>${d ? `<p>${d}</p>` : ''}<span class="add">+ ADD TO MY LIST</span></div>`).join('')}</div></section>`).join('');
+  // filters
+  function filter() { const q = $('q').value.trim().toLowerCase(), veg = $('veg').checked; let any = 0;
+    document.querySelectorAll('.grp').forEach(g => { let n = 0; g.querySelectorAll('.it').forEach(it => { const ok = (!q || it.textContent.toLowerCase().includes(q)) && (!veg || it.dataset.k === 'v'); it.classList.toggle('hide', !ok); n += ok; }); g.style.display = n ? '' : 'none'; any += n; });
+    $('empty').style.display = any ? 'none' : 'block'; }
+  $('q').oninput = filter; $('veg').onchange = filter;
+  // highlight the section in view
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('.cats a').forEach(a => a.classList.toggle('on', a.dataset.c === e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.grp').forEach(g => io.observe(g));
+  // table list
+  function paint() { const ks = Object.keys(tray), n = ks.reduce((a, k) => a + tray[k].q, 0), tot = ks.reduce((a, k) => a + tray[k].q * tray[k].p, 0);
+    $('tray').classList.toggle('on', n > 0); $('tc').textContent = n + (n === 1 ? ' item' : ' items'); $('tt').textContent = '≈ ₹' + tot + ' before taxes'; $('tot').textContent = '₹' + tot;
+    document.querySelectorAll('.it').forEach(it => { const x = tray[it.dataset.n]; it.classList.toggle('in', !!x); it.querySelector('.add').textContent = x ? '✓ ' + x.q + ' ON YOUR LIST' : '+ ADD TO MY LIST'; });
+    $('list').innerHTML = ks.map(k => `<li><span>${k}</span><span class="q"><button data-d="${k}" aria-label="Less">−</button>${tray[k].q}<button data-a="${k}" aria-label="More">+</button><b style="min-width:56px;text-align:right">₹${tray[k].q * tray[k].p}</b></span></li>`).join('');
+    $('list').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { tray[b.dataset.a].q++; paint(); });
+    $('list').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { if (!--tray[b.dataset.d].q) delete tray[b.dataset.d]; paint(); if (!Object.keys(tray).length) $('sheet').classList.remove('on'); });
+    $('send').href = 'https://wa.me/' + VU.whatsapp + '?text=' + encodeURIComponent('Hello Villa Urwa! I would like to order for takeaway:\n' + ks.map(k => '• ' + tray[k].q + ' × ' + k).join('\n') + '\n\nName:\nPickup time:'); }
+  document.querySelectorAll('.it').forEach(it => { const add = () => { const k = it.dataset.n; tray[k] = tray[k] || { q: 0, p: +it.dataset.p }; tray[k].q++; paint(); };
+    it.onclick = add; it.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); add(); } }; });
+  $('open').onclick = () => $('sheet').classList.add('on'); $('close').onclick = () => $('sheet').classList.remove('on');
+  $('sheet').onclick = e => { if (e.target.id === 'sheet') $('sheet').classList.remove('on'); };
+})();
+</script></body></html>
