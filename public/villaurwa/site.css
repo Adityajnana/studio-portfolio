@@ -14,12 +14,13 @@ img{display:block;max-width:100%}a{color:inherit}
 .logo b{font-family:Fraunces,serif;font-weight:600;font-size:25px;letter-spacing:.01em}.logo small{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.8;margin-top:4px}
 .nav{display:flex;gap:26px;align-items:center}.nav a{text-decoration:none;font-weight:500;font-size:15px;position:relative;padding:4px 0}
 .nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--brass);transition:right .3s}.nav a:hover:after,.nav a[aria-current]:after{right:0}
+.nav a.btn{padding:11px 22px;line-height:1.2}.nav a.btn:after{display:none}
 .btn{display:inline-flex;align-items:center;gap:9px;background:var(--tile);color:#fff;text-decoration:none;font-weight:600;font-size:15.5px;border:0;border-radius:999px;padding:13px 24px;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s;white-space:nowrap}
 .btn:hover{background:var(--tile-d);transform:translateY(-1px)}.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}.btn.ghost:hover{background:rgba(255,255,255,.12)}
 .btn.dark{background:var(--teak)}.btn.wa{background:#1f8b4c}.btn.wa:hover{background:#18703d}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 .burger{display:none;background:none;border:0;color:inherit;font-size:26px;cursor:pointer;padding:6px}
-@media (max-width:900px){.nav{display:none;position:fixed;inset:74px 0 auto;background:var(--lime);color:var(--ink);flex-direction:column;align-items:stretch;padding:14px 24px 26px;gap:4px;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}.nav.open{display:flex}.nav a{padding:12px 0;font-size:18px;border-bottom:1px solid var(--line)}.burger{display:block}.hd .cta-top{display:none}}
+@media (max-width:900px){.nav{display:none;position:fixed;inset:74px 0 auto;background:var(--lime);color:var(--ink);flex-direction:column;align-items:stretch;padding:14px 24px 26px;gap:4px;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}.nav.open{display:flex}.nav a{padding:12px 0;font-size:18px;border-bottom:1px solid var(--line)}.nav a.btn{padding:14px 22px;border-bottom:0}.burger{display:block}.hd .cta-top{display:none}}
 /* tile divider: scalloped Mangalore roof tiles */
 .tiles{height:26px;background:radial-gradient(circle at 13px -4px,transparent 15px,var(--tile) 16px) 0 0/26px 26px repeat-x;opacity:.9}
 .tiles.teak{background:radial-gradient(circle at 13px -4px,transparent 15px,var(--teak) 16px) 0 0/26px 26px repeat-x}

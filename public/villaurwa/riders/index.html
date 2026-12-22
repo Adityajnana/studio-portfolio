@@ -18,7 +18,7 @@ body{background:#1c120c;color:#efe2d0}
 .puff{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(220,210,200,.5);filter:blur(5px);pointer-events:none;animation:puff 1.4s ease-out forwards}
 @keyframes puff{from{opacity:.8;transform:translate(0,0) scale(.4)}to{opacity:0;transform:translate(-90px,-40px) scale(2.6)}}
 .kick{display:block;margin:14px auto 0;font:700 13px "DM Sans";letter-spacing:.2em;color:#f4c784;text-align:center}
-.bike.run .kick{color:#7fe08f}
+.bike.run .kick{color:#fff}.kick .off{display:inline-block;background:#b4532a;color:#fff;border-radius:999px;padding:9px 18px;letter-spacing:.16em}.bike:hover .kick .off{background:#8e3b1b}
 .msg{min-height:30px;font-family:Fraunces,serif;font-style:italic;font-size:22px;color:#f4c784;text-align:center;margin-top:6px}
 .leg{background:#241710}.cols{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .leg .shelf{border-radius:200px 200px 8px 8px;aspect-ratio:3/4;object-fit:cover;width:100%;max-width:430px}
@@ -94,17 +94,22 @@ body{background:#1c120c;color:#efe2d0}
 (function () {
   const $ = id => document.getElementById(id), bike = $('bike'); let ac, run = false, node;
   $('wall').href = 'https://wa.me/' + VU.whatsapp + '?text=' + encodeURIComponent('Hi Villa Urwa! Here is our ride photo 🏍️'); $('ig').href = VU.instagram;
-  function sound(on) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    if (!on) { if (node) { node.g.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => node.o.stop(), 800); node = null; } return; }
-    const o = ac.createOscillator(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain(), f = ac.createBiquadFilter();
-    o.type = 'sawtooth'; o.frequency.value = 52; f.type = 'lowpass'; f.frequency.value = 600; lfo.type = 'square'; lfo.frequency.value = 9; lg.gain.value = .5;
-    lfo.connect(lg).connect(g.gain); o.connect(f).connect(g).connect(ac.destination); g.gain.value = 0; g.gain.setTargetAtTime(.12, ac.currentTime, .05);
+  // engine sound: a master gain over the oscillators, so switching off always silences it
+  function sound(on) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    if (!on) { const n = node; node = null; if (n) { const t = ac.currentTime; n.m.gain.cancelScheduledValues(t); n.m.gain.setValueAtTime(n.m.gain.value, t); n.m.gain.linearRampToValueAtTime(0, t + .25);
+      setTimeout(() => { n.o.stop(); n.lfo.stop(); n.m.disconnect(); }, 320); } return; }
+    if (node) return;
+    const o = ac.createOscillator(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain(), f = ac.createBiquadFilter(), m = ac.createGain();
+    o.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 600; lfo.type = 'square'; lfo.frequency.value = 9; lg.gain.value = .5; g.gain.value = .5;
+    lfo.connect(lg).connect(g.gain); o.connect(f).connect(g).connect(m).connect(ac.destination);
+    m.gain.value = 0; m.gain.setTargetAtTime(.2, ac.currentTime, .05);
     o.frequency.setValueAtTime(30, ac.currentTime); o.frequency.exponentialRampToValueAtTime(70, ac.currentTime + .35); o.frequency.exponentialRampToValueAtTime(52, ac.currentTime + .9);
-    o.start(); lfo.start(); node = { o, g }; } catch (e) {} }
+    o.start(); lfo.start(); node = { o, lfo, m }; } catch (e) {} }
+  addEventListener('pagehide', () => sound(false));
   let puffT;
   bike.onclick = () => { const lv = $('lever'); lv.style.transform = 'rotate(48deg)'; setTimeout(() => lv.style.transform = '', 260);
     run = !run; bike.classList.toggle('run', run); $('lamp').setAttribute('opacity', run ? 1 : .35); sound(run);
-    $('kl').textContent = run ? 'RUNNING · TAP TO SWITCH OFF' : 'TAP TO KICK-START ↻'; $('msg').textContent = run ? 'Welcome, rider. The kettle\'s on.' : '';
+    $('kl').innerHTML = run ? '<span class="off">■ SWITCH OFF</span>' : 'TAP TO KICK-START ↻'; bike.setAttribute('aria-label', run ? 'Switch the motorcycle off' : 'Kick-start the motorcycle'); bike.setAttribute('aria-pressed', run); $('msg').textContent = run ? 'Welcome, rider. The kettle\'s on.' : '';
     clearInterval(puffT); if (run && !matchMedia('(prefers-reduced-motion: reduce)').matches) puffT = setInterval(() => { const p = document.createElement('span'); p.className = 'puff'; p.style.left = '42%'; p.style.top = '78%'; bike.appendChild(p); setTimeout(() => p.remove(), 1400); }, 320); };
 })();
 </script></body></html>
