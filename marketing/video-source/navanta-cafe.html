@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+#stage{background:#1b1840}
+.panel{left:0;top:0;width:540px;height:960px}
+.ser{font-family:Fraunces,serif;color:#fff;font-weight:400;letter-spacing:-.01em;line-height:1.08}
+.sans{font-family:"DM Sans",sans-serif;color:#fff}
+.eb{font:700 14px "DM Sans";letter-spacing:.3em;color:#f29a1f;text-transform:uppercase}
+.sf{color:#f29a1f;font-style:italic}
+.chipn{font:700 20px "DM Sans";background:#fff;color:#1b1840;border-radius:999px;padding:12px 22px;box-shadow:0 14px 30px rgba(27,24,64,.25);white-space:nowrap}
+.chipn i{font-style:normal;color:#f29a1f;margin-right:8px}
+.res{width:380px;left:80px;height:84px;border-radius:18px;background:#2b2766;display:flex;align-items:center;gap:14px;padding:0 18px}
+.res .th{width:52px;height:52px;border-radius:12px;background:#3d3880}
+.res b{display:block;font:700 17px "DM Sans";color:#fff}.res span{font:500 14px "DM Sans";color:#f6b25a}
+.search{left:70px;width:400px;height:62px;border-radius:999px;background:#fff;display:flex;align-items:center;padding:0 24px;font:500 21px "DM Sans";color:#1b1840;gap:12px}
+.typed:after{content:"|";color:#f29a1f;margin-left:2px}
+.glow{left:-120px;top:-120px;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle,rgba(242,154,31,.18),rgba(242,154,31,0) 62%)}
+.ic{display:flex;flex-direction:column;align-items:center;gap:14px;width:170px}
+.ic span{font:500 18px "DM Sans";color:#fff;opacity:.9}
+</style></head><body><div id="stage"></div>
+<script src="engine.js"></script>
+<script>
+const T_END = 42;
+function panel(bg, t0, t1, css = '') { const p = el('', `background:${bg};${css}`); p.classList.add('panel'); key(p, 'o', t0 - .001, 0, 'lin'); key(p, 'o', t0 + .35, 1, 'lin'); key(p, 'o', t1, 1, 'lin'); key(p, 'o', t1 + .35, 0, 'lin'); return p; }
+function text(html, css, t0, t1, kind = 'up', cls = 'ser') { const d = el(html, css); d.classList.add(cls); enter(d, t0, kind, .6); if (t1) exit(d, t1, 'fade', .4); return d; }
+function draw(d, t0, dur = 1.1) { key(d, 'cr', t0, 100, 'lin'); key(d, 'cr', t0 + dur, 0, 'io'); key(d, 'o', t0 - .001, 0, 'lin'); key(d, 'o', t0, 1, 'lin'); }
+const S = 'stroke="#f29a1f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"', W = 'stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const LOGO = `<svg width="70" height="70" viewBox="8 14 84 84"><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#fff" opacity="0.35" transform="translate(50 82) rotate(-68)"/><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#fff" opacity="0.35" transform="translate(50 82) rotate(68)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#fff" opacity="0.65" transform="translate(50 82) rotate(-36)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#fff" opacity="0.65" transform="translate(50 82) rotate(36)"/><path d="M0 0C18.4 -18.6 10.4 -49.6 0 -62C-10.4 -49.6 -18.4 -18.6 0 0Z" fill="#fff" transform="translate(50 82)"/><path d="M20 86Q50 96 80 86" stroke="#f29a1f" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span class="word" style="font-size:50px">navanta</span>`;
+
+// --- S1 · the kitchen (0–7 s, the quiet intro of the track) -----------------
+const g = el('', ''); g.classList.add('glow'); key(g, 'o', 0, 0, 'lin'); key(g, 'o', 2, 1, 'lin'); key(g, 'o', 6.8, 1, 'lin'); key(g, 'o', 7.2, 0, 'lin');
+const mach = el(`<svg width="300" height="260" viewBox="0 0 300 260">
+  <rect x="40" y="20" width="220" height="56" rx="10" ${W}/><rect x="60" y="76" width="180" height="120" rx="6" ${W}/>
+  <circle cx="110" cy="48" r="12" ${S}/><circle cx="190" cy="48" r="12" ${S}/><path d="M150 38v20" ${S}/>
+  <path d="M95 96h50v14h-50z" ${W}/><path d="M155 96h50v14h-50z" ${W}/><path d="M118 110v14M178 110v14" ${W}/>
+  <path d="M100 150h36v30a6 6 0 0 1-6 6h-24a6 6 0 0 1-6-6z" ${S}/><path d="M136 158h8a8 8 0 0 1 0 16h-8" ${S}/>
+  <path d="M30 216h240" ${W}/><path d="M60 196v20M240 196v20" ${W}/></svg>`, 'left:120px;top:250px');
+draw(mach, .5, 1.6); exit(mach, 6.6, 'fade', .4);
+[0, 1, 2].forEach(k => { const st = el(`<svg width="20" height="60"><path d="M10 56c-8-10 8-18 0-28s8-18 0-26" ${S} stroke-width="3"/></svg>`, `left:${210 + k * 22}px;top:330px`);
+  for (let c = 0; c < 3; c++) { const t = 2 + k * .4 + c * 1.5; key(st, 'o', t - .001, 0, 'lin'); key(st, 'o', t + .3, .8, 'lin'); key(st, 'o', t + 1.3, 0, 'lin'); key(st, 'y', t, 10, 'lin'); key(st, 'y', t + 1.3, -40, 'lin'); } });
+text("You're investing<br>in the kitchen.", 'left:30px;right:30px;top:600px;text-align:center;font-size:52px', 1.4, 6.6);
+text('New machines. Better beans. A sharper menu.', 'left:20px;right:20px;top:740px;text-align:center;font-size:19px;opacity:.85', 3.4, 6.6, 'up', 'sans');
+
+// --- S2 · the gap (7–13.5 s) ------------------------------------------------
+text("Smart. That's what<br><span class='sf'>guests taste.</span>", 'left:30px;right:30px;top:380px;text-align:center;font-size:54px', 7.1, 9.5, 'pop');
+text('But most guests meet you<br><span class="sf">on their phone first.</span>', 'left:30px;right:30px;top:120px;text-align:center;font-size:42px', 9.8, 13.3);
+const sb = el(`<svg width="22" height="22"><circle cx="9" cy="9" r="7" stroke="#1b1840" stroke-width="2.5" fill="none"/><path d="M14 14l6 6" stroke="#1b1840" stroke-width="2.5"/></svg><span class="typed"></span>`, 'top:300px'); sb.classList.add('search'); sb.dataset.full = 'cafes near me';
+enter(sb, 10, 'up'); key(sb, 'type', 10.4, 0, 'lin'); key(sb, 'type', 11.3, 13, 'lin'); exit(sb, 13.3);
+[['No website', 'Menu? Call and ask.'], ['Photos from years ago', 'Is it still like this?'], ['Scattered across apps', 'Which one is right?']].forEach(([a, b], k) => {
+  const r = el(`<div class="th"></div><div><b>${a}</b><span>${b}</span></div>`, `top:${400 + k * 104}px`); r.classList.add('res'); enter(r, 11.5 + k * .45, 'up', .45); exit(r, 13.3); });
+
+// --- S3 · the website (13.5–26.5 s) ------------------------------------------
+panel('#fbf5ea', 13.5, 26.3);
+text('A website that feels<br><span style="color:#2e2a8c;font-style:italic">like your place.</span>', 'left:20px;right:20px;top:60px;text-align:center;font-size:40px;color:#1b1840', 13.9, 26);
+const ph = phone('assets/cafe-full.png', 'left:120px;top:190px', 300); key(ph, 'y', 13.7, 820); key(ph, 'y', 14.6, 0); exit(ph, 26.1);
+key(ph, 'sy', 13.7, 26, 'lin'); key(ph, 'sy', 15.6, 26, 'lin'); key(ph, 'sy', 18.2, 790, 'io'); key(ph, 'sy', 20.2, 790, 'lin'); key(ph, 'sy', 22.6, 3085, 'io');
+tap(270, 700, 24.0);
+const ok = el('<span class="chipn" style="background:#25d366;color:#fff"><i style="color:#fff">✓</i>Booking sent on WhatsApp</span>', 'left:0;right:0;top:620px;display:flex;justify-content:center;z-index:31'); enter(ok, 24.3, 'pop'); exit(ok, 26.1);
+[['☕', 'Menu & prices', 15.4], ['📅', 'Table booking', 17.4], ['💬', 'WhatsApp orders', 19.4], ['📍', 'Google Maps', 21.0], ['★', 'Reviews', 22.6]].forEach(([i, n, t], k, a) => {
+  const c = el(`<span class="chipn"><i>${i}</i>${n}</span>`, 'left:0;right:0;top:850px;display:flex;justify-content:center'); enter(c, t, 'pop', .45); exit(c, k < a.length - 1 ? a[k + 1][2] - .05 : 26.1, 'fade', .2); });
+
+// --- S4 · built around you: three quiet nods (26.5–33 s) ----------------------
+const g2 = el('', ''); g2.classList.add('glow'); key(g2, 'o', 26.4, 0, 'lin'); key(g2, 'o', 27.4, 1, 'lin'); key(g2, 'o', 32.6, 1, 'lin'); key(g2, 'o', 33, 0, 'lin');
+text('Built around what makes<br><span class="sf">your place yours.</span>', 'left:20px;right:20px;top:290px;text-align:center;font-size:42px', 26.6, 32.7);
+const roof = `<svg width="120" height="100" viewBox="0 0 120 100"><path d="M8 52L60 14l52 38" ${S}/><path d="M22 42v4M34 33v4M46 24v4M74 24v4M86 33v4M98 42v4" ${S} stroke-width="3"/><path d="M24 52v38h72V52" ${W}/><path d="M50 90V66h20v24" ${W}/></svg>`;
+const bell = `<svg width="100" height="100" viewBox="0 0 80 100"><path d="M40 12c-16 0-24 12-24 30v22l-8 12h64l-8-12V42c0-18-8-30-24-30z" ${S}/><path d="M34 4h12" ${W}/><path d="M40 4v8" ${W}/><circle cx="40" cy="88" r="6" ${W}/></svg>`;
+const bike = `<svg width="150" height="100" viewBox="0 0 150 100"><circle cx="30" cy="72" r="20" ${W}/><circle cx="120" cy="72" r="20" ${W}/><path d="M48 40c6-12 30-12 36 0z" ${S} fill="#f29a1f"/><path d="M84 40h-36" ${S}/><path d="M22 42h26" ${S} stroke-width="6"/><rect x="54" y="52" width="26" height="20" rx="4" ${S}/><path d="M30 72l24-26M80 60l40 12M120 72l-18-38" ${S}/><path d="M98 30h16" ${W}/><circle cx="114" cy="40" r="5" ${W}/><path d="M56 78h40" ${W} stroke-width="3"/></svg>`;
+[[roof, 'Your heritage'], [bell, 'Your rituals'], [bike, 'Your people']].forEach(([s, n], k) => {
+  const d = el(`${s}<span>${n}</span>`, `left:${10 + k * 177}px;top:500px`); d.classList.add('ic'); draw(d, 28 + k * 1.1, 1.0); exit(d, 32.7); });
+
+// --- S5 · the promise (33–37 s) ---------------------------------------------
+text('Build the kitchen first.', 'left:20px;right:20px;top:380px;text-align:center;font-size:48px', 33.1, 37.1);
+text("We'll be here<br><span class='sf'>when you're ready.</span>", 'left:20px;right:20px;top:470px;text-align:center;font-size:48px', 34.5, 37.1);
+
+// --- S6 · credits (37.3–42 s) -----------------------------------------------
+const lg = el(LOGO, 'left:0;right:0;top:330px;display:flex;justify-content:center;align-items:center;gap:12px'); enter(lg, 37.4, 'pop', .6);
+text('Websites that welcome. Portals that connect.', 'left:0;right:0;top:430px;text-align:center;font-size:18px;opacity:.85', 38.0, 0, 'up', 'sans');
+text('www.navantastudio.in', 'left:0;right:0;top:520px;text-align:center;font-size:26px;font-weight:700;color:#f29a1f', 38.6, 0, 'up', 'sans');
+text('Message us whenever you\'re ready.', 'left:0;right:0;top:572px;text-align:center;font-size:19px;opacity:.85', 39.2, 0, 'up', 'sans');
+const fo = el('', 'background:#000;z-index:60'); fo.classList.add('panel'); key(fo, 'o', T_END - 1, 0, 'lin'); key(fo, 'o', T_END, 1, 'lin');
+
+// extra prop: right-side clip for "drawing" line art
+const base = window.seek;
+window.seek = t => { base(t); for (const tr of TRACKS) { const k = tr.keys; if (k.cr) tr.el.style.clipPath = `inset(0 ${val(k.cr, t, 0)}% 0 0)`; } };
+seek(0);
+</script></body></html>
