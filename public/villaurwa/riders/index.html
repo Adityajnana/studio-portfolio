@@ -11,7 +11,7 @@ body{background:#1c120c;color:#efe2d0}
 .rh .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;width:100%;padding-top:80px}
 .rh h1{font-size:clamp(50px,7vw,100px);line-height:.95;margin:12px 0 18px;font-weight:400}.rh h1 em{color:#f4c784}
 .rh p{color:#d8c6b2;font-size:18px;max-width:480px}
-.bike{position:relative;max-width:520px;width:100%;margin-left:auto;cursor:pointer;border:1px solid rgba(244,199,132,.25);border-radius:28px;padding:30px 26px 18px;color:inherit;background:rgba(20,12,8,.78);backdrop-filter:blur(6px)}
+.bike{position:relative;max-width:520px;width:100%;margin-left:auto;cursor:pointer;border:1px solid rgba(244,199,132,.25);border-radius:28px;overflow:hidden;padding:30px 26px 18px;color:inherit;background:rgba(20,12,8,.78);backdrop-filter:blur(6px)}
 .bike svg{width:100%;overflow:visible}
 .bike.run svg .body{animation:idle .09s infinite alternate}@keyframes idle{to{transform:translateY(1.4px)}}
 .bike .lamp{transition:opacity .4s}.bike .beam{opacity:0;transition:opacity .6s}.bike.run .beam{opacity:.55}
@@ -30,6 +30,7 @@ body{background:#1c120c;color:#efe2d0}
 .code{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.code div{background:#2b1c13;border-radius:18px;padding:24px}.code i{font-style:normal;font-size:28px}.code h3{color:#fff;margin:8px 0 4px;font-size:21px}.code p{margin:0;color:#bfa992;font-size:15px}
 .wall{text-align:center;padding:100px 0;background:url(../img/night.jpg) center/cover;position:relative}.wall:before{content:"";position:absolute;inset:0;background:rgba(20,12,8,.78)}.wall .wrap{position:relative}
 @media (max-width:900px){.rh .wrap,.cols{grid-template-columns:minmax(0,1fr)}.routes,.code,.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bike{margin:0 auto;max-width:380px}.code{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.routes{grid-template-columns:minmax(0,1fr)}.rt h3{overflow-wrap:anywhere}}
 </style></head><body>
 <main>
 <section class="rh"><div class="ph"></div><div class="wrap">
@@ -69,7 +70,7 @@ body{background:#1c120c;color:#efe2d0}
 </div></section>
 <section class="sec" id="routes"><div class="wrap">
   <div class="eyebrow" style="color:#f4c784">Ride-outs from the villa</div><h2 class="h2" style="color:#fff">Fuel up here. Then go.</h2>
-  <p style="color:#d8c6b2;max-width:600px">A few favourite directions from Ladyhill. Start with a Kochi Kawah, end with a story.</p>
+  <p style="color:#d8c6b2;max-width:600px">A few favourite directions from Ladyhill. Start with a Kochi Kahwah, end with a story.</p>
   <div class="routes">
     <div class="rt reveal"><div class="k">Short spin</div><h3>Panambur Beach</h3><p>North along the coast road. Sea breeze and back before your coffee cools.</p></div>
     <div class="rt reveal"><div class="k">Short spin</div><h3>Ullal &amp; Someshwara</h3><p>South over the Netravati bridge to the rocks and the sunset.</p></div>
@@ -81,7 +82,7 @@ body{background:#1c120c;color:#efe2d0}
   <div class="eyebrow" style="color:#f4c784">Riders' table</div><h2 class="h2" style="color:#fff">How we host a ride group.</h2>
   <div class="code">
     <div class="reveal"><i>📅</i><h3>Tell us you're coming</h3><p>Book a group table with "Riders' group" and how many bikes. We'll set it up.</p></div>
-    <div class="reveal"><i>☕</i><h3>Breakfast before the ride</h3><p>English breakfast and a strong Kawah from 9:30 am, every day.</p></div>
+    <div class="reveal"><i>☕</i><h3>Breakfast before the ride</h3><p>English breakfast and a strong Kahwah from 9:30 am, every day.</p></div>
     <div class="reveal"><i>📸</i><h3>Share the ride</h3><p>Send us your group photo. The best ones make it onto our wall.</p></div>
   </div>
 </div></section>

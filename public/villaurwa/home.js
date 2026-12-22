@@ -18,7 +18,7 @@
   };
   // A day at the villa
   const D = [
-    { t: '9:30 am', k: 'Morning', img: 'breakfast', h: 'Slow start, strong Kawah.', p: 'The house is quiet and the light comes in low through the jaali. A good hour for breakfast and the newspaper.', o: [['Kochi Kawah', 150], ['English breakfast', 320], ['Irani omelette', 300]], sun: [40, 82] },
+    { t: '9:30 am', k: 'Morning', img: 'breakfast', h: 'Slow start, strong Kahwah.', p: 'The house is quiet and the light comes in low through the jaali. A good hour for breakfast and the newspaper.', o: [['Kochi Kahwah', 150], ['English breakfast', 320], ['Irani omelette', 300]], sun: [40, 82] },
     { t: '12:30 pm', k: 'Lunch', img: 'burger-garden', h: 'Lunch, the Mangalore way.', p: 'Ghee roast masala in a burger, with something cold and sour to cut through it. Kokum is the coast\'s answer to the heat.', o: [['Ghee roast burger', 240], ['Kokum mint cooler', 240], ['Sweet potato fries', 200]], sun: [200, 18] },
     { t: '4:00 pm', k: 'Verandah hour', img: 'tiramisu-lime', h: 'Verandah hour.', p: 'Find a chair by the pillars, order something sweet and let the afternoon stretch out.', o: [['Tiramisu', 250], ['Hazelnut filter coffee', 150], ['Lemon mint cooler', 200]], sun: [320, 55] },
     { t: '7:30 pm', k: 'Lamps on', img: 'night', h: 'When the lamps come on.', p: 'The tiled roof glows, the garden goes dark, and dinner turns into one more round of iced tea.', o: [['Ghee roast momos', 240], ['Hibiscus iced tea', 240], ['Creamy butter garlic pasta', 280]], sun: [380, 104] },

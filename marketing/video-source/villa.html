@@ -53,7 +53,7 @@ const tl = el('', 'bottom:0'); tl.classList.add('tiles'); key(tl, 'y', B(8) - .0
   text(cap, 'left:0;right:0;top:770px;text-align:center;font-size:52px', t0 + .12, t1 - .15, k % 2 ? 'right' : 'left');
 });
 // --- S4 · the food (B20 – B36) -------------------------------------------
-const F = [['burger-garden', 'Ghee Roast Burger', '₹240'], ['tiramisu', 'Tiramisu', '₹250'], ['coolers', 'Kokum Mint Cooler', '₹240'], ['chai', 'Kochi Kawah', '₹150'], ['pizza', 'Sourdough pizzas', ''], ['pancakes', 'Slow breakfasts', '']];
+const F = [['burger-garden', 'Ghee Roast Burger', '₹240'], ['tiramisu', 'Tiramisu', '₹250'], ['coolers', 'Kokum Mint Cooler', '₹240'], ['chai', 'Kochi Kahwah', '₹150'], ['pizza', 'Sourdough pizzas', ''], ['pancakes', 'Slow breakfasts', '']];
 F.forEach(([im, n, p], k) => { const t0 = B(20 + k * 2), t1 = B(22 + k * 2); if (k) flash(t0, .35); shot(I(im), t0, t1, { punch: true, zin: k % 2 === 1, drift: k % 3 === 2 ? 14 : 0 }); shade(t0, t1);
   const c = el(`${n}${p ? `<b>${p}</b>` : ''}`, 'left:0;right:0;top:800px;display:flex;justify-content:center'); c.firstChild && 0; c.innerHTML = `<span class="chipx">${n}${p ? `<b>${p}</b>` : ''}</span>`; enter(c, t0 + .1, 'pop', .4); exit(c, t1 - .12, 'fade', .12); });
 text('Ghee roast,<br><em>with a twist.</em>', 'left:30px;right:30px;top:120px;text-align:center;font-size:58px;line-height:1.02', B(20) + .15, B(31.6), 'down');
