@@ -22,13 +22,13 @@
 <script>
 const I = n => '../../public/villaurwa/img/' + n + '.jpg', A = n => 'assets/' + n + '.png';
 const B = n => 0.07 + 0.605 * n;                       // beat grid of the track (≈99 BPM)
-const T_END = 39.5;
+const T_END = 57.2;
 // --- helpers -------------------------------------------------------------
 function shot(src, t0, t1, o = {}) {                   // full-frame photo with Ken Burns + optional whip-in
   const d = el('', `background-image:url(${src});background-position:${o.pos || 'center'}`); d.classList.add('ph');
   const fi = o.fade || 0;
   key(d, 'o', t0 - .001, 0, 'lin'); key(d, 'o', t0 + fi, 1, 'lin'); key(d, 'o', t1, 1, 'lin'); key(d, 'o', t1 + (o.fadeOut || .001), 0, 'lin');
-  const z0 = o.zin === false ? 1.16 : 1.0, z1 = o.zin === false ? 1.0 : 1.16;
+  const z0 = o.zin === false ? 1.1 : 1.0, z1 = o.zin === false ? 1.0 : 1.1;
   key(d, 's', t0, z0 + (o.punch ? .06 : 0), 'lin'); key(d, 's', t0 + .3, z0 + (z1 - z0) * .05, 'out'); key(d, 's', t1 + .4, z1, 'lin');
   if (o.drift) { key(d, 'x', t0, -o.drift, 'lin'); key(d, 'x', t1 + .4, o.drift, 'lin'); }
   if (o.whip) { key(d, 'x', t0, o.whip, 'lin'); key(d, 'x', t0 + .28, 0, 'out'); key(d, 'bl', t0, 18, 'lin'); key(d, 'bl', t0 + .28, 0, 'out'); }
@@ -37,80 +37,83 @@ function shot(src, t0, t1, o = {}) {                   // full-frame photo with 
 function flash(t, a = .85) { const f = el('', ''); f.classList.add('flash'); key(f, 'o', t - .001, 0, 'lin'); key(f, 'o', t, a, 'lin'); key(f, 'o', t + .22, 0, 'lin'); }
 function text(html, css, t0, t1, kind = 'up', cls = 'ser') { const d = el(html, css); d.classList.add(cls); enter(d, t0, kind, .5); exit(d, t1, 'fade', .3); return d; }
 function shade(t0, t1) { const s = el('', ''); s.classList.add('shade'); key(s, 'o', t0 - .001, 0, 'lin'); key(s, 'o', t0 + .2, 1, 'lin'); key(s, 'o', t1, 1, 'lin'); key(s, 'o', t1 + .01, 0, 'lin'); }
-// --- S1 · the lane (0 – B6) ----------------------------------------------
-shot(I('lane'), 0, B(6), { fade: .8 }); shade(0, B(6));
-text('Ladyhill · Mangaluru', 'left:0;right:0;top:150px;text-align:center', .5, B(5.4), 'up', 'eb');
-text('Down a quiet lane,<br>behind a white gate…', 'left:30px;right:30px;top:690px;text-align:center;font-size:44px;line-height:1.1;font-style:italic', 1.3, B(5.5));
-// --- S2 · title (B6 – B12) -----------------------------------------------
-flash(B(6)); shot(I('front'), B(6), B(12), { punch: true, zin: false }); shade(B(6), B(12));
-const ttl = text('Villa Urwa', 'left:0;right:0;top:600px;text-align:center;font-size:96px;line-height:1', B(6) + .1, B(11.5), 'pop');
-text('Cafe &amp; Lounge', 'left:0;right:0;top:712px;text-align:center', B(7), B(11.5), 'up', 'eb');
-text('An old Mangalore home.', 'left:0;right:0;top:770px;text-align:center;font-size:32px;font-style:italic', B(9), B(11.5));
-const tl = el('', 'bottom:0'); tl.classList.add('tiles'); key(tl, 'y', B(8) - .01, 40, 'lin'); key(tl, 'y', B(8.6), 0); key(tl, 'o', B(11.6), 1, 'lin'); key(tl, 'o', B(12), 0, 'lin');
-// --- S3 · the house (B12 – B20) ------------------------------------------
+const LOGO = `<svg width="62" height="62" viewBox="8 14 84 84"><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#fff" opacity="0.35" transform="translate(50 82) rotate(-68)"/><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#fff" opacity="0.35" transform="translate(50 82) rotate(68)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#fff" opacity="0.65" transform="translate(50 82) rotate(-36)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#fff" opacity="0.65" transform="translate(50 82) rotate(36)"/><path d="M0 0C18.4 -18.6 10.4 -49.6 0 -62C-10.4 -49.6 -18.4 -18.6 0 0Z" fill="#fff" transform="translate(50 82)"/><path d="M20 86Q50 96 80 86" stroke="#f29a1f" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span class="word" style="font-size:44px">navanta</span>`;
+
+// beat markers for each section (1 beat ≈ 0.6 s)
+const S2 = 8, S3 = 16, S4 = 28, SG = 46, S5 = 51, S6 = 59, S7 = 67, S8 = 85;
+// --- S1 · the lane -------------------------------------------------------
+shot(I('lane'), 0, B(S2), { fade: .9 }); shade(0, B(S2));
+text('Ladyhill · Mangaluru', 'left:0;right:0;top:150px;text-align:center', .6, B(S2 - .6), 'up', 'eb');
+text('Down a quiet lane,<br>behind a white gate…', 'left:30px;right:30px;top:690px;text-align:center;font-size:44px;line-height:1.1;font-style:italic', 1.6, B(S2 - .5));
+// --- S2 · title ----------------------------------------------------------
+flash(B(S2), .7); shot(I('front'), B(S2), B(S3), { punch: true, zin: false }); shade(B(S2), B(S3));
+text('Villa Urwa', 'left:0;right:0;top:600px;text-align:center;font-size:96px;line-height:1', B(S2) + .1, B(S3 - .5), 'pop');
+text('Cafe &amp; Lounge', 'left:0;right:0;top:712px;text-align:center', B(S2 + 1.5), B(S3 - .5), 'up', 'eb');
+text('An old Mangalore home.', 'left:0;right:0;top:770px;text-align:center;font-size:32px;font-style:italic', B(S2 + 3.5), B(S3 - .5));
+const tl = el('', 'bottom:0'); tl.classList.add('tiles'); key(tl, 'y', B(S2 + 2) - .01, 40, 'lin'); key(tl, 'y', B(S2 + 2.6), 0); key(tl, 'o', B(S3 - .4), 1, 'lin'); key(tl, 'o', B(S3), 0, 'lin');
+// --- S3 · the house: 4 shots, 3 beats each, soft crossfades ---------------
 [['verandah', 'Mangalore tiles.'], ['hall', 'Teak rafters.'], ['pillars', 'Verandah breeze.'], ['window', 'Quiet corners.']].forEach(([im, cap], k) => {
-  const t0 = B(12 + k * 2), t1 = B(14 + k * 2); shot(I(im), t0, t1, { whip: k % 2 ? -140 : 140, zin: k % 2 === 0 }); shade(t0, t1);
-  text(cap, 'left:0;right:0;top:770px;text-align:center;font-size:52px', t0 + .12, t1 - .15, k % 2 ? 'right' : 'left');
+  const t0 = B(S3 + k * 3), t1 = B(S3 + k * 3 + 3); shot(I(im), t0, t1, k === 0 ? { whip: 140 } : { fade: .35, zin: k % 2 === 0, drift: 10 }); shade(t0, t1);
+  text(cap, 'left:0;right:0;top:770px;text-align:center;font-size:52px', t0 + .3, t1 - .3, k % 2 ? 'right' : 'left');
 });
-// --- S4 · the food (B20 – B36) -------------------------------------------
+// --- S4 · the food: 6 shots, 3 beats each ---------------------------------
 const F = [['burger-garden', 'Ghee Roast Burger', '₹240'], ['tiramisu', 'Tiramisu', '₹250'], ['coolers', 'Kokum Mint Cooler', '₹240'], ['chai', 'Kochi Kahwah', '₹150'], ['pizza', 'Sourdough pizzas', ''], ['pancakes', 'Slow breakfasts', '']];
-F.forEach(([im, n, p], k) => { const t0 = B(20 + k * 2), t1 = B(22 + k * 2); if (k) flash(t0, .35); shot(I(im), t0, t1, { punch: true, zin: k % 2 === 1, drift: k % 3 === 2 ? 14 : 0 }); shade(t0, t1);
-  const c = el(`${n}${p ? `<b>${p}</b>` : ''}`, 'left:0;right:0;top:800px;display:flex;justify-content:center'); c.firstChild && 0; c.innerHTML = `<span class="chipx">${n}${p ? `<b>${p}</b>` : ''}</span>`; enter(c, t0 + .1, 'pop', .4); exit(c, t1 - .12, 'fade', .12); });
-text('Ghee roast,<br><em>with a twist.</em>', 'left:30px;right:30px;top:120px;text-align:center;font-size:58px;line-height:1.02', B(20) + .15, B(31.6), 'down');
-// three-up strips on the beat
-const g0 = B(32), g1 = B(36); const bg = el('', 'background:#1c120c'); bg.classList.add('panel'); key(bg, 'o', g0 - .001, 0, 'lin'); key(bg, 'o', g0, 1, 'lin'); key(bg, 'o', g1, 1, 'lin'); key(bg, 'o', g1 + .01, 0, 'lin');
-['matcha', 'flatlay', 'lime'].forEach((im, k) => { const s = el('', `left:${k * 180}px;background-image:url(${I(im)})`); s.classList.add('strip');
-  key(s, 'o', g0 + k * B(1) - .07 - .001, 0, 'lin'); key(s, 'o', g0 + k * .605, 1, 'lin'); key(s, 'y', g0 + k * .605, k % 2 ? -960 : 960, 'lin'); key(s, 'y', g0 + k * .605 + .35, 0, 'out'); key(s, 'o', g1, 1, 'lin'); key(s, 'o', g1 + .01, 0, 'lin'); });
-text('Coffee, coolers<br>&amp; long afternoons.', 'left:20px;right:20px;top:420px;text-align:center;font-size:44px;line-height:1.05', B(34), B(35.7), 'pop');
-// --- S5 · ring the bell (B36 – B42) --------------------------------------
-const tk = el('', 'background:radial-gradient(circle at 50% 40%,#4a2e20,#1c120c 70%)'); tk.classList.add('panel'); key(tk, 'o', B(36) - .001, 0, 'lin'); key(tk, 'o', B(36), 1, 'lin'); key(tk, 'o', B(42), 1, 'lin'); key(tk, 'o', B(42) + .01, 0, 'lin');
-flash(B(36), .6);
+flash(B(S4), .5);
+F.forEach(([im, n, p], k) => { const t0 = B(S4 + k * 3), t1 = B(S4 + k * 3 + 3); shot(I(im), t0, t1, k ? { fade: .3, zin: k % 2 === 1 } : { punch: true }); shade(t0, t1);
+  const c = el(`<span class="chipx">${n}${p ? `<b>${p}</b>` : ''}</span>`, 'left:0;right:0;top:800px;display:flex;justify-content:center'); enter(c, t0 + .3, 'pop', .4); exit(c, t1 - .25, 'fade', .2); });
+// the tagline only over the first two dishes
+text('Ghee roast,<br><em>with a twist.</em>', 'left:30px;right:30px;top:120px;text-align:center;font-size:58px;line-height:1.02', B(S4) + .3, B(S4 + 5.5), 'down');
+// three photo strips, one per beat
+const g0 = B(SG), g1 = B(S5); const bg = el('', 'background:#1c120c'); bg.classList.add('panel'); key(bg, 'o', g0 - .001, 0, 'lin'); key(bg, 'o', g0, 1, 'lin'); key(bg, 'o', g1, 1, 'lin'); key(bg, 'o', g1 + .01, 0, 'lin');
+['matcha', 'flatlay', 'lime'].forEach((im, k) => { const s = el('', `left:${k * 180}px;background-image:url(${I(im)})`); s.classList.add('strip'); const t = g0 + k * .605;
+  key(s, 'o', t - .001, 0, 'lin'); key(s, 'o', t, 1, 'lin'); key(s, 'y', t, k % 2 ? -960 : 960, 'lin'); key(s, 'y', t + .45, 0, 'out'); key(s, 'o', g1, 1, 'lin'); key(s, 'o', g1 + .01, 0, 'lin'); });
+text('Coffee, coolers<br>&amp; long afternoons.', 'left:20px;right:20px;top:420px;text-align:center;font-size:44px;line-height:1.05', B(SG + 2), B(S5 - .4), 'pop');
+// --- S5 · ring the bell ----------------------------------------------------
+const tk = el('', 'background:radial-gradient(circle at 50% 40%,#4a2e20,#1c120c 70%)'); tk.classList.add('panel'); key(tk, 'o', B(S5) - .001, 0, 'lin'); key(tk, 'o', B(S5), 1, 'lin'); key(tk, 'o', B(S6), 1, 'lin'); key(tk, 'o', B(S6) + .01, 0, 'lin');
+flash(B(S5), .5);
 const bell = el(`<svg width="200" height="250" viewBox="0 0 80 100"><defs><linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#8a5a1c"/><stop offset=".45" stop-color="#f1c66d"/><stop offset="1" stop-color="#9a6522"/></linearGradient></defs><rect x="34" y="0" width="12" height="16" rx="5" fill="url(#br)"/><path d="M40 12c-16 0-24 12-24 30v22l-8 12h64l-8-12V42c0-18-8-30-24-30z" fill="url(#br)"/><rect x="6" y="74" width="68" height="8" rx="4" fill="#7a4b16"/><circle cx="40" cy="90" r="7" fill="url(#br)"/></svg>`, 'left:170px;top:190px;transform-origin:50% 5%');
-key(bell, 'o', B(36) - .001, 0, 'lin'); key(bell, 'o', B(36), 1, 'lin'); key(bell, 'o', B(41.7), 1, 'lin'); key(bell, 'o', B(42), 0, 'lin');
-key(bell, 's', B(36), .5); key(bell, 's', B(36) + .4, 1, 'back');
-for (let k = 0; k < 6; k++) { key(bell, 'r', B(36 + k), k % 2 ? -16 : 16, 'out'); } key(bell, 'r', B(42), 0, 'out');
-for (let k = 0; k < 3; k++) { const w = el('', 'left:170px;top:260px;width:200px;height:200px;border-radius:50%;border:3px solid #f4c784'); key(w, 'o', B(37 + k * 1.5) - .001, 0, 'lin'); key(w, 'o', B(37 + k * 1.5), .8, 'lin'); key(w, 'o', B(37 + k * 1.5) + 1.1, 0, 'lin'); key(w, 's', B(37 + k * 1.5), .6); key(w, 's', B(37 + k * 1.5) + 1.1, 2.2, 'out'); }
-text('Ring the bell<br>to order.', 'left:0;right:0;top:500px;text-align:center;font-size:64px;line-height:1.02', B(36.5), B(41.6), 'up');
-text('<div style="font-family:Fraunces;font-size:54px;color:#fff">4.0 <span style="color:#f4c784">★★★★</span></div><div style="margin-top:6px;opacity:.8">267 reviews on Google</div>', 'left:0;right:0;top:700px;text-align:center;font-size:19px', B(39), B(41.6), 'pop', 'sans');
-// --- S6 · riders (B42 – B48) ---------------------------------------------
-flash(B(42), .7); shot(I('bike-night'), B(42), B(48), { punch: true, zin: false, pos: '62% center' }); shade(B(42), B(48));
-text("Riders' corner", 'left:0;right:0;top:150px;text-align:center', B(42) + .2, B(47.6), 'up', 'eb');
-text('Ride in.<br><em>The kettle\'s on.</em>', 'left:20px;right:20px;top:640px;text-align:center;font-size:62px;line-height:1.02', B(43), B(47.6), 'up');
-text('Jawa · Yezdi · every two-stroke welcome', 'left:0;right:0;top:810px;text-align:center;font-size:18px;opacity:.9', B(44.5), B(47.6), 'up', 'sans');
-// --- S7 · the website (B48 – B58) ----------------------------------------
-const web = el('', 'background:#f6efe3'); web.classList.add('panel'); key(web, 'o', B(48) - .001, 0, 'lin'); key(web, 'o', B(48), 1, 'lin'); key(web, 'o', B(58), 1, 'lin'); key(web, 'o', B(58) + .01, 0, 'lin');
-key(web, 'cx', B(48), 100, 'lin'); key(web, 'cx', B(48) + .45, 0, 'io');
-const wt = el('', 'top:0'); wt.classList.add('tiles'); wt.style.transform = 'scaleY(-1)'; key(wt, 'o', B(48) - .001, 0, 'lin'); key(wt, 'o', B(48.6), 1, 'lin'); key(wt, 'o', B(58), 1, 'lin'); key(wt, 'o', B(58) + .01, 0, 'lin');
-const cap1 = el('Now on the web', 'left:0;right:0;top:56px;text-align:center'); cap1.classList.add('eb'); cap1.style.color = '#b4532a'; cap1.style.textShadow = 'none'; enter(cap1, B(48.5), 'up'); exit(cap1, B(57.7));
-const cap2 = el('Book a table<br>in 30 seconds.', 'left:0;right:0;top:86px;text-align:center;font-family:Fraunces;font-size:44px;line-height:1.05;color:#2e1c13'); enter(cap2, B(49), 'up'); exit(cap2, B(57.7));
-const ph = phone(A('vu-home'), 'left:120px;top:226px', 300); key(ph, 'y', B(48.6), 800); key(ph, 'y', B(49.6), 0); exit(ph, B(53.6), 'fade', .2);
-key(ph, 'sy', B(49.8), 0, 'lin'); key(ph, 'sy', B(53.4), 2300, 'io');
-[['vu-res2', 53.6, 55.6], ['vu-res3', 55.6, 58]].forEach(([s, a, z]) => { const p2 = phone(A(s), 'left:120px;top:226px', 300); key(p2, 'o', B(a) - .001, 0, 'lin'); key(p2, 'o', B(a), 1, 'lin'); key(p2, 'o', B(z) - .01, 1, 'lin'); key(p2, 'o', B(z), 0, 'lin'); key(p2, 's', B(a), .96); key(p2, 's', B(a) + .3, 1); });
-tap(270, 640, B(52.8)); tap(330, 560, B(55.2));
-const url = el('<span class="chipx" style="background:#2e1c13;color:#fff">navantastudio.in/villaurwa</span>', 'left:0;right:0;top:870px;display:flex;justify-content:center'); enter(url, B(50), 'pop'); exit(url, B(57.7));
-// --- S8 · credits (B58 – end) --------------------------------------------
-const cr = el('', 'background:#1c120c'); cr.classList.add('panel'); key(cr, 'o', B(58) - .001, 0, 'lin'); key(cr, 'o', B(58), 1, 'lin');
-const crp = el('', `background-image:url(${I('night')})`); crp.classList.add('ph'); key(crp, 'o', B(58) - .001, 0, 'lin'); key(crp, 'o', B(58) + .5, .22, 'lin'); key(crp, 's', B(58), 1.15, 'lin'); key(crp, 's', T_END, 1.0, 'lin');
-text('Villa Urwa', 'left:0;right:0;top:170px;text-align:center;font-size:74px', B(58) + .1, 50, 'pop');
-text('Cafe &amp; Lounge · Ladyhill, Mangaluru', 'left:0;right:0;top:262px;text-align:center', B(58.6), 50, 'up', 'eb');
-text('Open daily · 9:30 am – 9:30 pm<br>Urwa Market Road, next to Garden Manor', 'left:0;right:0;top:306px;text-align:center;font-size:19px;line-height:1.6;opacity:.9', B(59.2), 50, 'up', 'sans');
-const ln = el('', 'left:170px;width:200px;top:470px;height:1px;background:#f4c784'); key(ln, 'o', B(60) - .001, 0, 'lin'); key(ln, 'o', B(60), .6, 'lin'); key(ln, 's', B(60), .1); key(ln, 's', B(60.6), 1);
-text('Website designed by', 'left:0;right:0;top:520px;text-align:center;font-size:17px;opacity:.75', B(60.4), 50, 'up', 'sans');
-const logo = el(`<svg width="62" height="62" viewBox="8 14 84 84"><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#fff" opacity="0.35" transform="translate(50 82) rotate(-68)"/><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#fff" opacity="0.35" transform="translate(50 82) rotate(68)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#fff" opacity="0.65" transform="translate(50 82) rotate(-36)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#fff" opacity="0.65" transform="translate(50 82) rotate(36)"/><path d="M0 0C18.4 -18.6 10.4 -49.6 0 -62C-10.4 -49.6 -18.4 -18.6 0 0Z" fill="#fff" transform="translate(50 82)"/><path d="M20 86Q50 96 80 86" stroke="#f29a1f" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span class="word" style="font-size:44px">navanta</span>`, 'left:0;right:0;top:556px;display:flex;justify-content:center;align-items:center;gap:10px');
-enter(logo, B(61), 'pop', .5);
-text('www.navantastudio.in', 'left:0;right:0;top:650px;text-align:center;font-size:22px;font-weight:700;color:#f4c784', B(61.8), 50, 'up', 'sans');
-const fo = el('', 'background:#000;z-index:60'); fo.classList.add('panel'); key(fo, 'o', T_END - .8, 0, 'lin'); key(fo, 'o', T_END, 1, 'lin');
+key(bell, 'o', B(S5) - .001, 0, 'lin'); key(bell, 'o', B(S5), 1, 'lin'); key(bell, 'o', B(S6 - .3), 1, 'lin'); key(bell, 'o', B(S6), 0, 'lin');
+key(bell, 's', B(S5), .5); key(bell, 's', B(S5) + .4, 1, 'back');
+for (let k = 0; k < 8; k++) key(bell, 'r', B(S5 + k), k % 2 ? -14 : 14, 'io'); key(bell, 'r', B(S6), 0, 'out');
+for (let k = 0; k < 3; k++) { const t = B(S5 + 1 + k * 2), w = el('', 'left:170px;top:260px;width:200px;height:200px;border-radius:50%;border:3px solid #f4c784'); key(w, 'o', t - .001, 0, 'lin'); key(w, 'o', t, .8, 'lin'); key(w, 'o', t + 1.3, 0, 'lin'); key(w, 's', t, .6); key(w, 's', t + 1.3, 2.2, 'out'); }
+text('Ring the bell<br>to order.', 'left:0;right:0;top:500px;text-align:center;font-size:64px;line-height:1.02', B(S5 + .5), B(S6 - .4), 'up');
+text('<div style="font-family:Fraunces;font-size:54px;color:#fff">4.0 <span style="color:#f4c784">★★★★</span></div><div style="margin-top:6px;opacity:.8">267 reviews on Google</div>', 'left:0;right:0;top:700px;text-align:center;font-size:19px', B(S5 + 3.5), B(S6 - .4), 'pop', 'sans');
+// --- S6 · riders: every rider, every machine --------------------------------
+flash(B(S6), .5); shot(I('bike-night'), B(S6), B(S7), { punch: true, zin: false, pos: '62% center' }); shade(B(S6), B(S7));
+text("Riders' corner", 'left:0;right:0;top:150px;text-align:center', B(S6) + .3, B(S7 - .4), 'up', 'eb');
+text('Ride in.<br><em>The kettle\'s on.</em>', 'left:20px;right:20px;top:640px;text-align:center;font-size:62px;line-height:1.02', B(S6 + 1), B(S7 - .4), 'up');
+text('Every rider. Every machine. Always a table.', 'left:0;right:0;top:810px;text-align:center;font-size:18px;opacity:.92', B(S6 + 3), B(S7 - .4), 'up', 'sans');
+// --- S7 · the website (longer: about 11 s) ----------------------------------
+const web = el('', 'background:#f6efe3'); web.classList.add('panel'); key(web, 'o', B(S7) - .001, 0, 'lin'); key(web, 'o', B(S7), 1, 'lin'); key(web, 'o', B(S8), 1, 'lin'); key(web, 'o', B(S8) + .01, 0, 'lin');
+key(web, 'cx', B(S7), 100, 'lin'); key(web, 'cx', B(S7) + .55, 0, 'io');
+const wt = el('', 'top:0'); wt.classList.add('tiles'); wt.style.transform = 'scaleY(-1)'; key(wt, 'o', B(S7) - .001, 0, 'lin'); key(wt, 'o', B(S7 + .6), 1, 'lin'); key(wt, 'o', B(S8), 1, 'lin'); key(wt, 'o', B(S8) + .01, 0, 'lin');
+const cap1 = el('Now on the web', 'left:0;right:0;top:56px;text-align:center'); cap1.classList.add('eb'); cap1.style.color = '#b4532a'; cap1.style.textShadow = 'none'; enter(cap1, B(S7 + .6), 'up'); exit(cap1, B(S8 - .4));
+const capA = el('An old home,<br>now online.', 'left:0;right:0;top:86px;text-align:center;font-family:Fraunces;font-size:44px;line-height:1.05;color:#2e1c13'); enter(capA, B(S7 + 1), 'up'); exit(capA, B(S7 + 8.6));
+const capB = el('Book a table<br>in 30 seconds.', 'left:0;right:0;top:86px;text-align:center;font-family:Fraunces;font-size:44px;line-height:1.05;color:#2e1c13'); enter(capB, B(S7 + 9), 'up'); exit(capB, B(S8 - .4));
+const ph = phone(A('vu-home'), 'left:120px;top:226px', 300); key(ph, 'y', B(S7 + .6), 800); key(ph, 'y', B(S7 + 2), 0); exit(ph, B(S7 + 9), 'fade', .3);
+key(ph, 'sy', B(S7 + 2.4), 0, 'lin'); key(ph, 'sy', B(S7 + 8.6), 2300, 'io');
+[['vu-res2', S7 + 9, S7 + 13.5], ['vu-res3', S7 + 13.5, S8]].forEach(([s, a, z]) => { const p2 = phone(A(s), 'left:120px;top:226px', 300); key(p2, 'o', B(a) - .001, 0, 'lin'); key(p2, 'o', B(a) + .25, 1, 'lin'); key(p2, 'o', B(z) - .25, 1, 'lin'); key(p2, 'o', B(z), 0, 'lin'); key(p2, 's', B(a), .96); key(p2, 's', B(a) + .4, 1); });
+tap(270, 640, B(S7 + 8)); tap(330, 560, B(S7 + 12.6));
+const url = el('<span class="chipx" style="background:#2e1c13;color:#fff">navantastudio.in/villaurwa</span>', 'left:0;right:0;top:870px;display:flex;justify-content:center'); enter(url, B(S7 + 2.5), 'pop'); exit(url, B(S8 - .4));
+// --- S8 · credits (about 7 s) ----------------------------------------------
+const cr = el('', 'background:#1c120c'); cr.classList.add('panel'); key(cr, 'o', B(S8) - .001, 0, 'lin'); key(cr, 'o', B(S8), 1, 'lin');
+const crp = el('', `background-image:url(${I('night')})`); crp.classList.add('ph'); key(crp, 'o', B(S8) - .001, 0, 'lin'); key(crp, 'o', B(S8) + .6, .22, 'lin'); key(crp, 's', B(S8), 1.12, 'lin'); key(crp, 's', T_END, 1.0, 'lin');
+text('Villa Urwa', 'left:0;right:0;top:170px;text-align:center;font-size:74px', B(S8) + .2, 99, 'pop');
+text('Cafe &amp; Lounge · Ladyhill, Mangaluru', 'left:0;right:0;top:262px;text-align:center', B(S8 + 1), 99, 'up', 'eb');
+text('Open daily · 9:30 am – 9:30 pm<br>Urwa Market Road, next to Garden Manor', 'left:0;right:0;top:306px;text-align:center;font-size:19px;line-height:1.6;opacity:.9', B(S8 + 2), 99, 'up', 'sans');
+const ln = el('', 'left:170px;width:200px;top:470px;height:1px;background:#f4c784'); key(ln, 'o', B(S8 + 3.5) - .001, 0, 'lin'); key(ln, 'o', B(S8 + 3.5), .6, 'lin'); key(ln, 's', B(S8 + 3.5), .1); key(ln, 's', B(S8 + 4.2), 1);
+text('Website designed by', 'left:0;right:0;top:520px;text-align:center;font-size:17px;opacity:.75', B(S8 + 4), 99, 'up', 'sans');
+const logo = el(LOGO, 'left:0;right:0;top:556px;display:flex;justify-content:center;align-items:center;gap:10px'); enter(logo, B(S8 + 4.8), 'pop', .5);
+text('www.navantastudio.in', 'left:0;right:0;top:650px;text-align:center;font-size:22px;font-weight:700;color:#f4c784', B(S8 + 5.8), 99, 'up', 'sans');
+const fo = el('', 'background:#000;z-index:60'); fo.classList.add('panel'); key(fo, 'o', T_END - 1.2, 0, 'lin'); key(fo, 'o', T_END, 1, 'lin');
 // --- finishing layers: light leaks, vignette, grain ----------------------
-[[B(6), -200, 300], [B(20), 300, 500], [B(42), -150, 100], [B(58), 250, 50]].forEach(([t, x, y]) => { const l = el('', `left:${x}px;top:${y}px`); l.classList.add('leak');
+[[B(8), -200, 300], [B(28), 300, 500], [B(59), -150, 100], [B(85), 250, 50]].forEach(([t, x, y]) => { const l = el('', `left:${x}px;top:${y}px`); l.classList.add('leak');
   key(l, 'o', t - .2, 0, 'lin'); key(l, 'o', t + .15, .9, 'lin'); key(l, 'o', t + 1.4, 0, 'lin'); key(l, 'x', t - .2, -80, 'lin'); key(l, 'x', t + 1.4, 120, 'lin'); });
 const vg = el('', ''); vg.classList.add('vig');
-const cv = document.createElement('canvas'); cv.width = cv.height = 220; const cx = cv.getContext('2d'), id = cx.createImageData(220, 220);
-let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < id.data.length; i += 4) { const v = rnd() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } cx.putImageData(id, 0, 0);
-const gr = el('', `background-image:url(${cv.toDataURL()})`); gr.classList.add('grain');
 // extra props: blur (bl) and left-wipe clip (cx), plus moving grain
 const base = window.seek;
 window.seek = t => { base(t);
   for (const tr of TRACKS) { const k = tr.keys; if (k.bl) tr.el.style.filter = `blur(${val(k.bl, t, 0)}px)`; if (k.cx) tr.el.style.clipPath = `inset(0 0 0 ${val(k.cx, t, 0)}%)`; }
-  const f = Math.floor(t * 30); gr.style.transform = `translate(${(f * 37) % 60 - 30}px,${(f * 53) % 60 - 30}px)`; };
+  };
 seek(0);
 </script></body></html>
