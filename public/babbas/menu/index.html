@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Menu · Babbas, Udupi · Concept redesign by Navanta</title>
+<meta name="description" content="The full Babbas menu with prices: ice creams, sundaes, falooda, shakes, chaat, pizza and more. Concept by Navanta Studio.">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../babbas.css">
+<style>
+.mh{padding:46px 0 20px}
+.mh h1{font-size:clamp(40px,6vw,68px);color:var(--maroon)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.search{flex:1 1 280px;position:relative}
+.search input{width:100%;min-height:52px;border-radius:999px;border:2px solid var(--line);padding:10px 20px 10px 48px;font:inherit;font-size:17px;background:#fff}
+.search input:focus{border-color:var(--maroon);outline:none}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%)}
+.tabs{position:sticky;top:72px;z-index:30;background:rgba(255,246,229,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+.tabs a.on{background:var(--maroon);color:#fff}
+.cat{padding-top:34px;scroll-margin-top:140px}
+.cat>h2{font-size:clamp(30px,4vw,42px);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cat>h2 small{font:600 15px Mukta;color:#8a6a5c}
+.sub{font:700 14px Mukta;letter-spacing:.14em;text-transform:uppercase;color:#8a6a5c;margin:18px 0 6px}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);min-height:56px}
+.it .n{flex:1;font-weight:600;font-size:17px;line-height:1.25}
+.it .n small{display:block;font-weight:400;color:#8a6a5c;font-size:14px}
+.it .price{font-size:20px;white-space:nowrap}
+.it .add{width:40px;height:40px;border-radius:50%;border:2px solid var(--maroon);color:var(--maroon);font-size:22px;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.it .add.in{background:var(--maroon);color:#fff;font-size:16px}
+.it select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:4px 6px;background:#fff}
+.rest{opacity:.5}
+.clock{display:inline-flex;gap:8px;align-items:center;font:700 14px Mukta;padding:6px 12px;border-radius:999px;background:#e9f6e2;color:#2f6b1c}
+.clock.off{background:#f3e4dc;color:#8a3a20}
+.none{padding:40px 0;text-align:center;color:#8a6a5c}
+.tray{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);z-index:55;background:var(--cocoa);color:#fff;border-radius:20px;padding:10px 10px 10px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .35s var(--ease);width:min(560px,calc(100% - 20px))}
+.tray.show{transform:translateX(-50%)}
+.tray b{font-family:"Baloo Tamma 2";font-size:22px;color:var(--gold)}
+.tray .btn{margin-left:auto}
+.olist{list-style:none;margin:12px 0}
+.olist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.olist li span{flex:1}
+.olist button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);font-weight:700}
+@media (max-width:860px){.list{grid-template-columns:1fr}.tray{bottom:92px}.tabs{top:72px}}
+@media print{.tabs,.tools,.tray,.add{display:none!important}.list{grid-template-columns:1fr 1fr}.cat{break-inside:avoid-page}}
+</style>
+</head>
+<body data-root="../">
+<main>
+ <section class="wrap mh">
+  <span class="eb">The full menu</span>
+  <h1>Everything Babba makes.</h1>
+  <p class="lead">Tap + to build your order list, then send it ahead or show it at the counter. Prices from the April 2025 menu, to be confirmed. Parcel ₹10 per container.</p>
+  <div class="tools noprint">
+   <label class="search"><span class="sr">Search the menu</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a6a5c" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search: mango, momos, falooda…" autocomplete="off"></label>
+   <div class="seg" role="group" aria-label="Price" id="pf"><button class="chip on" aria-pressed="true" data-p="0">Any price</button><button class="chip" aria-pressed="false" data-p="100">Under ₹100</button><button class="chip" aria-pressed="false" data-p="200">Under ₹200</button><button class="chip" aria-pressed="false" data-p="sp">Babbas specials</button></div>
+   <button class="btn o" onclick="print()">Print menu</button>
+  </div>
+ </section>
+ <nav class="tabs noprint" aria-label="Menu sections"><div class="wrap" id="tabs"></div></nav>
+ <div class="wrap" id="menu" style="padding-bottom:80px"><p class="none">Loading the menu…</p></div>
+</main>
+<div class="tray" id="tray" aria-live="polite"><div><small id="trayN">0 items</small><br><b id="trayT">₹0</b></div><button class="btn g" id="trayOpen">View order list</button></div>
+<div class="sheet" id="osheet" role="dialog" aria-modal="true" aria-labelledby="oT"><div class="in"><h3 id="oT">Your order list</h3><p>Show this at the counter, or send it ahead on WhatsApp.</p><ul class="olist" id="olist"></ul>
+ <p style="display:flex;justify-content:space-between;font-weight:700;font-size:20px"><span>Total</span><span id="oTot"></span></p><p style="font-size:14px;color:#8a6a5c">Takeaway adds ₹10 per container. Babbas confirms the final bill.</p>
+ <div class="row" style="margin-top:14px"><button class="btn w" id="oSend">Send on WhatsApp</button><button class="btn o" id="oClear">Clear list</button><button class="btn o" id="oX">Close</button></div></div></div>
+<script src="../babbas.js"></script>
+<script>
+(() => {
+const B = window.BB, $ = id => document.getElementById(id);
+let M = [], q = '', pf = '0'; const order = new Map(); // key -> {n, p, qty}
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+fetch('../menu.json').then(r => r.json()).then(d => { M = d; render(); if (location.hash) setTimeout(() => { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); t && t.scrollIntoView(); }, 60); });
+function pass(x) { if (q && !(x.n + ' ' + (x.d || '') + ' ' + x.c + ' ' + (x.s || '')).toLowerCase().includes(q)) return false;
+  if (pf === 'sp') return !!x.sp; if (pf !== '0') return x.p < +pf; return true; }
+function render() {
+  const cats = []; const by = {}; M.filter(pass).forEach(x => { if (!by[x.c]) { by[x.c] = []; cats.push(x.c); } by[x.c].push(x); });
+  if (!cats.length) { $('menu').innerHTML = `<p class="none">Nothing matches "${esc(q)}". Try "mango" or "pizza".</p>`; $('tabs').innerHTML = ''; return; }
+  const chaat = B.chaatOn();
+  $('tabs').innerHTML = cats.map(c => `<a href="#${encodeURIComponent(c)}" data-c="${esc(c)}">${esc(c)}</a>`).join('');
+  $('menu').innerHTML = cats.map(c => {
+    let sub = null, html = '';
+    by[c].forEach(x => { if ((x.s || null) !== sub) { if (sub !== null || html) html += '</div>'; sub = x.s || null; html += (sub ? `<p class="sub">${esc(sub)}</p>` : '') + '<div class="list">'; }
+      const key = x.id + (x.sizes ? ':0' : '');
+      const priceHtml = x.sizes ? `<select aria-label="Size for ${esc(x.n)}" data-size="${x.id}">${['S', 'M', 'L'].map((s, i) => `<option value="${i}">${s} ${B.rs(x.sizes[i])}</option>`).join('')}</select>`
+        : `<span class="price">${B.rs(x.p)}${x.p2 ? ` / ${B.rs(x.p2)}` : ''}</span>`;
+      html += `<div class="it${c === 'Chaat' && !chaat ? ' rest' : ''}"><div class="n">${esc(x.n)} ${x.sp ? '<span class="tag">Babbas special</span>' : ''}${x.d ? `<small>${esc(x.d)}</small>` : ''}</div>${priceHtml}<button class="add" data-id="${x.id}" aria-label="Add ${esc(x.n)} to order list">+</button></div>`; });
+    html += '</div>';
+    const clock = c === 'Chaat' ? ` <span class="clock ${chaat ? '' : 'off'}">${chaat ? '● Chaat counter is open' : '○ Chaat counter rests till 12:30 PM'}</span>` : '';
+    return `<section class="cat" id="${encodeURIComponent(c)}"><h2>${esc(c)} <small>${by[c].length} items</small>${clock}</h2>${html}</section>`; }).join('');
+  syncAdds(); spy();
+}
+function itemFor(id) { const x = M[id]; const sel = document.querySelector(`[data-size="${id}"]`); if (x.sizes) { const i = sel ? +sel.value : 0; return { key: id + ':' + i, n: `${x.n} (${'SML'[i]})`, p: x.sizes[i] }; } return { key: String(id), n: x.n, p: x.p }; }
+document.addEventListener('click', e => { const a = e.target.closest('.add'); if (!a) return; const it = itemFor(+a.dataset.id); const o = order.get(it.key);
+  order.set(it.key, { n: it.n, p: it.p, qty: (o ? o.qty : 0) + 1 }); B.toast(`${it.n} added`); tray(); syncAdds(); });
+function syncAdds() { document.querySelectorAll('.add').forEach(a => { const it = itemFor(+a.dataset.id), o = order.get(it.key); a.classList.toggle('in', !!o); a.textContent = o ? '×' + o.qty : '+'; }); }
+document.addEventListener('change', e => { if (e.target.dataset.size) syncAdds(); });
+function tray() { let n = 0, t = 0; order.forEach(o => { n += o.qty; t += o.qty * o.p; }); $('trayN').textContent = `${n} item${n === 1 ? '' : 's'}`; $('trayT').textContent = B.rs(t); $('tray').classList.toggle('show', n > 0); $('oTot').textContent = B.rs(t);
+  $('olist').innerHTML = [...order].map(([k, o]) => `<li><span>${esc(o.n)}</span><button data-k="${k}" data-d="-1" aria-label="One less">−</button><b>${o.qty}</b><button data-k="${k}" data-d="1" aria-label="One more">+</button><span style="flex:0;min-width:70px;text-align:right">${B.rs(o.qty * o.p)}</span></li>`).join(''); }
+$('olist').onclick = e => { const b = e.target.closest('button'); if (!b) return; const o = order.get(b.dataset.k); o.qty += +b.dataset.d; if (o.qty <= 0) order.delete(b.dataset.k); tray(); syncAdds(); if (!order.size) $('osheet').classList.remove('show'); };
+$('trayOpen').onclick = () => $('osheet').classList.add('show');
+$('oX').onclick = () => $('osheet').classList.remove('show');
+$('oClear').onclick = () => { order.clear(); tray(); syncAdds(); $('osheet').classList.remove('show'); };
+$('oSend').onclick = () => { let t = 0; const lines = [...order.values()].map(o => { t += o.qty * o.p; return `${o.qty} × ${o.n} (${B.rs(o.qty * o.p)})`; });
+  $('osheet').classList.remove('show'); B.send(`Hi Babbas! I'd like to order:\n${lines.join('\n')}\nTotal: ${B.rs(t)}\nDine-in / takeaway (₹${B.parcel} parcel per container)`, 'Order ready', 'Babbas confirms your order and the final bill when they reply.'); };
+$('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+$('pf').onclick = e => { const b = e.target.closest('button'); if (!b) return; pf = b.dataset.p; [...$('pf').children].forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); render(); };
+let io; function spy() { io && io.disconnect(); io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { const c = decodeURIComponent(x.target.id); document.querySelectorAll('#tabs a').forEach(a => { const on = a.dataset.c === c; a.classList.toggle('on', on); if (on) a.scrollIntoView({ inline: 'center', block: 'nearest' }); }); } }), { rootMargin: '-150px 0px -70% 0px' });
+  document.querySelectorAll('.cat').forEach(s => io.observe(s)); }
+})();
+</script>
+</body></html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Babbas Cafe & Ice Cream Parlour, Udupi · Concept redesign by Navanta</title>
+<meta name="description" content="Concept redesign by Navanta Studio for Babbas Cafe & Ice Cream Parlour, Udupi. Not the official website.">
+<meta property="og:title" content="Babbas, Udupi · a concept redesign by Navanta">
+<meta property="og:description" content="Ice creams, sundaes and chaat, with Babba as your host. A concept by Navanta Studio.">
+<meta property="og:image" content="https://www.navantastudio.in/babbas/img/face.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@600;800&family=Mukta:wght@400;600;700&family=Noto+Sans+Kannada:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="babbas.css">
+<style>
+/* hero · the Gudbud build */
+.hero{position:relative;height:250vh;background:radial-gradient(120% 70% at 80% 30%,#ffe7ad 0,rgba(255,231,173,0) 60%),var(--cream)}
+.hero .stick{position:sticky;top:72px;height:calc(100vh - 72px);min-height:560px;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px}
+.hero h1{font-size:clamp(44px,6.4vw,84px);color:var(--maroon)}
+.hero h1 em{font-style:normal;color:var(--cocoa);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:.12em;text-underline-offset:.1em;text-decoration-skip-ink:none}
+.hero .kn{font-family:"Noto Sans Kannada";font-size:18px;color:var(--maroon);display:inline-flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero .lead{margin:18px 0 26px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.stage{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+.glass{width:min(300px,62vw);height:auto;overflow:visible}
+.layer{transition:transform .55s var(--ease),opacity .4s}
+.babba{position:absolute;left:-6%;bottom:6%;width:min(150px,26vw);transform-origin:50% 95%;cursor:pointer;transition:transform .35s var(--ease);filter:drop-shadow(0 10px 14px rgba(43,20,16,.25))}
+.babba.hop{animation:hop .6s var(--ease)}
+@keyframes hop{30%{transform:translateY(-26px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.bubble{position:absolute;left:4%;top:10%;max-width:230px;background:#fff;border:2px solid var(--cocoa);border-radius:20px 20px 20px 4px;padding:10px 14px;font-weight:700;font-size:17px;line-height:1.3;box-shadow:4px 4px 0 var(--cocoa);transition:opacity .25s}
+.steps{position:absolute;right:0;top:50%;transform:translateY(-50%);display:grid;gap:8px;list-style:none}
+.steps li{font-size:14px;font-weight:700;color:#a3887b;display:flex;gap:8px;align-items:center;transition:color .3s}
+.steps li b{width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:13px}
+.steps li.on{color:var(--maroon)}
+.steps li.on b{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.gtag{position:absolute;bottom:4%;right:8%;background:var(--maroon);color:#fff;border-radius:16px;padding:10px 16px;font-weight:700;transform:rotate(-4deg);transition:opacity .4s,transform .4s var(--ease)}
+.gtag span{display:block;font:800 26px "Baloo Tamma 2";color:var(--gold)}
+@media (max-width:860px){
+  .hero{height:200vh}
+  .hero .stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:18px;gap:0;min-height:0}
+  .hero h1{font-size:clamp(36px,10vw,52px)}.hero .lead{font-size:17px;margin:10px 0 14px}.hero .kn{margin-bottom:10px;font-size:15px}
+  .hero .cta{margin-bottom:10px}.hero .cta .btn{flex:1}
+  .glass{width:auto;height:min(33vh,270px)}.steps{display:none}.bubble{font-size:15px;max-width:180px;top:2%}
+  .babba{width:min(110px,26vw);left:2%}
+}
+@media (prefers-reduced-motion:reduce){.hero{height:auto}.hero .stick{position:relative;top:0;height:auto;padding:30px 0 50px}}
+
+/* signatures */
+.sigs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:34px}
+.sig{overflow:hidden;position:relative;display:flex;flex-direction:column}
+.sig .ph{aspect-ratio:5/4;background:#2b1410 center/cover}
+.sig .bd{padding:14px 16px 18px;display:grid;gap:4px}
+.sig h3{font-size:24px;color:var(--cocoa)}
+.sig .price{font-size:24px}
+.sig.gold .ph{background:radial-gradient(circle at 30% 20%,#fff4c4,#f2b632 40%,#a86a00 90%);display:grid;place-items:center}
+.sig.gold .ph svg{width:46%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+.shim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,242,190,.75) 48%,transparent 62%);background-size:250% 100%;background-position:var(--sx,120%) 0;mix-blend-mode:screen;transition:background-position .15s}
+@media (max-width:1000px){.sigs{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+@media (max-width:560px){.sigs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -20px 0;padding:0 20px 10px}.sig{flex:0 0 72%;scroll-snap-align:start}}
+
+/* mood picker */
+.mood{background:var(--maroon);color:#fff}
+.mood h2{color:#fff}.mood .lead{color:#f4dcc4}
+.moods{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.moods .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.moods .chip[aria-pressed=true]{background:var(--gold);color:var(--cocoa);border-color:var(--gold)}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pick{background:#fff;color:var(--cocoa);border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center;animation:pop .4s var(--ease) both}
+.pick:nth-child(2){animation-delay:.07s}.pick:nth-child(3){animation-delay:.14s}
+.pick b{font-size:19px;display:block}.pick small{color:#8a6a5c}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}}
+@media (max-width:760px){.picks{grid-template-columns:1fr}}
+
+/* scoop lab */
+.lab{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.cup{position:relative;height:480px;display:flex;align-items:flex-end;justify-content:center}
+.cup svg.c{width:220px;position:relative;z-index:2}
+.scoop{position:absolute;width:150px;height:150px;border-radius:50%;left:50%;margin-left:-75px;z-index:1;box-shadow:inset -14px -18px 0 rgba(0,0,0,.08),inset 10px 12px 0 rgba(255,255,255,.35);animation:drop .5s var(--ease) both}
+@keyframes drop{from{transform:translateY(-220px)}70%{transform:translateY(6px) scaleY(.92)}}
+.cup .empty{position:absolute;bottom:200px;left:0;right:0;text-align:center;color:#a3887b;font-weight:700}
+.flv{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.flv button{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 14px 6px 8px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:600;font-size:16px}
+.flv button i{width:28px;height:28px;border-radius:50%;box-shadow:inset -3px -4px 0 rgba(0,0,0,.1)}
+.flv button:disabled{opacity:.45}
+.tot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.tot .price{font-size:34px}
+@media (max-width:860px){.lab{grid-template-columns:1fr}.cup{height:380px}.cup svg.c{width:170px}.scoop{width:116px;height:116px;margin-left:-58px}}
+
+/* menu preview */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.cat{padding:20px;text-decoration:none;display:grid;gap:6px;transition:transform .2s var(--ease)}
+.cat:hover{transform:translateY(-4px)}
+.cat h3{font-size:26px;color:var(--maroon)}.cat p{font-size:15px;color:#7a5a4c}
+@media (max-width:860px){.cats{grid-template-columns:1fr 1fr}}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.why div{padding:22px}.why svg{width:46px;height:46px;margin-bottom:10px}
+.why h3{font-size:24px}.why p{font-size:16px;color:#6a4a3c}
+@media (max-width:860px){.why{grid-template-columns:1fr 1fr}}
+
+/* booking */
+.bookg{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.bookg .card{padding:28px}
+.seat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seat label{position:relative;display:block}
+.seat input{position:absolute;opacity:0}
+.seat span{display:block;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;background:#fff;text-align:center}
+.seat input:checked+span{border-color:var(--maroon);background:#fbe9e3;color:var(--maroon)}
+.seat input:focus-visible+span{outline:3px solid var(--violet)}
+.cel{background:#f6e2b9}
+@media (max-width:860px){.bookg{grid-template-columns:1fr}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:stretch}
+.map{position:relative;border-radius:var(--r);overflow:hidden;min-height:380px;background:#f3e6c8;border:1px solid var(--line)}
+.map svg{width:100%;height:100%;position:absolute;inset:0}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map .load{position:absolute;left:50%;bottom:20px;transform:translateX(-50%)}
+.facts{padding:26px;display:grid;gap:14px;align-content:start}
+.facts dt{font-weight:700;color:var(--maroon);font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.facts dd{margin-bottom:6px}
+@media (max-width:860px){.visit{grid-template-columns:1fr}.map{min-height:300px}}
+</style>
+</head>
+<body data-root="./">
+
+<!-- 1 · HERO: the Gudbud build -->
+<section class="hero" id="top" aria-label="Welcome">
+ <div class="stick wrap">
+  <div>
+   <span class="kn" lang="kn">ಬನ್ನಿ! <span style="font-family:Mukta">Come in, Udupi</span></span>
+   <h1>Babba's been <em>expecting you.</em></h1>
+   <p class="lead">Ice creams made with fresh cow milk and real fruit pulp*, loaded sundaes, falooda and a live chaat counter. Opposite Bhujanga Park, Ajjarkad.</p>
+   <div class="cta"><a class="btn p" href="#book">Book a table</a><a class="btn o" href="menu/">See the menu</a></div>
+   <span class="open" data-open></span>
+  </div>
+  <div class="stage" id="stage">
+   <div class="bubble" id="bubble" aria-live="polite">Bale! Scroll down, I'll build you a Gudbud.</div>
+   <svg class="glass" viewBox="0 0 240 420" aria-label="A Gudbud sundae glass filling up layer by layer" role="img">
+    <defs>
+     <clipPath id="gc"><path d="M40 70 L200 70 L178 300 Q120 322 62 300 Z"/></clipPath>
+     <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+     <radialGradient id="gold" cx=".3" cy=".3"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#F2B632"/><stop offset="1" stop-color="#b07a10"/></radialGradient>
+    </defs>
+    <!-- glass back -->
+    <path d="M40 70 L200 70 L178 300 Q120 322 62 300 Z" fill="#fff" fill-opacity=".45" stroke="#2B1410" stroke-width="3"/>
+    <g clip-path="url(#gc)">
+     <g class="layer" data-s="0"><rect x="30" y="250" width="190" height="80" fill="#ffe3a8"/>
+      <rect x="58" y="262" width="22" height="22" rx="4" fill="#f28c38"/><rect x="92" y="274" width="20" height="20" rx="4" fill="#9ccf6b"/><rect x="126" y="260" width="22" height="22" rx="4" fill="#f2c94c"/><rect x="156" y="276" width="18" height="18" rx="4" fill="#e8475f"/><rect x="74" y="288" width="18" height="18" rx="4" fill="#f2c94c"/><rect x="132" y="290" width="18" height="18" rx="4" fill="#9ccf6b"/></g>
+     <g class="layer" data-s="1"><rect x="30" y="190" width="190" height="62" fill="#e8475f" opacity=".9"/><path d="M30 196 Q70 186 120 196 T220 196" stroke="#fff" stroke-opacity=".4" stroke-width="5" fill="none"/></g>
+     <g class="layer" data-s="2"><rect x="30" y="140" width="190" height="52" fill="#fff4dc"/><circle cx="80" cy="160" r="6" fill="#f28c38"/><circle cx="150" cy="166" r="6" fill="#9ccf6b"/><circle cx="118" cy="152" r="5" fill="#e8475f"/></g>
+    </g>
+    <!-- scoops on top -->
+    <g class="layer" data-s="3"><circle cx="78" cy="78" r="40" fill="#f6a5b8"/><circle cx="162" cy="78" r="40" fill="#b9d48f"/><circle cx="120" cy="52" r="44" fill="#fff4dc"/>
+     <path d="M48 96 q10 10 20 0 q10 10 20 0 M132 96 q10 10 20 0 q10 10 20 0" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none"/></g>
+    <g class="layer" data-s="4" fill="#c98a4b"><path d="M90 40l8-4 3 8-8 3z"/><path d="M128 24l9 1-2 8-8-2z"/><path d="M150 54l7-5 4 7-7 4z"/><path d="M70 62l8-2 1 8-8 1z"/><path d="M112 70l9-3 2 8-9 2z"/><path d="M176 70l6-5 5 6-6 5z"/></g>
+    <g class="layer" data-s="5"><path d="M104 14 l22 -8 l10 18 l-20 10 z" fill="url(#gold)" stroke="#a86a00"/><path d="M146 30 l14 -4 l5 12 l-14 5 z" fill="url(#gold)"/><path d="M80 32 l12 -6 l6 11 l-12 6 z" fill="url(#gold)"/>
+     <circle cx="132" cy="6" r="3" fill="#fff6c8"/><circle cx="96" cy="22" r="2" fill="#fff6c8"/></g>
+    <!-- glass front, stem, base -->
+    <path d="M40 70 L200 70 L178 300 Q120 322 62 300 Z" fill="url(#gl)" stroke="#2B1410" stroke-width="4"/>
+    <path d="M112 312 h16 v70 h-16z" fill="#fff" fill-opacity=".6" stroke="#2B1410" stroke-width="4"/>
+    <ellipse cx="120" cy="392" rx="64" ry="14" fill="#fff" fill-opacity=".6" stroke="#2B1410" stroke-width="4"/>
+    <path d="M190 40 L176 300" stroke="#2B1410" stroke-width="5" stroke-linecap="round"/><circle cx="190" cy="36" r="6" fill="#2B1410"/>
+   </svg>
+   <img class="babba" id="babba" src="img/babba.png" alt="Babba, the Babbas mascot, holding ice creams" width="177" height="330">
+   <ol class="steps" id="steps" aria-hidden="true"><li><b>1</b>Fresh fruit</li><li><b>2</b>Jelly</li><li><b>3</b>Cream</li><li><b>4</b>Three scoops</li><li><b>5</b>Nuts</li><li><b>6</b>24K gold</li></ol>
+   <div class="gtag" id="gtag" style="opacity:0">Gold Gudbud<span>₹699</span></div>
+  </div>
+ </div>
+</section>
+<svg class="drip" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:#fffbf2"><path fill="#FFF6E5" d="M0 0h1440v20c-30 0-40 34-70 34s-30-24-60-24-40 40-80 40-40-38-80-38-30 14-60 14-50-30-90-30-40 46-90 46-40-36-80-36-30 10-60 10-60-22-100-22-40 30-80 30-50-26-90-26-40 40-80 40-40-34-80-34-20 8-50 8-60-24-100-24-40 26-70 26-40-18-70-18-30 30-60 30S30 20 0 20z"/></svg>
+
+<!-- 2 · SIGNATURES -->
+<section class="sec" style="background:var(--paper)" aria-labelledby="sigT">
+ <div class="wrap">
+  <span class="eb">Babbas specials</span><h2 id="sigT">Order these. Thank Babba later.</h2>
+  <div class="sigs">
+   <article class="sig card reveal"><div class="ph" style="background-image:url(img/adde.jpg)" role="img" aria-label="Babbas Adde served on a banana leaf"></div><div class="bd"><span class="tag">Tulunadu</span><h3>Babbas Adde</h3><span class="price">₹199</span></div></article>
+   <article class="sig card reveal"><div class="ph" style="background-image:url(img/gunda.jpg)" role="img" aria-label="Babbas Gunda sundae"></div><div class="bd"><span class="tag">Tulunadu</span><h3>Babbas Gunda</h3><span class="price">₹220</span></div></article>
+   <article class="sig card gold reveal" data-shim><div class="ph"><svg viewBox="0 0 60 90"><path d="M10 20h40l-6 44q-14 6-28 0z" fill="#fff" fill-opacity=".7" stroke="#6B0F1A" stroke-width="3"/><circle cx="22" cy="18" r="10" fill="#f6a5b8"/><circle cx="38" cy="18" r="10" fill="#b9d48f"/><circle cx="30" cy="11" r="11" fill="#fff4dc"/><path d="M27 66h6v14h-6z M16 84h28" stroke="#6B0F1A" stroke-width="3"/></svg></div><i class="shim"></i><div class="bd"><span class="tag">24K golden</span><h3>Gold Gudbud</h3><span class="price">₹699</span></div></article>
+   <article class="sig card gold reveal" data-shim><div class="ph"><svg viewBox="0 0 60 90"><path d="M8 24q22 10 44 0l-8 30q-14 8-28 0z" fill="#fff" fill-opacity=".7" stroke="#6B0F1A" stroke-width="3"/><circle cx="30" cy="18" r="13" fill="#6b3a24"/><path d="M22 8l6-6 6 6-6 4z" fill="#F2B632"/><path d="M27 58h6v20h-6z M16 82h28" stroke="#6B0F1A" stroke-width="3"/></svg></div><i class="shim"></i><div class="bd"><span class="tag">24K golden</span><h3>Golden Beauty</h3><span class="price">₹999</span></div></article>
+   <article class="sig card reveal" data-shim><div class="ph" style="background-image:url(img/kazhana.jpg)" role="img" aria-label="Khazana, a gold-topped sundae"></div><i class="shim"></i><div class="bd"><span class="tag">24K golden</span><h3>Khazana</h3><span class="price">₹1,299</span></div></article>
+  </div>
+ </div>
+</section>
+<svg class="drip" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:#6B0F1A"><path fill="#fffbf2" d="M0 0h1440v26c-40 0-50 30-90 30s-40-28-80-28-30 36-70 36-50-34-90-34-40 18-80 18-40-30-80-30-50 40-100 40-40-36-80-36-30 12-60 12-50-20-90-20-40 34-80 34-40-30-80-30-30 14-70 14-50-28-100-28-40 30-80 30-40-24-70-24S30 26 0 26z"/></svg>
+
+<!-- 3 · MOOD PICKER -->
+<section class="sec mood" aria-labelledby="moodT">
+ <div class="wrap">
+  <span class="eb" style="color:var(--gold)">Can't decide?</span><h2 id="moodT">What's the mood today?</h2>
+  <p class="lead">Tap one and Babba picks three from the menu.</p>
+  <div class="moods" role="group" aria-label="Moods" id="moods"></div>
+  <div class="picks" id="picks" aria-live="polite"></div>
+ </div>
+</section>
+<svg class="drip" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background:#FFF6E5"><path fill="#6B0F1A" d="M0 0h1440v20c-30 0-40 34-70 34s-30-24-60-24-40 40-80 40-40-38-80-38-30 14-60 14-50-30-90-30-40 46-90 46-40-36-80-36-30 10-60 10-60-22-100-22-40 30-80 30-50-26-90-26-40 40-80 40-40-34-80-34-20 8-50 8-60-24-100-24-40 26-70 26-40-18-70-18-30 30-60 30S30 20 0 20z"/></svg>
+
+<!-- 4 · SCOOP LAB -->
+<section class="sec" id="lab" aria-labelledby="labT">
+ <div class="wrap lab">
+  <div class="cup" id="cup" aria-hidden="true">
+   <p class="empty" id="empty">Your cup is empty.<br>Pick a flavour →</p>
+   <svg class="c" viewBox="0 0 200 150"><path d="M10 10h180l-22 126q-2 10-12 10H44q-10 0-12-10z" fill="#6B0F1A"/><path d="M10 10h180" stroke="#2B1410" stroke-width="6" stroke-linecap="round"/><text x="100" y="92" text-anchor="middle" font-family="Baloo Tamma 2" font-weight="800" font-size="34" fill="#F2B632">Babbas</text></svg>
+  </div>
+  <div>
+   <span class="eb">Scoop Lab</span><h2 id="labT">Build your own cup.</h2>
+   <p class="lead">Up to three scoops. Babba keeps the total; you send it ahead on WhatsApp.</p>
+   <div class="flv" id="flv" role="group" aria-label="Flavours"></div>
+   <div class="tot"><div><small>Your cup</small><div id="cupList" style="font-weight:700">Nothing yet</div></div><span class="price" id="cupTot" style="margin-left:auto">₹0</span></div>
+   <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn p" id="cupSend" disabled>Send my cup on WhatsApp</button><button class="btn o" id="cupUndo" disabled>Remove last scoop</button></div>
+   <p style="font-size:14px;color:#8a6a5c;margin-top:10px">Scoop prices from the April 2025 menu, to be confirmed.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 5 · MENU PREVIEW -->
+<section class="sec" style="background:var(--paper);padding-top:70px" aria-labelledby="menuT">
+ <div class="wrap">
+  <span class="eb">The menu</span><h2 id="menuT">210 things on the menu. All of them here.</h2>
+  <p class="lead">Searchable, with prices, and nothing hidden in blurry photos.</p>
+  <div class="cats" id="cats"></div>
+  <p style="margin-top:26px"><a class="btn p" href="menu/">Open the full menu</a></p>
+ </div>
+</section>
+
+<!-- 6 · WHY BABBAS -->
+<section class="sec" aria-labelledby="whyT">
+ <div class="wrap">
+  <span class="eb">In Babbas' own words</span><h2 id="whyT">Why Babbas?</h2>
+  <div class="why">
+   <div class="card reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#6B0F1A" stroke-width="3" stroke-linejoin="round"><path d="M16 6h16v8l4 6v22H12V20l4-6z"/><path d="M12 26h24"/></svg><h3>Fresh cow milk</h3><p>The base of every scoop.</p></div>
+   <div class="card reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#6B0F1A" stroke-width="3"><circle cx="24" cy="28" r="14"/><path d="M24 14c0-6 4-8 8-8M24 14c-3-4-8-4-10-2"/></svg><h3>Real fruit pulp</h3><p>Mango, sitaphal, jackfruit, tender coconut.</p></div>
+   <div class="card reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#6B0F1A" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="16"/><path d="M13 13l22 22"/></svg><h3>No artificial flavours</h3><p>Their promise, scoop after scoop.</p></div>
+   <div class="card reveal"><svg viewBox="0 0 48 48" fill="none" stroke="#6B0F1A" stroke-width="3" stroke-linecap="round"><path d="M8 30h32M12 30v10h24V30M16 22c0-4 4-4 4-8M24 22c0-4 4-4 4-8M32 22c0-4 4-4 4-8"/></svg><h3>Live kitchen</h3><p>Chaat, pizza and pav bhaji made in front of you.</p></div>
+  </div>
+  <p style="font-size:14px;color:#8a6a5c;margin-top:14px">* Claims as stated by Babbas on their current website.</p>
+ </div>
+</section>
+
+<!-- 7 · BOOK + CELEBRATIONS -->
+<section class="sec cel" id="book" aria-labelledby="bookT">
+ <div class="wrap bookg">
+  <div>
+   <span class="eb">Book a table</span><h2 id="bookT">Save a spot. Babba saves the best seat.</h2>
+   <p class="lead" style="margin-top:14px">Fill this in and it goes to Babbas on WhatsApp. Your table is confirmed once they reply.</p>
+   <p style="margin-top:16px"><span class="open" data-open></span></p>
+  </div>
+  <form class="card f" id="bookF" novalidate>
+   <div class="two"><label>Name<input name="name" autocomplete="name" required><span class="err"></span></label><label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" required><span class="err"></span></label></div>
+   <div class="two"><label>Date<input name="date" type="date" required><span class="err"></span></label><label>Time<select name="time" required></select><span class="err"></span></label></div>
+   <div class="two"><label>Guests<select name="guests"></select></label><label>Occasion<select name="occasion"><option>Just hanging out</option><option>Birthday</option><option>Date</option><option>Family outing</option><option>Friends' meet-up</option></select></label></div>
+   <fieldset style="border:0"><legend style="font-weight:600;font-size:16px;margin-bottom:6px">Seating</legend><div class="seat"><label><input type="radio" name="seat" value="Indoor" checked><span>Indoor</span></label><label><input type="radio" name="seat" value="Outdoor"><span>Outdoor</span></label></div></fieldset>
+   <label>Note <small style="font-weight:400">(optional)</small><textarea name="note" placeholder="High chair, wheelchair access, a cake surprise…"></textarea></label>
+   <button class="btn p" type="submit">Send booking request</button>
+   <p style="font-size:13px;color:#8a6a5c">We only use these details to arrange your table. Nothing is stored on this site.</p>
+  </form>
+ </div>
+</section>
+<section class="sec" id="celebrate" aria-labelledby="celT" style="background:var(--paper)">
+ <div class="wrap bookg">
+  <div>
+   <span class="eb">Celebrations</span><h2 id="celT">Parties, cakes and catering.</h2>
+   <p class="lead" style="margin-top:14px">Birthdays at the parlour, cakes to order, or Babbas at your event. Tell Babba the plan.</p>
+  </div>
+  <form class="card f" id="celF" novalidate>
+   <div class="two"><label>Name<input name="name" autocomplete="name" required><span class="err"></span></label><label>Phone<input name="phone" type="tel" inputmode="tel" required><span class="err"></span></label></div>
+   <div class="two"><label>Date<input name="date" type="date" required><span class="err"></span></label><label>Guests<input name="guests" type="number" min="1" inputmode="numeric" placeholder="About how many?"></label></div>
+   <fieldset style="border:0"><legend style="font-weight:600;font-size:16px;margin-bottom:6px">What do you need?</legend><div class="seg" id="ctype"><button type="button" class="chip on" aria-pressed="true">Party</button><button type="button" class="chip" aria-pressed="false">Cake</button><button type="button" class="chip" aria-pressed="false">Catering</button></div></fieldset>
+   <label>Budget<select name="budget"><option>Not sure yet</option><option>Under ₹5,000</option><option>₹5,000 – ₹15,000</option><option>₹15,000 – ₹40,000</option><option>Above ₹40,000</option></select></label>
+   <label>Tell us more <small style="font-weight:400">(optional)</small><textarea name="note"></textarea></label>
+   <button class="btn p" type="submit">Send enquiry</button>
+  </form>
+ </div>
+</section>
+
+<!-- 8 · VISIT -->
+<section class="sec" id="visit" aria-labelledby="visitT">
+ <div class="wrap">
+  <span class="eb">Visit</span><h2 id="visitT">Opposite Bhujanga Park.</h2>
+  <div class="visit" style="margin-top:28px">
+   <div class="map" id="map">
+    <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-label="Illustrated map: Babbas sits opposite Bhujanga Park in Ajjarkad" role="img">
+     <rect width="600" height="400" fill="#f3e6c8"/>
+     <path d="M-10 250 C150 230 300 270 620 240" stroke="#fff" stroke-width="38" fill="none"/><path d="M-10 250 C150 230 300 270 620 240" stroke="#e7d3a7" stroke-width="2" stroke-dasharray="14 12" fill="none"/>
+     <path d="M330 -10 C320 120 350 260 330 410" stroke="#fff" stroke-width="28" fill="none"/>
+     <rect x="70" y="60" width="210" height="140" rx="26" fill="#A9C48A"/><circle cx="120" cy="110" r="22" fill="#8bb06a"/><circle cx="190" cy="140" r="28" fill="#8bb06a"/><circle cx="240" cy="96" r="18" fill="#8bb06a"/>
+     <text x="175" y="185" text-anchor="middle" font-family="Mukta" font-weight="700" font-size="18" fill="#2f4a1c">Bhujanga Park</text>
+     <rect x="380" y="276" width="150" height="80" rx="14" fill="#fff" stroke="#6B0F1A" stroke-width="3"/>
+     <text x="455" y="322" text-anchor="middle" font-family="Baloo Tamma 2" font-weight="800" font-size="24" fill="#6B0F1A">Babbas</text>
+     <g transform="translate(455 270)"><path d="M0 0c-16-20-24-32-24-44a24 24 0 0 1 48 0c0 12-8 24-24 44z" fill="#6B0F1A"/><circle cy="-44" r="9" fill="#F2B632"/></g>
+     <text x="40" y="380" font-family="Mukta" font-size="15" fill="#8a6a5c">Ajjarkad, Brahmagiri · not to scale</text>
+    </svg>
+    <button class="btn p load" id="loadMap">Load live Google map</button>
+   </div>
+   <dl class="card facts">
+    <div><dt>Address</dt><dd>A1–A3, Shivadhama Arindam Building, opposite Bhujanga Park, Ajjarkad, Brahmagiri, Udupi 576101</dd></div>
+    <div><dt>Hours</dt><dd>10:30 AM – 11 PM daily <small>(to be confirmed)</small><br>Chaat counter 12:30 PM – 10:30 PM</dd></div>
+    <div><dt>Good to know</dt><dd>Outdoor seating · wheelchair-accessible seating · parking · takeaway and delivery</dd></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn p" href="https://www.google.com/maps/dir/?api=1&destination=13.3304621,74.7446673" target="_blank" rel="noopener">Directions</a><a class="btn o" href="tel:+918762653456">Call</a><a class="btn o" href="https://maps.google.com/maps?cid=10539995216875678830" target="_blank" rel="noopener">Google listing</a></div>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<script src="babbas.js"></script>
+<script>
+(() => {
+const B = window.BB, $ = id => document.getElementById(id), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 1 · Gudbud build + Babba reacts ---------- */
+const layers = [...document.querySelectorAll('.layer')], steps = [...document.querySelectorAll('#steps li')], bub = $('bubble'), babba = $('babba'), gtag = $('gtag'), hero = document.querySelector('.hero');
+const LINES = ['Bale! Scroll down, I\'ll build you a Gudbud.', 'Fresh fruit first…', 'Now the jelly!', 'A layer of cream.', 'Three scoops. Never two.', 'Nuts. Lots of nuts.', 'And… 24K gold. Ta-da!'];
+const sleeping = !B.isOpen();
+let lastStep = -1;
+function build(stepF) {                 // stepF: 0…6 (how many layers are in)
+  layers.forEach((l, i) => { const k = Math.max(0, Math.min(1, stepF - i)); l.style.opacity = k; l.style.transform = `translateY(${(1 - k) * -120}px)`; });
+  const s = Math.floor(stepF + .001);
+  steps.forEach((li, i) => li.classList.toggle('on', i < s));
+  gtag.style.opacity = s >= 6 ? 1 : 0; gtag.style.transform = s >= 6 ? 'rotate(-4deg)' : 'rotate(-4deg) translateY(16px)';
+  if (s !== lastStep) { lastStep = s; if (!(sleeping && s === 0)) bub.textContent = LINES[Math.min(s, 6)]; if (s === 6) hopB(); }
+}
+function hopB() { babba.classList.remove('hop'); void babba.offsetWidth; babba.classList.add('hop'); }
+if (sleeping) bub.textContent = 'Zzz… Babba is resting. Back at 10:30 AM (hours to be confirmed).';
+if (reduce) build(6);
+else {
+  const onScroll = () => { const r = hero.getBoundingClientRect(), span = hero.offsetHeight - innerHeight; const p = Math.max(0, Math.min(1, -r.top / (span * .85))); build(p * 6); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+}
+// Babba leans toward the pointer (desktop) and hops when tapped
+addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || reduce) return; const r = babba.getBoundingClientRect(); const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth; babba.style.transform = `rotate(${Math.max(-8, Math.min(8, dx * 18))}deg)`; }, { passive: true });
+const TAPS = ['Ha! That tickles.', 'Try the Adde. Trust me.', 'Babba never shares his Khazana.', 'Chaat counter opens at 12:30!'];
+babba.addEventListener('click', () => { hopB(); bub.textContent = TAPS[Math.floor(Math.random() * TAPS.length)]; });
+addEventListener('bb:sent', () => { hopB(); bub.textContent = 'Request ready! Wait for Babbas to reply.'; });
+
+/* ---------- 24K shimmer ---------- */
+document.querySelectorAll('[data-shim]').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.querySelector('.shim').style.setProperty('--sx', (100 - (e.clientX - r.left) / r.width * 100) + '%'); }));
+if (!reduce && 'DeviceOrientationEvent' in window) addEventListener('deviceorientation', e => { if (e.gamma == null) return; const v = 50 - e.gamma * 2; document.querySelectorAll('.shim').forEach(s => s.style.setProperty('--sx', v + '%')); });
+
+/* ---------- 3 · mood picker ---------- */
+const MOODS = { 'Hot day': [['Watermelon Mojito', 140, 'Coolers'], ['Tender Coconut scoop', 80, 'Scoops'], ['Mango Lassi', 100, 'Coolers']],
+  'Date night': [['Tiramisu sundae', 180, 'Sundaes'], ['Queen of Rose', 199, 'Mocktails'], ['Chocolate Divine', 180, 'Sundaes']],
+  'Kids in tow': [['Oreo Milkshake', 120, 'Milkshakes'], ['Cheese Corn Pizza (S)', 139, 'Pizza'], ['Strawberry scoop', 50, 'Scoops']],
+  'Under ₹100': [['Vada Pav', 45, 'Chaat'], ['Pani Puri', 35, 'Chaat'], ['Butterscotch scoop', 60, 'Scoops']],
+  'Go big': [['Khazana', 1299, '24K golden sundae'], ['Chocolate Stadium', 249, 'Sundaes'], ['Babbas Special Veg Supreme Pizza (L)', 349, 'Pizza']] };
+const mw = $('moods');
+Object.keys(MOODS).forEach((k, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = k; b.setAttribute('aria-pressed', i === 0); b.onclick = () => pickMood(k); mw.appendChild(b); });
+function pickMood(k) { [...mw.children].forEach(b => b.setAttribute('aria-pressed', b.textContent === k));
+  $('picks').innerHTML = MOODS[k].map(([n, p, c]) => `<div class="pick"><div><b>${n}</b><small>${c}</small></div><span class="price" style="font-size:24px">${B.rs(p)}</span></div>`).join(''); }
+pickMood('Hot day');
+
+/* ---------- 4 · Scoop Lab ---------- */
+const FL = [['Vanilla', 50, '#f7ecd0'], ['Strawberry', 50, '#f6a5b8'], ['Alphonso Mango', 60, '#ffc24a'], ['Pista', 60, '#b9d48f'], ['Chocolate', 60, '#6b3a24'], ['Butterscotch', 60, '#e0a95a'], ['Chikoo', 60, '#b08359'], ['Sitaphal', 70, '#ece6cf'], ['Kulfi', 70, '#f1d9a0'], ['Tender Coconut', 80, '#fbf6ea'], ['Red Velvet', 80, '#b3243a'], ['Blueberry', 80, '#6a5fb5'], ['Strawberry Cheesecake', 100, '#f3c1c9']];
+const cup = [], fw = $('flv');
+FL.forEach(([n, p, c]) => { const b = document.createElement('button'); b.innerHTML = `<i style="background:${c}"></i>${n} <span style="color:#8a6a5c">${B.rs(p)}</span>`; b.onclick = () => add([n, p, c]); fw.appendChild(b); });
+function draw() {
+  const cupEl = $('cup'); cupEl.querySelectorAll('.scoop').forEach(s => s.remove());
+  const mob = innerWidth <= 860, h = mob ? 116 : 150, base = mob ? 100 : 128;
+  cup.forEach(([n, p, c], i) => { const s = document.createElement('div'); s.className = 'scoop'; s.style.background = c; s.style.bottom = (base + i * h * .62) + 'px'; s.style.zIndex = 1 + i; if (i < cup.length - 1) s.style.animation = 'none'; cupEl.appendChild(s); });
+  $('empty').style.display = cup.length ? 'none' : '';
+  $('cupList').textContent = cup.length ? cup.map(x => x[0]).join(' + ') : 'Nothing yet';
+  $('cupTot').textContent = B.rs(cup.reduce((a, x) => a + x[1], 0));
+  $('cupSend').disabled = $('cupUndo').disabled = !cup.length;
+  [...fw.children].forEach(b => b.disabled = cup.length >= 3);
+}
+function add(f) { if (cup.length >= 3) return; cup.push(f); draw(); if (cup.length === 3) B.toast('Three scoops. Babba approves!'); }
+$('cupUndo').onclick = () => { cup.pop(); draw(); };
+$('cupSend').onclick = () => { const t = cup.reduce((a, x) => a + x[1], 0);
+  B.send(`Hi Babbas! I'd like a cup with:\n${cup.map((x, i) => `${i + 1}. ${x[0]} (${B.rs(x[1])})`).join('\n')}\nTotal: ${B.rs(t)}\nFor: dine-in / takeaway (₹${B.parcel} parcel charge per container)`, 'Your cup is ready', 'Babbas confirms your order when they reply.'); dispatchEvent(new Event('bb:sent')); };
+draw(); addEventListener('resize', draw);
+
+/* ---------- 5 · menu preview ---------- */
+fetch('menu.json').then(r => r.json()).then(M => {
+  const cats = {}; M.forEach(x => (cats[x.c] = cats[x.c] || []).push(x));
+  const pick = ['Sundaes', 'Scoops', 'Falooda', 'Milkshakes', 'Chaat', 'Pizza', 'Burgers', 'Coolers'];
+  $('cats').innerHTML = pick.map(c => { const xs = cats[c], lo = Math.min(...xs.map(x => x.p)); return `<a class="card cat reveal in" href="menu/#${encodeURIComponent(c)}"><h3>${c}</h3><p>${xs.length} items · from ${B.rs(lo)}</p><p style="color:#2B1410">${xs.slice(0, 3).map(x => x.n).join(', ')}…</p></a>`; }).join('');
+}).catch(() => {});
+
+/* ---------- 7 · booking + celebrations ---------- */
+const bf = $('bookF'), cf = $('celF');
+const pad = n => String(n).padStart(2, '0'), today = new Date(), iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+[bf.date, cf.date].forEach(d => d.min = iso(today));
+bf.date.value = iso(today);
+bf.guests.innerHTML = Array.from({ length: 15 }, (_, i) => `<option value="${i + 1}" ${i === 1 ? 'selected' : ''}>${i + 1}${i === 14 ? '+' : ''} ${i ? 'guests' : 'guest'}</option>`).join('');
+const fmt = m => { const h = Math.floor(m / 60), mm = m % 60; return `${(h + 11) % 12 + 1}:${pad(mm)} ${h < 12 ? 'AM' : 'PM'}`; };
+function slots() { // only opening hours; last table 30 min before closing; nothing in the past today
+  const open = B.open[0] * 60 + B.open[1], last = B.close[0] * 60 + B.close[1] - 30, isToday = bf.date.value === iso(new Date());
+  const now = B.now(), out = [];
+  for (let m = open; m <= last; m += 30) if (!isToday || m > now + 15) out.push(m);
+  bf.time.innerHTML = out.length ? out.map(m => `<option value="${m}">${fmt(m)}</option>`).join('') : '<option value="">No more tables today</option>';
+}
+bf.date.addEventListener('change', slots); slots();
+function check(f, fields) { let ok = true;
+  fields.forEach(n => { const el = f[n], lab = el.closest('label'), er = lab.querySelector('.err'); let msg = '';
+    if (!el.value.trim()) msg = 'Please fill this in.';
+    else if (n === 'phone' && el.value.replace(/\D/g, '').replace(/^91/, '').length !== 10) msg = 'Enter a 10-digit mobile number.';
+    else if (n === 'name' && el.value.trim().length < 2) msg = 'Please enter your name.';
+    else if (n === 'date' && el.value < iso(new Date())) msg = 'Pick today or a later date.';
+    lab.classList.toggle('bad', !!msg); er.textContent = msg; if (msg && ok) { ok = false; el.focus(); } });
+  return ok; }
+const nice = v => new Date(v + 'T00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+bf.addEventListener('submit', e => { e.preventDefault(); if (!check(bf, ['name', 'phone', 'date', 'time'])) return;
+  const msg = `Hi Babbas! I'd like to book a table.\nName: ${bf.name.value.trim()}\nPhone: ${bf.phone.value.trim()}\nDate: ${nice(bf.date.value)}, ${fmt(+bf.time.value)}\nGuests: ${bf.guests.value} (${bf.seat.value})\nOccasion: ${bf.occasion.value}${bf.note.value.trim() ? `\nNote: ${bf.note.value.trim()}` : ''}`;
+  B.send(msg); dispatchEvent(new Event('bb:sent')); });
+const ct = $('ctype'); ct.onclick = e => { const b = e.target.closest('button'); if (!b) return; [...ct.children].forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); };
+cf.addEventListener('submit', e => { e.preventDefault(); if (!check(cf, ['name', 'phone', 'date'])) return;
+  const type = ct.querySelector('.on').textContent;
+  B.send(`Hi Babbas! I have a ${type.toLowerCase()} enquiry.\nName: ${cf.name.value.trim()}\nPhone: ${cf.phone.value.trim()}\nDate: ${nice(cf.date.value)}\nGuests: ${cf.guests.value || 'not sure'}\nBudget: ${cf.budget.value}${cf.note.value.trim() ? `\nDetails: ${cf.note.value.trim()}` : ''}`, 'Enquiry ready', 'Babbas will reply to plan the details with you.'); });
+[bf, cf].forEach(f => f.addEventListener('input', e => { const l = e.target.closest('label'); if (l && l.classList.contains('bad')) { l.classList.remove('bad'); l.querySelector('.err').textContent = ''; } }));
+
+/* ---------- 8 · map on tap ---------- */
+$('loadMap').onclick = () => { $('map').insertAdjacentHTML('beforeend', `<iframe title="Google map of Babbas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${B.lat},${B.lng}&z=17&output=embed"></iframe>`); $('loadMap').remove(); };
+})();
+</script>
+</body></html>
