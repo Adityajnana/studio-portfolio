@@ -1,0 +1,106 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+#stage{background:#1b1840}
+.panel{left:0;top:0;width:540px;height:960px}
+.ser{font-family:Fraunces,serif;color:#fff;font-weight:400;letter-spacing:-.01em;line-height:1.08}
+.sans{font-family:"DM Sans",sans-serif;color:#fff}
+.eb{font:700 14px "DM Sans";letter-spacing:.3em;color:#f29a1f;text-transform:uppercase}
+.sf{color:#f29a1f;font-style:italic}
+.chipn{font:700 20px "DM Sans";background:#fff;color:#1b1840;border-radius:999px;padding:12px 22px;box-shadow:0 14px 30px rgba(27,24,64,.25);white-space:nowrap}
+.chipn i{font-style:normal;color:#f29a1f;margin-right:8px}
+.res{width:380px;left:80px;height:84px;border-radius:18px;background:#2b2766;display:flex;align-items:center;gap:14px;padding:0 18px}
+.res .th{width:52px;height:52px;border-radius:12px;background:#3d3880}
+.res b{display:block;font:700 17px "DM Sans";color:#fff}.res span{font:500 14px "DM Sans";color:#f6b25a}
+.search{left:70px;width:400px;height:62px;border-radius:999px;background:#fff;display:flex;align-items:center;padding:0 24px;font:500 21px "DM Sans";color:#1b1840;gap:12px}
+.typed:after{content:"|";color:#f29a1f;margin-left:2px}
+.glow{left:-120px;top:-120px;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle,rgba(242,154,31,.18),rgba(242,154,31,0) 62%)}
+.ic{display:flex;flex-direction:column;align-items:center;gap:14px;width:170px}
+.ic span{font:500 18px "DM Sans";color:#fff;opacity:.9}
+</style><style>
+.card{left:40px;width:460px;background:#fff;border-radius:26px;box-shadow:0 30px 70px rgba(10,8,40,.45);padding:26px;font-family:"DM Sans";color:#1b1840}
+.card h4{font:700 13px "DM Sans";letter-spacing:.2em;color:#2e2a8c;text-transform:uppercase;margin-bottom:12px}
+.card .nm{font:600 30px Fraunces;margin-bottom:4px}.card .mt{font-size:16px;color:#5b5878}
+.tag{display:inline-block;font:700 14px "DM Sans";border-radius:999px;padding:6px 12px;margin:12px 6px 0 0;background:#ecebf8;color:#2e2a8c}
+.tag.w{background:#fde8e6;color:#b3261e}
+.row{display:flex;justify-content:space-between;font-size:18px;padding:11px 0;border-bottom:1px solid #ecebf8}
+.row.t{border:0;font-weight:700;font-size:21px}
+.vis{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid #ecebf8;font-size:16px}
+.vis b{display:block;font-size:17px}.vis i{font-style:normal;color:#f29a1f;font-weight:700;min-width:64px}
+.note{background:#fef1dd;border-radius:14px;padding:12px 14px;font-size:17px;margin-top:10px;min-height:52px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:170px;margin:16px 0 8px}
+.bars div{flex:1;background:#2e2a8c;border-radius:8px 8px 0 0;transform-origin:bottom}
+.bars div.hi{background:#f29a1f}
+.days{display:flex;gap:14px;font-size:14px;color:#5b5878}.days span{flex:1;text-align:center}
+.stat{display:flex;gap:12px;margin-top:14px}.stat div{flex:1;background:#ecebf8;border-radius:14px;padding:12px}.stat b{display:block;font:600 28px Fraunces}.stat span{font-size:14px;color:#5b5878}
+.notif{left:40px;width:460px;background:#fff;border-radius:20px;padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:"DM Sans";color:#1b1840;z-index:31}
+.notif .ic{width:46px;height:46px;border-radius:12px;background:#25d366;color:#fff;font:700 24px "DM Sans";display:flex;align-items:center;justify-content:center}
+.notif b{display:block;font-size:17px}.notif span{font-size:15px;color:#5b5878}
+.ico{display:flex;flex-direction:column;align-items:center;gap:10px;width:96px;font:500 15px "DM Sans";color:#fff}
+</style></head><body><div id="stage"></div>
+<script src="engine.js"></script>
+<script>
+const T_END = 46;
+function panel(bg, t0, t1) { const p = el('', `background:${bg}`); p.classList.add('panel'); key(p, 'o', t0 - .001, 0, 'lin'); key(p, 'o', t0 + .35, 1, 'lin'); key(p, 'o', t1, 1, 'lin'); key(p, 'o', t1 + .35, 0, 'lin'); return p; }
+function text(html, css, t0, t1, kind = 'up', cls = 'ser') { const d = el(html, css); d.classList.add(cls); enter(d, t0, kind, .6); if (t1) exit(d, t1, 'fade', .4); return d; }
+function draw(d, t0, dur = 1.1) { key(d, 'cr', t0, 100, 'lin'); key(d, 'cr', t0 + dur, 0, 'io'); key(d, 'o', t0 - .001, 0, 'lin'); key(d, 'o', t0, 1, 'lin'); }
+function glow(t0, t1) { const g = el('', ''); g.classList.add('glow'); key(g, 'o', t0, 0, 'lin'); key(g, 'o', t0 + 1, 1, 'lin'); key(g, 'o', t1 - .3, 1, 'lin'); key(g, 'o', t1, 0, 'lin'); }
+const S = 'stroke="#f29a1f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"', W = 'stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const LOGO = `<svg width="70" height="70" viewBox="8 14 84 84"><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#fff" opacity="0.35" transform="translate(50 82) rotate(-68)"/><path d="M0 0C13.8 -12.0 7.8 -32.0 0 -40C-7.8 -32.0 -13.8 -12.0 0 0Z" fill="#fff" opacity="0.35" transform="translate(50 82) rotate(68)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#fff" opacity="0.65" transform="translate(50 82) rotate(-36)"/><path d="M0 0C16.1 -15.6 9.1 -41.6 0 -52C-9.1 -41.6 -16.1 -15.6 0 0Z" fill="#fff" opacity="0.65" transform="translate(50 82) rotate(36)"/><path d="M0 0C18.4 -18.6 10.4 -49.6 0 -62C-10.4 -49.6 -18.4 -18.6 0 0Z" fill="#fff" transform="translate(50 82)"/><path d="M20 86Q50 96 80 86" stroke="#f29a1f" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span class="word" style="font-size:50px">navanta</span>`;
+// --- S1 · setting up (0–6.5) ------------------------------------------------
+glow(0, 6.6);
+const bld = el(`<svg width="300" height="250" viewBox="0 0 300 250"><path d="M40 230V80h220v150" ${W}/><path d="M24 80h252" ${W}/><path d="M60 80V50h180v30" ${W}/>
+  <rect x="120" y="150" width="60" height="80" ${W}/><path d="M150 150v80" ${W} stroke-width="2"/><rect x="62" y="110" width="40" height="36" ${W}/><rect x="198" y="110" width="40" height="36" ${W}/>
+  <path d="M150 58v16M142 66h16" ${S} stroke-width="5"/><path d="M10 230h280" ${W}/></svg>`, 'left:120px;top:240px');
+draw(bld, .4, 1.8); exit(bld, 6.3);
+text("You're setting up<br>the clinic.", 'left:30px;right:30px;top:560px;text-align:center;font-size:54px', 1.4, 6.3);
+text('The space. The equipment. The team.', 'left:20px;right:20px;top:700px;text-align:center;font-size:20px;opacity:.85', 3.3, 6.3, 'up', 'sans');
+// --- S2 · everything around it (6.5–11.5) -----------------------------------
+text("We'll set up<br><span class='sf'>everything around it.</span>", 'left:30px;right:30px;top:280px;text-align:center;font-size:50px', 6.7, 11.3, 'pop');
+const ICS = [['Website', '<rect x="6" y="8" width="44" height="34" rx="5" ' + S + '/><path d="M18 50h20" ' + W + '/>'], ['Booking', '<rect x="8" y="10" width="40" height="38" rx="6" ' + S + '/><path d="M8 22h40M18 4v10M38 4v10" ' + W + '/>'],
+  ['Records', '<path d="M14 4h22l12 12v36H14z" ' + S + '/><path d="M22 28h18M22 38h18" ' + W + '/>'], ['Billing', '<path d="M12 4h32v48l-8-5-8 5-8-5-8 5z" ' + S + '/><path d="M20 18h16M20 28h16" ' + W + '/>'], ['Insights', '<path d="M8 50V30M22 50V18M36 50V26M50 50V8" ' + S + '/>']];
+ICS.forEach(([n, p], k) => { const d = el(`<svg width="56" height="56" viewBox="0 0 56 56">${p}</svg><span>${n}</span>`, `left:${22 + k * 100}px;top:500px`); d.classList.add('ico'); enter(d, 8 + k * .35, 'pop', .45); exit(d, 11.3); });
+// --- S3 · website + booking (11.5–18.5) -------------------------------------
+panel('#f4f3fb', 11.5, 18.3);
+text('Patients find you<br><span style="color:#2e2a8c;font-style:italic">and book in a minute.</span>', 'left:20px;right:20px;top:60px;text-align:center;font-size:40px;color:#1b1840', 11.8, 18);
+const ph = phone('assets/clinic-full.png', 'left:120px;top:190px', 300); key(ph, 'y', 11.7, 820); key(ph, 'y', 12.6, 0); exit(ph, 18.1);
+key(ph, 'sy', 11.7, 26, 'lin'); key(ph, 'sy', 13.6, 26, 'lin'); key(ph, 'sy', 15.6, 505, 'io');
+tap(270, 517, 15.85); const nt = el('<div class="ic">✓</div><div><b>New booking · Tue, 5:30 pm</b><span>First visit · booked on WhatsApp</span></div>', 'top:820px'); nt.classList.add('notif'); key(nt, 'y', 16.1, -60); key(nt, 'y', 16.6, 0, 'back'); key(nt, 'o', 16.1, 0, 'lin'); key(nt, 'o', 16.4, 1, 'lin'); exit(nt, 18.1);
+// --- S4 · patient record (18.5–25) --------------------------------------------
+glow(18.4, 25.2);
+text('Every visit,<br><span class="sf">on one page.</span>', 'left:20px;right:20px;top:70px;text-align:center;font-size:46px', 18.7, 24.9);
+const rec = el(`<h4>Patient record</h4><div class="nm">Priya S. · 34</div><div class="mt">Patient since Dec 2026 · prefers evenings</div>
+  <span class="tag w">Allergy: penicillin</span><span class="tag">Consent recorded</span>
+  <div style="margin-top:16px"><div class="vis"><i>Today</i><div><b>First consultation</b>Tooth sensitivity, lower left</div></div><div class="vis"><i>Upload</i><div><b>X-ray added</b>By the front desk</div></div></div>
+  <div class="note"><span class="typed"></span></div>`, 'top:260px'); rec.classList.add('card'); rec.dataset.full = 'Advised sensitivity paste. Review in 2 weeks; reminder on WhatsApp.';
+key(rec, 'y', 18.8, 700); key(rec, 'y', 19.6, 0, 'out'); key(rec, 'type', 20.6, 0, 'lin'); key(rec, 'type', 23.2, 66, 'lin'); exit(rec, 24.9);
+text('Only your team can open it.', 'left:0;right:0;top:850px;text-align:center;font-size:19px;opacity:.85', 21.5, 24.9, 'up', 'sans');
+// --- S5 · billing (25–31) -----------------------------------------------------
+text('Bills in<br><span class="sf">two taps.</span>', 'left:20px;right:20px;top:90px;text-align:center;font-size:48px', 25.3, 30.9);
+const bill = el(`<h4>Invoice · Priya S.</h4><div class="row"><span>Consultation</span><span>₹600</span></div><div class="row"><span>X-ray</span><span>₹400</span></div><div class="row"><span>Sensitivity paste</span><span>₹180</span></div>
+  <div class="row t"><span>Total</span><span>₹1,180</span></div><span class="tag">GST invoice</span><span class="tag" style="background:#e3f7ea;color:#137a3a">Paid by UPI ✓</span><span class="tag">Sent on WhatsApp</span>`, 'top:290px'); bill.classList.add('card');
+key(bill, 'y', 25.4, 700); key(bill, 'y', 26.2, 0, 'out'); exit(bill, 30.9);
+tap(368, 562, 27.8);
+// --- S6 · insights (31–37.5) --------------------------------------------------
+text('See how your<br><span class="sf">practice is doing.</span>', 'left:20px;right:20px;top:70px;text-align:center;font-size:46px', 31.2, 37.3);
+const H = [40, 62, 88, 70, 95, 58];
+const ins = el(`<h4>This week</h4><div class="bars">${H.map((h, i) => `<div class="${i === 4 ? 'hi' : ''}" style="height:${h}%"></div>`).join('')}</div>
+  <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+  <div class="stat"><div><b>Fri</b><span>busiest day</span></div><div><b>Evening</b><span>most booked slots</span></div></div>`, 'top:260px'); ins.classList.add('card');
+key(ins, 'y', 31.3, 700); key(ins, 'y', 32.1, 0, 'out'); exit(ins, 37.3);
+text('Plan staff and hours from real bookings.', 'left:0;right:0;top:820px;text-align:center;font-size:19px;opacity:.85', 33.5, 37.3, 'up', 'sans');
+// --- S7 · promise (37.5–41.5) -------------------------------------------------
+glow(37.4, 41.6);
+text('Open your doors<br><span class="sf">with it all ready.</span>', 'left:20px;right:20px;top:330px;text-align:center;font-size:50px', 37.7, 41.3);
+text("Take your time. We'll be here when you're ready.", 'left:20px;right:20px;top:500px;text-align:center;font-size:20px;opacity:.9', 39.0, 41.3, 'up', 'sans');
+// --- S8 · credits (41.5–46) -----------------------------------------------------
+const lg = el(LOGO, 'left:0;right:0;top:330px;display:flex;justify-content:center;align-items:center;gap:12px'); enter(lg, 41.7, 'pop', .6);
+text('Websites that welcome. Portals that connect.', 'left:0;right:0;top:430px;text-align:center;font-size:18px;opacity:.85', 42.2, 0, 'up', 'sans');
+text('www.navantastudio.in', 'left:0;right:0;top:520px;text-align:center;font-size:26px;font-weight:700;color:#f29a1f', 42.8, 0, 'up', 'sans');
+text("Message us whenever you're ready.", 'left:0;right:0;top:572px;text-align:center;font-size:19px;opacity:.85', 43.4, 0, 'up', 'sans');
+const fo = el('', 'background:#000;z-index:60'); fo.classList.add('panel'); key(fo, 'o', T_END - 1, 0, 'lin'); key(fo, 'o', T_END, 1, 'lin');
+const base = window.seek;
+window.seek = t => { base(t); for (const tr of TRACKS) { const k = tr.keys; if (k.cr) tr.el.style.clipPath = `inset(0 ${val(k.cr, t, 0)}% 0 0)`; } };
+seek(0);
+</script></body></html>
