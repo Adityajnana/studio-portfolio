@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Halo Garden Café, Mangaluru · Order from your table · Concept demo by Navanta</title>
+<meta name="description" content="Concept demo by Navanta Studio: browse the Halo Garden Café menu, pick your table and send your order to the kitchen.">
+<meta name="theme-color" content="#1f3a2b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="halo.css">
+<style>
+.hd{position:sticky;top:0;z-index:50;background:rgba(246,239,226,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .w{display:flex;align-items:center;gap:12px;height:64px;max-width:1100px;margin:auto;padding:0 16px}
+.tchip{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:8px;background:var(--leaf);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:42px}
+.tchip.none{background:var(--amber);color:var(--leaf)}
+.hero{position:relative;color:#fff;min-height:min(78vh,620px);display:flex;align-items:flex-end;background:#1f3a2b url(img/hero.jpg) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,26,20,.15) 20%,rgba(17,26,20,.85))}
+.hero .w{position:relative;max-width:1100px;margin:auto;padding:40px 18px 46px;width:100%}
+.hero h1{font-size:clamp(40px,7vw,72px);max-width:13ch}
+.hero p{font-size:18px;max-width:40ch;margin:14px 0 22px;color:#e8efe6}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.hero small{display:block;margin-top:18px;color:#cfdccc}
+.sec{max-width:1100px;margin:auto;padding:46px 16px}
+.sec h2{font-size:clamp(32px,5vw,46px);color:var(--leaf)}
+.sec .sub{color:var(--muted);margin-top:6px}
+/* garden map */
+.map{position:relative;margin-top:22px;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#6f9a6a;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06)}
+.map .grass{position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#86ad7c 0 8%,transparent 9%),radial-gradient(circle at 60% 75%,#86ad7c 0 6%,transparent 7%),radial-gradient(circle at 45% 12%,#86ad7c 0 5%,transparent 6%),#76a06f}
+.map .lights{position:absolute;left:4%;right:30%;top:14%;height:2px;border-top:2px dotted #ffe7a3;opacity:.9}
+.map .lights.b{top:44%}.map .lights.c{top:70%}
+.map .path{position:absolute;left:66%;width:7%;top:0;bottom:0;background:repeating-linear-gradient(0deg,#c9876a 0 18px,#b8765a 18px 20px)}
+.map .house{position:absolute;right:0;top:0;bottom:0;width:27%;background:#efe5d2;border-left:6px solid #a9784f}
+.map .house:before{content:"Covered seating";position:absolute;top:6px;left:0;right:0;text-align:center;font-size:12px;font-weight:700;color:#7a5a3a;letter-spacing:.08em;text-transform:uppercase}
+.map .steps{position:absolute;left:4%;bottom:4%;width:42%;height:18%;background:repeating-linear-gradient(90deg,#c9876a 0 22px,#b8765a 22px 25px);border-radius:10px;opacity:.85}
+.map .gate{position:absolute;left:62%;bottom:0;width:15%;height:7%;background:#3a2a1c;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border-radius:8px 8px 0 0;letter-spacing:.1em}
+.map .tree{position:absolute;width:7%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4f7f4c,#2f5a40);box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.tb{position:absolute;transform:translate(-50%,-50%);min-width:64px;min-height:50px;padding:6px 8px;border-radius:12px;border:3px solid #6b4a2f;background:#d7a46f;color:#3a2614;font-weight:800;font-size:15px;line-height:1.1;box-shadow:0 5px 0 rgba(58,38,20,.35);transition:transform .15s var(--ease)}
+.tb small{display:block;font-weight:600;font-size:11px}
+.tb:hover{transform:translate(-50%,-55%)}
+.tb.busy{background:#e9d9c3;border-style:dashed}
+.tb.sel{background:var(--amber);border-color:var(--leaf);box-shadow:0 0 0 4px #fff,0 5px 0 rgba(0,0,0,.3)}
+.house .tb{background:#c99f75}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;background:#d7a46f;border:2px solid #6b4a2f}
+.legend i.b{background:#e9d9c3;border-style:dashed}.legend i.s{background:var(--amber);border-color:var(--leaf)}
+.qr{margin-top:14px;font-size:14px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);padding:10px 14px;border-radius:14px}
+@media (max-width:640px){.map{aspect-ratio:3/4}.tb{min-width:52px;min-height:46px;font-size:14px;padding:4px}.tb small{display:none}.map .house:before{font-size:10px}}
+/* menu */
+.mtools{position:sticky;top:64px;z-index:40;background:rgba(246,239,226,.97);backdrop-filter:blur(8px);padding:10px 0;border-bottom:1px solid var(--line)}
+.mtools .w{max-width:1100px;margin:auto;padding:0 16px;display:grid;gap:10px}
+.srch{display:flex;gap:10px;align-items:center}
+.srch input{flex:1;min-height:46px;border-radius:999px;border:1.5px solid var(--line);padding:0 18px;font:inherit;background:#fff}
+.vt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;white-space:nowrap}
+.vt input{width:20px;height:20px;accent-color:#2e8b3e}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.cat{max-width:1100px;margin:auto;padding:30px 16px 6px;scroll-margin-top:170px}
+.cat h3{font-size:34px;color:var(--leaf)}
+.cat .cn{color:var(--muted);font-size:14px}
+.banner{margin:14px 0 4px;border-radius:18px;aspect-ratio:16/6;background:#ccc center/cover}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.it{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.it .tx{flex:1;min-width:0}
+.it h4{font-size:16.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.it p{font-size:14px;color:var(--muted);margin-top:2px}
+.it .pr{font-weight:700;margin-top:4px}
+.sp{font-size:11px;font-weight:700;background:#fde7c2;color:#8a5200;padding:2px 8px;border-radius:999px}
+.add{min-width:84px;min-height:42px;border-radius:12px;border:2px solid var(--leaf);background:#fff;color:var(--leaf);font-weight:800}
+.step{display:flex;align-items:center;border-radius:12px;background:var(--leaf);color:#fff;min-height:42px}
+.step button{width:36px;height:42px;background:none;border:0;color:#fff;font-size:20px;font-weight:700}
+.step b{min-width:22px;text-align:center}
+@media (max-width:760px){.items{grid-template-columns:1fr}.banner{aspect-ratio:16/8}}
+.none{padding:40px 16px;text-align:center;color:var(--muted)}
+/* cart bar + sheets */
+.cbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:560px;margin:auto;background:var(--leaf);color:#fff;border-radius:18px;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;box-shadow:0 16px 40px rgba(0,0,0,.3);transform:translateY(160%);transition:transform .3s var(--ease)}
+.cbar.show{transform:none}
+.cbar .btn{margin-left:auto}
+.stbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:59;max-width:560px;margin:auto;background:#fff;border:2px solid var(--leaf);border-radius:18px;display:none;align-items:center;gap:10px;padding:8px 8px 8px 16px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.stbar.show{display:flex}.cbar.show~.stbar{display:none}
+.stbar .btn{margin-left:auto;min-height:42px}
+.ln{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ln .tx{flex:1}.ln small{display:block;color:var(--muted)}
+.fld{display:grid;gap:6px;font-weight:600;font-size:14px;margin-top:12px}
+.fld input,.fld textarea,.fld select{font:inherit;font-weight:400;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-top:14px}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opts label{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600}
+.opts input{width:20px;height:20px;accent-color:var(--leaf)}
+.opts label:has(input:checked){border-color:var(--leaf);background:#eef4ec}
+.opts label span{margin-left:auto}
+/* order tracker */
+.ord{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;background:#fff}
+.ord .hdr{display:flex;justify-content:space-between;font-weight:700}
+.trk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 8px}
+.trk span{font-size:12px;font-weight:700;color:var(--muted);text-align:center;padding-top:10px;border-top:5px solid var(--line)}
+.trk span.on{color:var(--leaf);border-color:var(--fern)}
+.paid{background:#eef4ec;border-radius:16px;padding:16px;text-align:center;margin-top:12px}
+footer{background:var(--leaf);color:#d9e4d6;padding:40px 16px 120px;font-size:14px}
+footer .w{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+footer h4{color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+footer a{color:var(--amber)}
+footer .cred{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:14px;font-size:12.5px}
+@media (max-width:700px){footer .w{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept demo by Navanta</b> · not the official Halo Garden Café website. Orders here go nowhere real; prices from an undated menu, excluding GST.</div>
+<header class="hd"><div class="w">
+ <a class="logo" href="#top" aria-label="Halo Garden Café"><b>HAL<i>O</i></b><small>Garden Café</small></a>
+ <button class="tchip none" id="tchip" aria-label="Choose your table">Pick your table</button>
+</div></header>
+
+<main id="top">
+<section class="hero" id="hero" aria-labelledby="hT">
+ <div class="w">
+  <h1 id="hT">Order from your table, under the fairy lights.</h1>
+  <p>Scan the code on your table, browse the menu and send your order straight to the kitchen. No waving for a waiter.</p>
+  <div class="row"><a class="btn a" href="#tables" id="heroPick">Pick your table</a><a class="btn o" href="#menu" style="color:#fff">Browse the menu</a></div>
+  <small>Balmatta, Mangaluru · Burgers, pasta, steaks &amp; cold-pressed juices · Halal</small>
+ </div>
+</section>
+
+<section class="sec" id="tables" aria-labelledby="tT">
+ <h2 id="tT">Where are you sitting?</h2>
+ <p class="sub">Tap your table. On the real thing, the QR code on your table picks it for you.</p>
+ <div class="map" id="map" role="group" aria-label="Map of the garden with tables">
+  <div class="grass"></div><i class="lights"></i><i class="lights b"></i><i class="lights c"></i>
+  <span class="tree" style="left:22%;top:41%"></span><span class="tree" style="left:44%;top:12%"></span><span class="tree" style="left:58%;top:76%"></span>
+  <div class="steps" aria-hidden="true"></div><div class="path" aria-hidden="true"></div><div class="house" id="house"></div>
+  <div class="gate" aria-hidden="true">ENTRANCE</div>
+ </div>
+ <div class="legend"><span><i></i>Free</span><span><i class="b"></i>Has an open order</span><span><i class="s"></i>Your table</span></div>
+ <p class="qr">Table layout is illustrative: the café will confirm the real table numbers and seats.</p>
+</section>
+
+<div class="mtools" id="menu"><div class="w">
+ <div class="srch"><label class="sr" for="q">Search the menu</label><input id="q" type="search" placeholder="Search: wings, alfredo, cold coffee…" autocomplete="off"><label class="vt"><input type="checkbox" id="vegOnly"> Veg only</label></div>
+ <nav class="tabs" id="tabs" aria-label="Menu sections"></nav>
+</div></div>
+<div id="menuList"></div>
+</main>
+
+<footer><div class="w">
+ <div><span class="logo" style="color:#fff"><b>HAL<i>O</i></b><small>Garden Café</small></span><p style="margin-top:12px">Don Villa, YMCA Balmatta Maidan Road, near Athena Hospital, Balmatta, Mangaluru 575001</p></div>
+ <div><h4>Call</h4><p><a href="tel:+918484856270">84848 56270</a><br><a href="tel:+919611133423">96111 33423</a></p></div>
+ <div><h4>Hours</h4><p>11:45 AM – 11:45 PM <small>(listings differ: owner to confirm)</small></p><p style="margin-top:6px"><a href="staff/">Open the staff screen →</a></p></div>
+ <p class="cred">Concept demo by Navanta Studio (navantastudio.in), not the official website of Halo Garden Café. Menu and photos are from the café’s own listing and are used only to illustrate this concept.</p>
+</div></footer>
+
+<div class="cbar" id="cbar"><div><small id="cN">0 items</small><br><b id="cT" style="font-size:20px">₹0</b></div><button class="btn a" id="cOpen">View order</button></div>
+<div class="stbar" id="stbar"><div><b id="sbT">Table</b><br><small id="sbS" style="color:var(--muted)"></small></div><button class="btn l" id="sbOpen">Track order</button></div>
+
+<div class="sheet" id="optS" role="dialog" aria-modal="true" aria-labelledby="optT"><div class="in">
+ <h3 id="optT" style="font-size:30px"></h3><p id="optD" style="color:var(--muted)"></p>
+ <div class="opts" id="optL" role="radiogroup"></div>
+ <div style="display:flex;gap:10px"><button class="btn l" id="optAdd" style="flex:1">Add</button><button class="btn o" data-close>Cancel</button></div>
+</div></div>
+
+<div class="sheet" id="cartS" role="dialog" aria-modal="true" aria-labelledby="cartT"><div class="in">
+ <h3 id="cartT" style="font-size:30px">Your order</h3>
+ <p id="cartTab" style="color:var(--muted)"></p>
+ <div id="cartL"></div>
+ <div class="tot"><span>Items total</span><span id="cartSum"></span></div>
+ <p style="font-size:13px;color:var(--muted)">GST is added on the final bill.</p>
+ <label class="fld">Name for the order <small style="font-weight:400">(optional)</small><input id="cName" autocomplete="given-name" placeholder="So the server can find you"></label>
+ <label class="fld">Note for the kitchen <small style="font-weight:400">(optional)</small><textarea id="cNote" rows="2" placeholder="Less spicy, no onion, extra dip…"></textarea></label>
+ <div style="display:flex;gap:10px;margin-top:16px"><button class="btn c" id="send" style="flex:1">Send to kitchen</button><button class="btn o" data-close>Keep browsing</button></div>
+</div></div>
+
+<div class="sheet" id="trkS" role="dialog" aria-modal="true" aria-labelledby="trkT"><div class="in">
+ <h3 id="trkT" style="font-size:30px">Table <span id="trkTab"></span></h3>
+ <div id="trkL" aria-live="polite"></div>
+ <div id="trkBill"></div>
+ <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn a" id="more" data-close>Order more</button><button class="btn l" id="askBill">Ask for the bill</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="halo.js"></script>
+<script>
+(() => {
+const H = window.HALO, $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); };
+const mark = t => `<span class="${t === 'v' ? 'veg' : 'nv'}" aria-label="${t === 'v' ? 'Vegetarian' : 'Non-vegetarian'}"></span>`;
+let table = new URLSearchParams(location.search).get('table') || sessionStorage.getItem('halo-table') || '';
+if (table && !H.TABLES.find(t => t.id === table)) table = '';
+const cart = new Map(); // key -> {id,n,o,p,q,t}
+let S = H.store.get();
+
+/* ---------- table map ---------- */
+function drawMap() {
+  const busy = new Set(S.orders.filter(o => !['paid', 'void'].includes(o.st)).map(o => o.table));
+  document.querySelectorAll('.tb').forEach(b => b.remove());
+  H.TABLES.forEach(t => { const b = document.createElement('button'); b.className = 'tb' + (busy.has(t.id) ? ' busy' : '') + (t.id === table ? ' sel' : '');
+    b.innerHTML = `${t.id}<small>${t.s} seats</small>`; b.setAttribute('aria-label', `Table ${t.id}, ${t.z}, ${t.s} seats${t.id === table ? ', selected' : ''}`); b.setAttribute('aria-pressed', t.id === table);
+    b.style.left = t.x + '%'; b.style.top = t.y + '%'; b.onclick = () => pick(t.id); $('map').appendChild(b); });
+}
+function pick(id) { table = id; sessionStorage.setItem('halo-table', id); const t = H.TABLES.find(x => x.id === id);
+  $('tchip').textContent = `Table ${id} · change`; $('tchip').classList.remove('none'); drawMap(); toast(`You're at table ${id} (${t.z.toLowerCase()})`);
+  if (!$('cartS').classList.contains('show')) setTimeout(() => $('menu').scrollIntoView({ behavior: 'smooth' }), 400); else cartDraw(); status(); }
+$('tchip').onclick = () => { $('tables').scrollIntoView({ behavior: 'smooth' }); };
+if (table) { $('tchip').textContent = `Table ${table} · change`; $('tchip').classList.remove('none'); $('heroPick').textContent = `Order for table ${table}`; $('heroPick').href = '#menu'; }
+
+/* ---------- menu ---------- */
+let q = '', vegOnly = false;
+function menuDraw() {
+  const ok = it => (!q || (it.n + ' ' + it.d + ' ' + it.c).toLowerCase().includes(q)) && (!vegOnly || it.t === 'v' || it.t === 'both');
+  const cats = H.MENU.map(c => ({ c, its: c.items.filter(ok) })).filter(x => x.its.length);
+  $('tabs').innerHTML = cats.map(({ c }) => `<a class="chip" href="#c-${c.c.replace(/\W+/g, '')}" style="text-decoration:none">${esc(c.c)}</a>`).join('');
+  $('menuList').innerHTML = cats.length ? cats.map(({ c, its }) => `<section class="cat" id="c-${c.c.replace(/\W+/g, '')}"><h3>${esc(c.c)}</h3>${c.note ? `<p class="cn">${esc(c.note)}</p>` : ''}${c.img && !q ? `<div class="banner" style="background-image:url(img/${c.img}.jpg)" role="img" aria-label="${esc(c.c)} at Halo"></div>` : ''}
+    <div class="items">${its.map(it => `<div class="it"><div class="tx"><h4>${mark(it.t === 'both' ? 'v' : it.t)}${esc(it.n)}${it.sp ? '<span class="sp">Chef’s special</span>' : ''}</h4>${it.d ? `<p>${esc(it.d)}</p>` : ''}<p class="pr">${it.opts ? 'from ' : ''}${H.rs(it.p)}${it.opts ? ` <span style="font-weight:400;color:var(--muted)">· ${it.opts.map(o => o.l).join(' / ')}</span>` : ''}</p></div><div data-ctl="${it.id}"></div></div>`).join('')}</div></section>`).join('')
+    : `<p class="none">Nothing matches “${esc(q)}”${vegOnly ? ' in veg' : ''}.</p>`;
+  ctlDraw();
+}
+function qtyOf(id) { let n = 0; cart.forEach(l => { if (l.id === id) n += l.q; }); return n; }
+function ctlDraw() { document.querySelectorAll('[data-ctl]').forEach(el => { const id = el.dataset.ctl, it = H.ITEMS.find(x => x.id === id), n = qtyOf(id);
+  el.innerHTML = n && !it.opts ? `<div class="step"><button data-minus="${id}" aria-label="One less ${esc(it.n)}">−</button><b>${n}</b><button data-plus="${id}" aria-label="One more ${esc(it.n)}">+</button></div>`
+    : `<button class="add" data-add="${id}" aria-label="Add ${esc(it.n)}">${n ? n + ' added +' : 'Add'}</button>`; }); bar(); }
+function addLine(it, o) { const key = it.id + '|' + (o ? o.l : ''); const l = cart.get(key) || { id: it.id, n: it.n, o: o ? o.l : '', p: o ? o.p : it.p, q: 0, t: o ? o.t : it.t }; l.q++; cart.set(key, l); ctlDraw(); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-add]'), p = e.target.closest('[data-plus]'), m = e.target.closest('[data-minus]');
+  if (a) { const it = H.ITEMS.find(x => x.id === a.dataset.add); if (it.opts) openOpts(it); else { addLine(it); toast(`${it.n} added`); } }
+  if (p) addLine(H.ITEMS.find(x => x.id === p.dataset.plus));
+  if (m) { const key = m.dataset.minus + '|'; const l = cart.get(key); if (l) { l.q--; if (!l.q) cart.delete(key); } ctlDraw(); }
+  if (e.target.closest('[data-close]')) e.target.closest('.sheet').classList.remove('show');
+  if (e.target.classList.contains('sheet')) e.target.classList.remove('show'); });
+addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.sheet.show').forEach(s => s.classList.remove('show')); });
+let optIt;
+function openOpts(it) { optIt = it; $('optT').textContent = it.n; $('optD').textContent = it.d || 'Choose one';
+  $('optL').innerHTML = it.opts.map((o, i) => `<label><input type="radio" name="opt" value="${i}" ${i ? '' : 'checked'}>${mark(o.t === 'v' ? 'v' : 'n')}${esc(o.l)}<span>${H.rs(o.p)}</span></label>`).join('');
+  $('optS').classList.add('show'); $('optL').querySelector('input').focus(); }
+$('optAdd').onclick = () => { const i = +document.querySelector('[name=opt]:checked').value, o = optIt.opts[i]; addLine(optIt, o); $('optS').classList.remove('show'); toast(`${optIt.n} (${o.l}) added`); };
+$('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); menuDraw(); });
+$('vegOnly').onchange = e => { vegOnly = e.target.checked; menuDraw(); };
+
+/* ---------- cart ---------- */
+const cartTotal = () => [...cart.values()].reduce((a, l) => a + l.p * l.q, 0), cartCount = () => [...cart.values()].reduce((a, l) => a + l.q, 0);
+function bar() { const n = cartCount(); $('cN').textContent = `${n} item${n === 1 ? '' : 's'}${table ? ' · table ' + table : ''}`; $('cT').textContent = H.rs(cartTotal()); $('cbar').classList.toggle('show', n > 0); }
+$('cOpen').onclick = () => { cartDraw(); $('cartS').classList.add('show'); };
+function cartDraw() { $('cartTab').innerHTML = table ? `For <b>table ${table}</b> · ${H.TABLES.find(t => t.id === table).z}` : '<b style="color:var(--clay)">Pick your table first</b>, so the server knows where to bring it.';
+  $('cartL').innerHTML = [...cart].map(([k, l]) => `<div class="ln"><div class="tx"><b>${esc(l.n)}</b>${l.o ? `<small>${esc(l.o)}</small>` : ''}</div><div class="step"><button data-k="${k}" data-d="-1" aria-label="One less">−</button><b>${l.q}</b><button data-k="${k}" data-d="1" aria-label="One more">+</button></div><b style="min-width:64px;text-align:right">${H.rs(l.p * l.q)}</b></div>`).join('') || '<p class="none">Your order is empty.</p>';
+  $('cartSum').textContent = H.rs(cartTotal()); $('send').textContent = table ? 'Send to kitchen' : 'Pick a table to send'; $('send').disabled = !cart.size; }
+$('cartL').onclick = e => { const b = e.target.closest('button[data-k]'); if (!b) return; const l = cart.get(b.dataset.k); l.q += +b.dataset.d; if (l.q <= 0) cart.delete(b.dataset.k); cartDraw(); ctlDraw(); if (!cart.size) $('cartS').classList.remove('show'); };
+$('send').onclick = () => { if (!table) { $('cartS').classList.remove('show'); $('tables').scrollIntoView({ behavior: 'smooth' }); toast('Tap your table on the map'); return; }
+  const lines = [...cart.values()].map(l => ({ id: l.id, n: l.n, o: l.o, p: l.p, q: l.q, t: l.t })), note = $('cNote').value.trim();
+  if (note) lines.push({ id: 'note', n: 'Note: ' + note, o: '', p: 0, q: 1 });
+  H.store.place(table, lines, $('cName').value.trim()); cart.clear(); $('cNote').value = ''; ctlDraw(); $('cartS').classList.remove('show'); toast('Sent! The kitchen has your order.'); setTimeout(openTrk, 500); };
+
+/* ---------- tracker + bill ---------- */
+const STEPS = [['new', 'Sent'], ['accepted', 'Being made'], ['served', 'Served']];
+function mine() { return S.orders.filter(o => o.table === table && o.st !== 'void' && (o.st !== 'paid' || o.paid > Date.now() - 10 * 60000)); }
+function status() { const os = mine().filter(o => o.st !== 'paid'), last = mine().slice(-1)[0];
+  $('stbar').classList.toggle('show', !!table && !!last);
+  if (!last) return; const tb = S.tables[table] || {};
+  $('sbT').textContent = `Table ${table} · ${os.length ? os.length + ' order' + (os.length > 1 ? 's' : '') : 'paid'}`;
+  $('sbS').textContent = last.st === 'paid' ? 'Paid. Thank you!' : tb.bill ? 'Bill requested: a server is on the way' : STEPS.find(s => s[0] === last.st)[1] + ' · ' + H.ago(last.t);
+  if ($('trkS').classList.contains('show')) trkDraw(); }
+function trkDraw() { $('trkTab').textContent = table; const os = mine(), tb = S.tables[table] || {};
+  $('trkL').innerHTML = os.length ? os.map(o => { const idx = o.st === 'paid' ? 3 : STEPS.findIndex(s => s[0] === o.st);
+    return `<div class="ord"><div class="hdr"><span>Order #${o.id}</span><span style="color:var(--muted);font-weight:500">${H.ago(o.t)}</span></div><div class="trk">${STEPS.map((s, i) => `<span class="${i <= idx ? 'on' : ''}">${s[1]}</span>`).join('')}</div><small style="color:var(--muted)">${o.lines.filter(l => l.id !== 'note').map(l => l.q + ' × ' + esc(l.n) + (l.o ? ' (' + esc(l.o) + ')' : '')).join(', ')}</small></div>`; }).join('') : '<p class="none">No orders yet.</p>';
+  const b = H.bill(S, table), paid = os.length && os.every(o => o.st === 'paid');
+  $('trkBill').innerHTML = paid ? '<div class="paid"><b style="font-size:20px">Paid. Thank you for visiting Halo!</b><br><small>See you under the lights again.</small></div>'
+    : b.lines.length ? `<div class="tot"><span>Bill so far (incl. GST)</span><span>${H.rs(b.total)}</span></div>${tb.bill ? '<p class="paid" style="margin-top:10px">Bill requested. Your server will bring it, or pay at the counter.</p>' : ''}` : '';
+  $('askBill').style.display = paid || !b.lines.length || tb.bill ? 'none' : ''; }
+function openTrk() { trkDraw(); $('trkS').classList.add('show'); }
+$('sbOpen').onclick = openTrk;
+$('askBill').onclick = () => { H.store.askBill(table); toast('Bill requested'); };
+let prev = {};
+H.store.on(s => { S = s; drawMap();
+  s.orders.filter(o => o.table === table).forEach(o => { if (prev[o.id] && prev[o.id] !== o.st) toast(o.st === 'accepted' ? `Order #${o.id} is being made` : o.st === 'served' ? `Order #${o.id} is on your table. Enjoy!` : o.st === 'paid' ? 'Paid. Thank you!' : ''); prev[o.id] = o.st; });
+  status(); });
+setInterval(status, 30000);
+menuDraw();
+})();
+</script>
+</body></html>

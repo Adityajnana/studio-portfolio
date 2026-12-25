@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Staff screen · Halo Garden Café · Concept demo by Navanta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../halo.css">
+<style>
+body{background:#eef0ea}
+.top{background:var(--leaf);color:#fff}
+.top .w{display:flex;align-items:center;gap:16px;padding:10px 18px;flex-wrap:wrap}
+.top .logo b{font-size:22px}
+.top h1{font:700 15px "DM Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.top .r{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top .btn{min-height:40px;padding:6px 14px;font-size:14px}
+.kp{display:flex;gap:10px;flex-wrap:wrap;padding:12px 18px 0}
+.kp div{background:#fff;border-radius:14px;padding:10px 16px;min-width:130px}
+.kp b{display:block;font:700 24px "DM Sans";color:var(--leaf)}
+.kp small{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:330px 1fr 380px;gap:16px;padding:16px 18px 40px;align-items:start}
+.pane{background:#fff;border-radius:20px;padding:16px;min-width:0}
+.pane h2{font-size:26px;color:var(--leaf);display:flex;align-items:center;gap:10px}
+.pane h2 small{font:600 13px "DM Sans";color:var(--muted)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tt{border-radius:14px;border:2px solid var(--line);background:#f7f5ef;padding:10px 6px;text-align:center;min-height:74px;display:grid;align-content:center;gap:2px;position:relative}
+.tt b{font-size:18px}.tt small{font-size:11.5px;color:var(--muted);font-weight:600}
+.tt.new{background:#fde3da;border-color:var(--clay);animation:pulse 1.4s infinite}
+.tt.cook{background:#fdf0d3;border-color:#e0a33b}
+.tt.srv{background:#e5efe2;border-color:var(--fern)}
+.tt.bill{background:#dfe8fb;border-color:#3d66c4}
+.tt.sel{box-shadow:0 0 0 3px var(--leaf)}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(196,98,58,.25)}}
+.lg{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12px;color:var(--muted)}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.q{display:grid;gap:12px;margin-top:12px}
+.oc{border:2px solid var(--line);border-radius:16px;padding:12px 14px;animation:up .3s var(--ease)}
+.oc.new{border-color:var(--clay);background:#fff7f3}
+.oc .h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.oc .h b{font-size:20px}
+.oc .tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fde3da;color:#9a3b1c}
+.oc.cook .tag{background:#fdf0d3;color:#7a5200}
+.oc ul{list-style:none;margin:8px 0 10px;display:grid;gap:3px}
+.oc li{display:flex;gap:8px}
+.oc li b{min-width:26px}
+.oc li.note{background:#fff3c4;border-radius:8px;padding:4px 8px;font-weight:600}
+.oc .acts{display:flex;gap:8px;flex-wrap:wrap}
+.oc .acts .btn{min-height:42px;padding:6px 16px;font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.bl{margin-top:10px;font-size:15px}
+.bl .r{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.bl .r span:first-child{flex:1}
+.bl .hr{border-top:1px dashed var(--line);margin:6px 0}
+.bl .big{font-weight:800;font-size:22px}
+.pay{display:flex;gap:8px;margin:12px 0}
+.req{background:#dfe8fb;color:#22417f;border-radius:12px;padding:8px 12px;font-weight:700;margin-top:10px}
+.done{font-size:13px;color:var(--muted);margin-top:14px}
+.done li{list-style:none;display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
+@media (max-width:1200px){.grid{grid-template-columns:1fr 1fr}.grid .pane:first-child{grid-column:1/-1}.tgrid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:760px){.grid{grid-template-columns:1fr;padding:12px}.tgrid{grid-template-columns:repeat(3,1fr)}}
+/* print: only the bill */
+#printBill{display:none}
+@media print{body{background:#fff}body>*:not(#printBill){display:none!important}#printBill{display:block;font:13px/1.45 "DM Sans",monospace;width:72mm;margin:0 auto}#printBill h3{text-align:center;font:700 18px "DM Sans";letter-spacing:.3em}#printBill .r{display:flex;justify-content:space-between}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept demo by Navanta</b> · staff screen. Demo data only, kept in this browser. Nothing is sent to a real kitchen or till.</div>
+<header class="top"><div class="w">
+ <span class="logo"><b>HAL<i>O</i></b><small>Garden Café</small></span><h1>Staff · orders &amp; billing</h1>
+ <div class="r"><span id="clock" style="font-weight:700"></span><button class="btn o" id="snd" aria-pressed="false" style="color:#fff">🔔 Sound off</button><button class="btn a" id="seed">Add a sample order</button><button class="btn o" id="reset" style="color:#fff">Reset demo</button><a class="btn o" href="../?table=G3" target="_blank" rel="noopener" style="color:#fff">Open guest screen ↗</a></div>
+</div></header>
+<div class="kp" aria-live="polite"><div><b id="kNew">0</b><small>new orders</small></div><div><b id="kCook">0</b><small>in the kitchen</small></div><div><b id="kTab">0</b><small>tables open</small></div><div><b id="kBill">0</b><small>bills requested</small></div><div><b id="kPaid">₹0</b><small>paid in this demo</small></div></div>
+<main class="grid">
+ <section class="pane" aria-labelledby="tH"><h2 id="tH">Tables</h2>
+  <div class="tgrid" id="tgrid"></div>
+  <div class="lg"><span><i style="background:#fde3da"></i>New order</span><span><i style="background:#fdf0d3"></i>Cooking</span><span><i style="background:#e5efe2"></i>Served</span><span><i style="background:#dfe8fb"></i>Wants the bill</span></div>
+ </section>
+ <section class="pane" aria-labelledby="qH"><h2 id="qH">Kitchen queue <small id="qN"></small></h2><div class="q" id="queue"></div></section>
+ <section class="pane" aria-labelledby="bH"><h2 id="bH">Bill <small id="bT">tap a table</small></h2><div id="bill"><p class="empty">Tap a table to see its running bill.</p></div>
+  <ul class="done" id="done"></ul></section>
+</main>
+<div id="printBill"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../halo.js"></script>
+<script>
+(() => {
+const H = window.HALO, $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); };
+let S, sel = null, sound = false, ac, known = null;
+setInterval(() => $('clock').textContent = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }), 1000);
+function ping() { if (!sound) return; try { ac = ac || new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.2, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .5); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .5); } catch (e) {} }
+$('snd').onclick = () => { sound = !sound; $('snd').textContent = sound ? '🔔 Sound on' : '🔔 Sound off'; $('snd').setAttribute('aria-pressed', sound); if (sound) ping(); };
+const live = o => !['paid', 'void'].includes(o.st);
+function tState(id) { const os = S.orders.filter(o => o.table === id && live(o)); if (!os.length) return ''; const tb = S.tables[id] || {};
+  if (os.some(o => o.st === 'new')) return 'new'; if (tb.bill) return 'bill'; if (os.some(o => o.st === 'accepted')) return 'cook'; return 'srv'; }
+const LBL = { '': 'Free', new: 'New order', cook: 'Cooking', srv: 'Served', bill: 'Wants bill' };
+function draw() {
+  $('tgrid').innerHTML = H.TABLES.map(t => { const s = tState(t.id), tot = H.bill(S, t.id).total;
+    return `<button class="tt ${s}${sel === t.id ? ' sel' : ''}" data-t="${t.id}" aria-label="Table ${t.id}: ${LBL[s]}"><b>${t.id}</b><small>${LBL[s]}</small>${tot ? `<small style="color:var(--ink)">${H.rs(tot)}</small>` : ''}</button>`; }).join('');
+  const q = S.orders.filter(o => o.st === 'new' || o.st === 'accepted').sort((a, b) => (a.st === 'new' ? 0 : 1) - (b.st === 'new' ? 0 : 1) || a.t - b.t);
+  $('qN').textContent = q.length ? q.length + ' open' : '';
+  $('queue').innerHTML = q.length ? q.map(o => `<article class="oc ${o.st === 'new' ? 'new' : 'cook'}"><div class="h"><b>Table ${o.table}</b><span>#${o.id}${o.name ? ' · ' + esc(o.name) : ''}</span><span class="tag">${o.st === 'new' ? 'New' : 'Cooking'}</span><span style="margin-left:auto;color:var(--muted);font-size:13px">${H.ago(o.t)}</span></div>
+     <ul>${o.lines.map(l => l.id === 'note' ? `<li class="note">${esc(l.n)}</li>` : `<li><b>${l.q}×</b><span>${esc(l.n)}${l.o ? ` <small style="color:var(--muted)">(${esc(l.o)})</small>` : ''}</span></li>`).join('')}</ul>
+     <div class="acts">${o.st === 'new' ? `<button class="btn c" data-acc="${o.id}">Accept &amp; send to kitchen</button><button class="btn o" data-void="${o.id}">Reject</button>` : `<button class="btn l" data-srv="${o.id}">Mark served</button>`}</div></article>`).join('')
+    : '<p class="empty">No orders waiting. Place one from the guest screen, or tap “Add a sample order”.</p>';
+  const all = S.orders.filter(live), tabs = new Set(all.map(o => o.table));
+  $('kNew').textContent = S.orders.filter(o => o.st === 'new').length; $('kCook').textContent = S.orders.filter(o => o.st === 'accepted').length;
+  $('kTab').textContent = tabs.size; $('kBill').textContent = [...tabs].filter(t => (S.tables[t] || {}).bill).length;
+  $('kPaid').textContent = H.rs((S.paidLog || []).reduce((a, p) => a + p.total, 0));
+  billDraw();
+  $('done').innerHTML = (S.paidLog || []).slice(-5).reverse().map(p => `<li><span>Table ${p.table} · ${p.mode} · ${new Date(p.t).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span><b>${H.rs(p.total)}</b></li>`).join('');
+}
+function billDraw() { if (!sel) return; const b = H.bill(S, sel), tb = S.tables[sel] || {}, t = H.TABLES.find(x => x.id === sel);
+  $('bT').textContent = `Table ${sel} · ${t.z}`;
+  if (!b.lines.length) { $('bill').innerHTML = '<p class="empty">No open orders on this table.</p>'; return; }
+  const items = b.lines.filter(l => l.id !== 'note'), pending = S.orders.some(o => o.table === sel && (o.st === 'new' || o.st === 'accepted'));
+  $('bill').innerHTML = `${tb.bill ? '<p class="req">Guest asked for the bill ' + H.ago(tb.bill) + '</p>' : ''}<div class="bl">${items.map(l => `<div class="r"><span>${l.q} × ${esc(l.n)}${l.o ? ' (' + esc(l.o) + ')' : ''}</span><span>${H.rs(l.q * l.p)}</span></div>`).join('')}
+   <div class="hr"></div><div class="r"><span>Subtotal</span><span>${H.rs(b.sub)}</span></div><div class="r"><span>CGST 2.5%</span><span>${H.rs(b.cgst)}</span></div><div class="r"><span>SGST 2.5%</span><span>${H.rs(b.sgst)}</span></div>${b.round ? `<div class="r"><span>Round off</span><span>${b.round > 0 ? '+' : ''}${b.round.toFixed(2)}</span></div>` : ''}
+   <div class="hr"></div><div class="r big"><span>Total</span><span>${H.rs(b.total)}</span></div></div>
+   ${pending ? '<p style="font-size:13px;color:#9a3b1c;margin-top:8px">Some items are still in the kitchen.</p>' : ''}
+   <div class="pay" role="group" aria-label="Payment mode">${['UPI', 'Cash', 'Card'].map((m, i) => `<button class="chip${i ? '' : ' on'}" data-mode="${m}" aria-pressed="${!i}">${m}</button>`).join('')}</div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn l" id="paid">Mark paid &amp; free table</button><button class="btn o" id="prt">Print bill</button></div>
+   <p style="font-size:12px;color:var(--muted);margin-top:10px">GST shown at 5% (restaurant service). Confirm the rate and GSTIN with the café’s accountant.</p>`; }
+document.addEventListener('click', e => { const t = e.target.closest('[data-t]'), a = e.target.closest('[data-acc]'), s = e.target.closest('[data-srv]'), v = e.target.closest('[data-void]'), m = e.target.closest('[data-mode]');
+  if (t) { sel = t.dataset.t; draw(); if (innerWidth < 1200) $('bH').scrollIntoView({ behavior: 'smooth' }); }
+  if (a) { H.store.set(+a.dataset.acc, 'accepted'); toast('Sent to the kitchen'); }
+  if (s) { H.store.set(+s.dataset.srv, 'served'); toast('Marked served'); }
+  if (v && confirm('Reject this order? The guest will need to order again.')) H.store.set(+v.dataset.void, 'void');
+  if (m) document.querySelectorAll('[data-mode]').forEach(x => { x.classList.toggle('on', x === m); x.setAttribute('aria-pressed', x === m); });
+  if (e.target.id === 'paid') { const mode = document.querySelector('[data-mode].on').dataset.mode, tot = H.bill(S, sel).total; H.store.pay(sel, mode); toast(`Table ${sel} paid ${H.rs(tot)} by ${mode}`); }
+  if (e.target.id === 'prt') { const b = H.bill(S, sel); $('printBill').innerHTML = `<h3>HALO</h3><p style="text-align:center">Garden Café · Balmatta, Mangaluru<br>GSTIN: [to add]</p><p>Table ${sel} · ${new Date().toLocaleString('en-IN')}</p><hr>${b.lines.filter(l => l.id !== 'note').map(l => `<div class="r"><span>${l.q} ${esc(l.n)}${l.o ? ' (' + esc(l.o) + ')' : ''}</span><span>${l.q * l.p}</span></div>`).join('')}<hr><div class="r"><span>Subtotal</span><span>${b.sub}</span></div><div class="r"><span>CGST 2.5%</span><span>${b.cgst.toFixed(2)}</span></div><div class="r"><span>SGST 2.5%</span><span>${b.sgst.toFixed(2)}</span></div><div class="r"><b>TOTAL</b><b>₹${b.total}</b></div><hr><p style="text-align:center">Thank you! Concept demo bill, not valid for tax.</p>`; print(); } });
+$('reset').onclick = () => { if (confirm('Clear all demo orders?')) { H.store.reset(); sel = null; $('bill').innerHTML = '<p class="empty">Tap a table to see its running bill.</p>'; $('bT').textContent = 'tap a table'; } };
+const SAMPLES = [['C1', [['m14', 'Halo Special Burger', '', 240, 2], ['m87', 'Cold Coffee', '', 120, 2]]], ['G5', [['m48', 'Pasta Alfredo', 'Chicken', 290, 1], ['m80', 'Watermelon & Mint', '', 110, 1]]], ['S1', [['m8', 'Glazed Spicy BBQ Wings', '', 220, 1], ['m69', 'Peri Peri Fries', 'Full', 140, 1]]]];
+let si = 0;
+$('seed').onclick = () => { const [t, ls] = SAMPLES[si++ % SAMPLES.length];
+  H.store.place(t, ls.map(([, n, o, , q]) => { const it = H.ITEMS.find(x => x.n === n), op = o && it.opts ? it.opts.find(x => x.l === o) : null; return { id: it.id, n: it.n, o: op ? op.l : '', p: op ? op.p : it.p, q }; }), 'Sample'); };
+H.store.on(s => { const newIds = s.orders.filter(o => o.st === 'new').map(o => o.id); if (known && newIds.some(id => !known.includes(id))) { ping(); toast('New order!'); } known = newIds; S = s; draw(); });
+setInterval(draw, 30000);
+})();
+</script>
+</body></html>

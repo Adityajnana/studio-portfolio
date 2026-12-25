@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Try it · Halo Garden Café table ordering · Concept demo by Navanta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../halo.css">
+<style>
+body{background:radial-gradient(120% 90% at 10% 0,#2f5a40,#132219);color:#fff;min-height:100vh}
+.w{max-width:1500px;margin:auto;padding:22px 24px 30px}
+h1{font-size:clamp(30px,3.4vw,44px)}
+.lead{color:#cfdccc;margin:6px 0 18px;max-width:70ch}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;font-size:14px}
+.steps span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
+.steps b{color:var(--amber)}
+.stage{display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start}
+.phone{width:400px;height:820px;border-radius:52px;background:#0b0f0c;padding:14px;box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 2px #333}
+.phone iframe{width:100%;height:100%;border:0;border-radius:40px;background:#fff}
+.desk{background:#0b0f0c;border-radius:20px;padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.desk .bar{display:flex;gap:6px;padding:4px 6px 10px}.desk .bar i{width:11px;height:11px;border-radius:50%;background:#555}
+.desk iframe{width:100%;height:782px;border:0;border-radius:12px;background:#fff}
+.lbl{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--amber);margin-bottom:8px}
+.alt{margin-top:18px;font-size:14px;color:#cfdccc}.alt a{color:var(--amber)}
+@media (max-width:1000px){.stage{grid-template-columns:1fr}.phone{margin:auto}.desk{display:none}.mob{display:block!important}}
+.mob{display:none;background:rgba(255,255,255,.1);border-radius:14px;padding:14px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept demo by Navanta</b> · not the official Halo Garden Café system.</div>
+<div class="w">
+ <h1>Order at the table. Watch it reach the counter.</h1>
+ <p class="lead">Left: a guest at table G3 scans the QR code on their table. Right: the counter screen. Everything updates live.</p>
+ <div class="steps"><span><b>1</b> Add dishes on the phone</span><span><b>2</b> Send to kitchen</span><span><b>3</b> Accept, then mark served on the right</span><span><b>4</b> Ask for the bill on the phone</span><span><b>5</b> Tap G3 and mark it paid</span></div>
+ <div class="stage">
+  <div><p class="lbl">Guest’s phone · table G3</p><div class="phone"><iframe src="../?table=G3" title="Guest ordering screen for table G3"></iframe></div></div>
+  <div class="desk-wrap"><p class="lbl desk-l">Counter / kitchen screen</p><div class="desk"><div class="bar"><i></i><i></i><i></i></div><iframe src="../staff/" title="Staff orders and billing screen"></iframe></div></div>
+ </div>
+ <p class="mob">On a phone? Open the <a href="../?table=G3" style="color:var(--amber)">guest screen</a> in one tab and the <a href="../staff/" style="color:var(--amber)">staff screen</a> in another.</p>
+ <p class="alt">Separate screens: <a href="../?table=G3">guest (table G3)</a> · <a href="../">guest (pick a table)</a> · <a href="../staff/">staff</a>. Demo orders stay in this browser only.</p>
+</div>
+</body></html>
